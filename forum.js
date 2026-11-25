@@ -379,10 +379,31 @@ async function initThreadPage(session) {
 
 // Where to send the user after they authenticate. Pages link here with
 // ?next=<key>; unknown/absent keys fall back to the forum.
+//
+// The key is also remembered for a few days, because the sign-up confirmation
+// email lands on login.html?confirmed=1 with no ?next. Without this a CPA member
+// who signs up from /cpa/ would end up on the forum instead of back at the
+// member price. goDest() clears it once used.
+const NEXT_KEY = 'venturi_next';
+const NEXT_TTL_MS = 3 * 24 * 60 * 60 * 1000;
+const NEXT_MAP = { premium: 'premium.html', forum: 'forum.html', cpa: '/cpa/' };
 function nextDest() {
-    const next = new URLSearchParams(window.location.search).get('next');
-    const map = { premium: 'premium.html', forum: 'forum.html' };
-    return map[next] || 'forum.html';
+    const has = (k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(NEXT_MAP, k);
+    let next = new URLSearchParams(window.location.search).get('next');
+    try {
+        if (has(next)) {
+            localStorage.setItem(NEXT_KEY, JSON.stringify({ k: next, t: Date.now() }));
+        } else {
+            const saved = JSON.parse(localStorage.getItem(NEXT_KEY) || 'null');
+            if (saved && has(saved.k) && Date.now() - saved.t < NEXT_TTL_MS) next = saved.k;
+        }
+    } catch (e) { /* storage blocked: fall back to the URL only */ }
+    return has(next) ? NEXT_MAP[next] : 'forum.html';
+}
+
+function goDest(dest) {
+    try { localStorage.removeItem(NEXT_KEY); } catch (e) { /* ignore */ }
+    window.location.href = dest;
 }
 
 async function initLoginPage(session) {
@@ -392,7 +413,7 @@ async function initLoginPage(session) {
 
     // Already signed in: bounce to wherever they were headed
     if (session && !window.location.hash.includes('type=recovery')) {
-        window.location.href = dest;
+        goDest(dest);
         return;
     }
 
@@ -423,7 +444,7 @@ async function initLoginPage(session) {
     });
 
     if (new URLSearchParams(window.location.search).get('confirmed') === '1') {
-        setMsg(msg, 'Email confirmed. Sign in below to join the discussion.', 'success');
+        setMsg(msg, dest === 'forum.html' ? 'Email confirmed. Sign in below to join the discussion.' : 'Email confirmed. Sign in below to continue.', 'success');
     }
 
     // Sign in
@@ -446,7 +467,7 @@ async function initLoginPage(session) {
             console.error('signin error:', error);
             return;
         }
-        window.location.href = dest;
+        goDest(dest);
     });
 
     // Create account (same account as the iOS app)
@@ -483,7 +504,7 @@ async function initLoginPage(session) {
 
         if (data.session) {
             // Email confirmation disabled in project settings: signed in immediately
-            window.location.href = dest;
+            goDest(dest);
         } else {
             setMsg(msg, 'Account created. Check your email for a confirmation link, then sign in. This same login works in the Venturi app.', 'success');
         }

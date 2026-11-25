@@ -28,6 +28,22 @@ const PLANS = {
     annual:  { amount: '$250', per: '/yr', sub: 'Billed annually. Cancel anytime.', cap: "That's about $20.83/mo, billed once a year. Save ~$50.", save: true },
 };
 
+// Partner pages (e.g. /cpa/) declare <body data-partner="cpa">. They show member
+// pricing and send { partner } to create-checkout-session, which pre-applies the
+// partner's Stripe promotion code server side. Display only, like PLANS: the real
+// discount is the coupon in Stripe (CPA Member 10%, forever).
+const PARTNER_PLANS = {
+    cpa: {
+        monthly: { amount: '$22.49', was: '$24.99', per: '/mo', sub: 'Billed monthly after your 30-day free trial.', cap: 'Billed monthly. Cancel anytime.', save: false },
+        annual:  { amount: '$225', was: '$250', per: '/yr', sub: 'Billed yearly after your 30-day free trial.', cap: "That's $18.75/mo, billed once a year. Save ~$45.", save: true },
+    },
+};
+const PARTNER = (document.body && Object.prototype.hasOwnProperty.call(PARTNER_PLANS, document.body.dataset.partner))
+    ? document.body.dataset.partner : null;
+const ACTIVE_PLANS = PARTNER ? PARTNER_PLANS[PARTNER] : PLANS;
+// Root-absolute so it also works from /cpa/.
+const LOGIN_URL = '/login.html?next=' + (PARTNER || 'premium');
+
 let selectedPlan = 'monthly';
 
 let sb = null;
@@ -46,7 +62,9 @@ function setMsg(text, type) {
 }
 
 function renderPrice() {
-    const p = PLANS[selectedPlan];
+    const p = ACTIVE_PLANS[selectedPlan];
+    const was = document.getElementById('premiumWas');
+    if (was) { was.textContent = p.was || ''; was.style.display = p.was ? 'inline' : 'none'; }
     const amt = document.getElementById('premiumPrice');
     const per = document.getElementById('premiumPer');
     const sub = document.getElementById('premiumSub');
@@ -90,6 +108,15 @@ function showPremiumState(profile) {
     if (active) active.style.display = 'block';
 
     const line = document.getElementById('renewalLine');
+    // App Store subscribers manage billing in iOS; the Stripe portal has no record of them.
+    if (profile?.subscription_provider === 'apple') {
+        const manage = document.getElementById('manageBtn');
+        if (manage) manage.style.display = 'none';
+        if (line) line.textContent = PARTNER
+            ? 'Your Premium is billed through the App Store. To switch to member pricing, cancel it in iPhone Settings, then come back here when it ends.'
+            : 'Your Premium is billed through the App Store. Manage it in iPhone Settings.';
+        return;
+    }
     if (line) {
         const end = profile?.subscription_current_period_end;
         if (end) {
@@ -126,7 +153,7 @@ async function openPortal(token) {
 async function startCheckout(c) {
     const btn = document.getElementById('upgradeBtn');
     const { data: { session: s } } = await c.auth.getSession();
-    if (!s) { window.location.href = 'login.html?next=premium'; return; }
+    if (!s) { window.location.href = LOGIN_URL; return; }
 
     if (btn) btn.disabled = true;
     setMsg('Redirecting to secure checkout...', 'info');
@@ -138,7 +165,7 @@ async function startCheckout(c) {
                 'apikey': SUPABASE_ANON_KEY,
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ plan: selectedPlan }),
+            body: JSON.stringify(PARTNER ? { plan: selectedPlan, partner: PARTNER } : { plan: selectedPlan }),
         });
         const out = await res.json();
         if (res.ok && out.url) {
@@ -180,10 +207,10 @@ async function startCheckout(c) {
                 || (session.user.email || '').split('@')[0] || 'Pilot';
             const dot = document.createElement('span'); dot.className = 'udot';
             a.appendChild(dot); a.appendChild(document.createTextNode(name));
-            a.href = 'forum.html';
+            a.href = '/forum.html';
         } else {
             // Plain link, not nav-cta: the Download button is the nav's only CTA.
-            a.className = 'nav-login'; a.textContent = 'Log In'; a.href = 'login.html';
+            a.className = 'nav-login'; a.textContent = 'Log In'; a.href = LOGIN_URL;
         }
         li.appendChild(a); slot.appendChild(li);
     }
@@ -203,8 +230,8 @@ async function startCheckout(c) {
     // Signed out: route to login, come back to premium after.
     if (!session) {
         if (btn) {
-            btn.textContent = 'Sign in to upgrade';
-            btn.addEventListener('click', () => { window.location.href = 'login.html?next=premium'; });
+            btn.textContent = PARTNER ? 'Sign in to claim member price' : 'Sign in to upgrade';
+            btn.addEventListener('click', () => { window.location.href = LOGIN_URL; });
         }
         return;
     }
@@ -212,11 +239,22 @@ async function startCheckout(c) {
     // Signed in: check current entitlement.
     const { data: profile } = await c
         .from('profiles')
-        .select('subscription_tier, subscription_status, subscription_current_period_end')
+        .select('subscription_tier, subscription_status, subscription_current_period_end, subscription_provider')
         .eq('id', session.user.id)
         .single();
 
-    if (profile?.subscription_tier === 'premium') {
+    // A server-granted promo trial (every new signup) is Premium but unpaid, and
+    // the owner's rule is that promo users may buy during the trial, so they get
+    // the checkout button rather than the "You are Premium" state.
+    const onPromoTrial = profile?.subscription_tier === 'premium' && profile?.subscription_provider === 'promo';
+    if (onPromoTrial) {
+        const end = profile?.subscription_current_period_end;
+        const nice = end ? new Date(end).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) : null;
+        setMsg((nice ? 'Your free trial runs until ' + nice + '.' : 'Your free trial is active.')
+            + ' Subscribe now to keep Premium when it ends.', 'info');
+    }
+
+    if (profile?.subscription_tier === 'premium' && !onPromoTrial) {
         showPremiumState(profile);
         const manage = document.getElementById('manageBtn');
         if (manage) manage.addEventListener('click', () => openPortal(session.access_token));
