@@ -381,12 +381,12 @@ async function initThreadPage(session) {
 // ?next=<key>; unknown/absent keys fall back to the forum.
 //
 // The key is also remembered for a few days, because the sign-up confirmation
-// email lands on login.html?confirmed=1 with no ?next. Without this a CPA member
-// who signs up from /cpa/ would end up on the forum instead of back at the
-// member price. goDest() clears it once used.
+// email lands on login.html?confirmed=1 with no ?next. Without this a CPA or
+// flying club member who signs up from /cpa/ or /clubs/ would end up on the
+// forum instead of back at the member price. goDest() clears it once used.
 const NEXT_KEY = 'venturi_next';
 const NEXT_TTL_MS = 3 * 24 * 60 * 60 * 1000;
-const NEXT_MAP = { premium: 'premium.html', forum: 'forum.html', cpa: '/cpa/' };
+const NEXT_MAP = { premium: 'premium.html', forum: 'forum.html', cpa: '/cpa/', clubs: '/clubs/' };
 function nextDest() {
     const has = (k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(NEXT_MAP, k);
     let next = new URLSearchParams(window.location.search).get('next');

@@ -28,21 +28,58 @@ const PLANS = {
     annual:  { amount: '$250', per: '/yr', sub: 'Billed annually. Cancel anytime.', cap: "That's about $20.83/mo, billed once a year. Save ~$50.", save: true },
 };
 
-// Partner pages (e.g. /cpa/) declare <body data-partner="cpa">. They show member
-// pricing and send { partner } to create-checkout-session, which pre-applies the
-// partner's Stripe promotion code server side. Display only, like PLANS: the real
-// discount is the coupon in Stripe (CPA Member 10%, forever).
+// Partner pages (/cpa/, /clubs/) declare <body data-partner="cpa">. They show
+// member pricing and send { partner } to create-checkout-session, which pre-applies
+// the partner's Stripe promotion code server side. Display only, like PLANS: the
+// real discount is the partner's coupon in Stripe (10%, forever).
+const MEMBER_10_PLANS = {
+    monthly: { amount: '$22.49', was: '$24.99', per: '/mo', sub: 'Billed monthly after your 30-day free trial.', cap: 'Billed monthly. Cancel anytime.', save: false },
+    annual:  { amount: '$225', was: '$250', per: '/yr', sub: 'Billed yearly after your 30-day free trial.', cap: "That's $18.75/mo, billed once a year. Save ~$45.", save: true },
+};
 const PARTNER_PLANS = {
-    cpa: {
-        monthly: { amount: '$22.49', was: '$24.99', per: '/mo', sub: 'Billed monthly after your 30-day free trial.', cap: 'Billed monthly. Cancel anytime.', save: false },
-        annual:  { amount: '$225', was: '$250', per: '/yr', sub: 'Billed yearly after your 30-day free trial.', cap: "That's $18.75/mo, billed once a year. Save ~$45.", save: true },
-    },
+    cpa: MEMBER_10_PLANS,
+    clubs: MEMBER_10_PLANS,
 };
 const PARTNER = (document.body && Object.prototype.hasOwnProperty.call(PARTNER_PLANS, document.body.dataset.partner))
     ? document.body.dataset.partner : null;
 const ACTIVE_PLANS = PARTNER ? PARTNER_PLANS[PARTNER] : PLANS;
-// Root-absolute so it also works from /cpa/.
+// Root-absolute so it also works from /cpa/ and /clubs/.
 const LOGIN_URL = '/login.html?next=' + (PARTNER || 'premium');
+
+// Flying clubs share /clubs/ and one discount. Each club is sent the same link
+// with ?club=<name>, which checkout stores on the Stripe subscription so we can
+// see which club a signup came from. The name is remembered for 30 days because
+// signing up leaves this page (login, then the confirmation email) and comes
+// back to /clubs/ without the query. Attribution only: it never changes the
+// price, and the server normalizes it again (partner.ts normalizeClub).
+const CLUB_KEY = 'venturi_club';
+const CLUB_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+function normalizeClub(raw) {
+    if (typeof raw !== 'string') return null;
+    const club = raw.toLowerCase().trim()
+        .replace(/[\s_]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-')
+        .slice(0, 48).replace(/^-+|-+$/g, '');
+    return club || null;
+}
+function clubTag() {
+    if (PARTNER !== 'clubs') return null;
+    let club = normalizeClub(new URLSearchParams(window.location.search).get('club'));
+    try {
+        if (club) {
+            localStorage.setItem(CLUB_KEY, JSON.stringify({ c: club, t: Date.now() }));
+        } else {
+            const saved = JSON.parse(localStorage.getItem(CLUB_KEY) || 'null');
+            if (saved && Date.now() - saved.t < CLUB_TTL_MS) club = normalizeClub(saved.c);
+        }
+    } catch (e) { /* storage blocked: use the URL only */ }
+    return club;
+}
+const CLUB = clubTag();
+
+function checkoutBody() {
+    if (!PARTNER) return { plan: selectedPlan };
+    return CLUB ? { plan: selectedPlan, partner: PARTNER, club: CLUB } : { plan: selectedPlan, partner: PARTNER };
+}
 
 let selectedPlan = 'monthly';
 
@@ -165,7 +202,7 @@ async function startCheckout(c) {
                 'apikey': SUPABASE_ANON_KEY,
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(PARTNER ? { plan: selectedPlan, partner: PARTNER } : { plan: selectedPlan }),
+            body: JSON.stringify(checkoutBody()),
         });
         const out = await res.json();
         if (res.ok && out.url) {
