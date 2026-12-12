@@ -10,7 +10,7 @@ Hosted on **Vercel** at `https://www.venturimx.co` (apex venturimx.co 307-redire
 
 **Theme note (2026-06):** the site uses the LIGHT GLASS theme (white/blue glassmorphism, Electric Blue #4260FF) with all styles INLINE in each page's `<style>` block. The dark navy/amber design system described in older notes is retired and `styles.css` has been deleted. Each page (index, support, privacy, terms) carries its own inline copy of the shared nav/footer/theme styles; forum pages share `forum.css`.
 
-**Motion (2026-06):** index.html has a scroll-driven flight path animation (dotted route + plane SVG built by inline JS at the bottom of the page, anchored to section ids `#coowners`, `#settleup`, `#preflight`, `#features`, `#fuel`, `#maintenance`, `#signup`) and stat counters that count up on first view. Both are disabled under 880px and for prefers-reduced-motion. If you rename section ids, update the STOPS list in the flight script.
+**Motion (2026-06):** index.html has a scroll-driven flight path animation (dotted route + plane SVG built by inline JS at the bottom of the page, anchored to section ids `#coowners`, `#settleup`, `#clubs`, `#preflight`, `#features`, `#fuel`, `#maintenance`, `#signup`) and stat counters that count up on first view. Both are disabled under 880px and for prefers-reduced-motion. If you rename section ids, update the STOPS list in the flight script.
 
 ---
 

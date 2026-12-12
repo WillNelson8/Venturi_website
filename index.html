@@ -6,7 +6,7 @@
 <script src="consent.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Venturi - Aircraft cost management for co-owners and private pilots. Split costs, organize records, and forecast expenses with precision.">
+<meta name="description" content="Venturi - Aircraft cost management for co-owners, flying clubs, and private pilots. Split costs, organize records, and forecast expenses with precision.">
 <title>Venturi - Aircraft Ownership, Organized</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -390,6 +390,17 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
   color: var(--blue); margin-bottom: 18px;
 }
 .fcard h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+/* Clubs and groups */
+.club-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.club-card { padding: 34px 30px; }
+.club-card h3 { font-size: 20px; letter-spacing: -0.3px; margin-bottom: 6px; }
+.club-card .club-for { font-size: 14px; color: var(--text-2); margin-bottom: 18px; }
+.club-card .blist { margin-top: 0; }
+.club-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+.club-strip .fcard { padding: 22px 24px; }
+.club-strip h3 { font-size: 15px; margin-bottom: 4px; }
+.club-cta { text-align: center; margin-top: 44px; }
+.club-cta p { font-size: 16px; color: var(--text-2); margin-bottom: 16px; }
 .fcard p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
 
 /* Signup */
@@ -468,6 +479,7 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
   .tc .col h2 { font-size: 30px; }
   .two-up { grid-template-columns: 1fr; gap: 44px; margin-top: 44px; }
   .feat-grid { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .club-grid { grid-template-columns: 1fr; }
   .fbadge.tr { top: -14px; right: 6px; }
   .fbadge.bl { bottom: -10px; left: 6px; }
   .signup-box { padding: 52px 28px; }
@@ -489,6 +501,8 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
   .fact-chip { font-size: 12px; padding: 8px 14px; }
   .stage-shadow { width: 78vw; }
   .feat-grid { grid-template-columns: 1fr; }
+  .club-strip { grid-template-columns: 1fr; }
+  .club-card { padding: 28px 22px; }
   .signup-form { padding-left: 16px; }
   .signup-form .btn-blue { padding: 11px 16px; }
 }
@@ -515,9 +529,8 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="nav-menu">
       <li><a href="#coowners">Co-Owners</a></li>
-      <li><a href="#features">Features</a></li>
+      <li><a href="#clubs">Clubs</a></li>
       <li><a href="premium.html">Premium</a></li>
-      <li><a href="forum.html">Community</a></li>
       <li><a href="support.html">Support</a></li>
       <li><a class="nav-login" href="login.html">Log In</a></li>
       <li><a class="nav-cta" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Today</a></li>
@@ -530,7 +543,7 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
   <div class="container">
     <div class="app-store-line"><span class="apple-mark">&#63743;</span>Available on the App Store</div>
     <h1>Aircraft Ownership,<br><em>Organized.</em></h1>
-    <p class="hero-sub">Split costs between co-owners, track every maintenance item, and forecast expenses with precision. Built for private pilots who run their aircraft like a business.</p>
+    <p class="hero-sub">Split costs between co-owners, track every maintenance item, and forecast expenses with precision. Built for owners, partnerships, and flying clubs that run their aircraft like a business.</p>
     <form class="hero-form" id="heroSignupForm">
       <input type="email" id="heroEmail" placeholder="your@email.com" autocomplete="email" aria-label="Email address" required>
       <button type="submit" class="btn-blue">Join the Community</button>
@@ -626,6 +639,46 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
           <div class="fbadge bl"><span class="fdot" style="background:#F59E0B;"></span>3 transfers pending<div class="fs">Reimbursements auto-calculated</div></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUBS AND GROUPS -->
+<section id="clubs">
+  <div class="container">
+    <div class="lbl c">Clubs and Groups</div>
+    <h2 style="text-align:center">Built for flying clubs<br>and partnerships.</h2>
+    <p class="sub c">Whether three partners share a 172 or a club runs a fleet, every member gets their own login on the same aircraft. Costs, maintenance, and flights live in one place instead of a spreadsheet and a group text.</p>
+    <div class="club-grid">
+      <div class="fcard club-card">
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Member-owned clubs and partnerships</h3>
+        <p class="club-for">For planes with more than one owner.</p>
+        <div class="blist">
+          <div class="bi"><span class="bd"></span><p><strong>Costs split fairly.</strong> Each member's share comes from what they flew and what they paid.</p></div>
+          <div class="bi"><span class="bd"></span><p><strong>Who owes what, at a glance.</strong> No one has to keep the spreadsheet or chase the math.</p></div>
+          <div class="bi"><span class="bd"></span><p><strong>Nothing slips.</strong> Maintenance reminders by date and Hobbs hours, and FAA Airworthiness Directives matched to the aircraft.</p></div>
+        </div>
+      </div>
+      <div class="fcard club-card">
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Clubs with a fleet</h3>
+        <p class="club-for">For whoever looks after the club's airplanes.</p>
+        <div class="blist">
+          <div class="bi"><span class="bd"></span><p><strong>Every aircraft in one place.</strong> Switch between the club's planes in a tap.</p></div>
+          <div class="bi"><span class="bd"></span><p><strong>Always know what is due.</strong> Maintenance tracked by date and Hobbs hours for each plane, with ADs matched to each one.</p></div>
+          <div class="bi"><span class="bd"></span><p><strong>Flights and fuel, logged by the pilot.</strong> Members record their own time, so the records stay current.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="club-strip">
+      <div class="fcard"><h3>A login for every member</h3><p>Each pilot's logbook and profile stay separate on a shared aircraft.</p></div>
+      <div class="fcard"><h3>Invite by email</h3><p>Add a member in about 30 seconds from the app.</p></div>
+      <div class="fcard"><h3>iPhone and iPad</h3><p>Members use whichever one they carry to the airport.</p></div>
+    </div>
+    <div class="club-cta">
+      <p>Run a club or a partnership? We would be glad to show you how it works.</p>
+      <a href="mailto:will.nelson@venturimx.co?subject=Venturi%20for%20our%20club" class="btn-blue">Talk to us about your club</a>
     </div>
   </div>
 </section>
@@ -784,6 +837,7 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
     <div class="foot">
       <div class="foot-brand">Venturi</div>
       <div class="foot-links">
+        <a href="forum.html">Community</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -851,6 +905,7 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       { el: '.stats',       x: 0.50, at: 'bottom' },
       { el: '#coowners',    x: 0.78, at: 'center' },
       { el: '#settleup',    x: 0.22, at: 'center' },
+      { el: '#clubs',       x: 0.50, at: 'center' },
       { el: '#preflight',   x: 0.50, at: 'center' },
       { el: '#features',    x: 0.50, at: 'center' },
       { el: '#fuel',        x: 0.78, at: 'center' },
