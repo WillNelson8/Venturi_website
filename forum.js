@@ -63,6 +63,19 @@ function timeAgo(iso) {
     return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+// Posting needs Premium (own Premium or the 30-day grace for accounts that
+// existed before the 2026-12-12 plan); reading stays open to everyone.
+// The database enforces it (i_have_premium_access in the forum insert
+// policies). If the check itself fails, allow the attempt and let the server
+// decide, so a glitch never hides the composer from a paying member.
+const PREMIUM_POST_NOTE = 'Posting in the community is part of Venturi Premium. Everyone can read every thread, including co-owners and free accounts.';
+async function canPost(c, session) {
+    if (!session) return false;
+    const { data, error } = await c.rpc('i_have_premium_access');
+    if (error) { console.warn('premium check unavailable:', error.message); return true; }
+    return data === true;
+}
+
 function setMsg(node, text, type) {
     if (!node) return;
     node.textContent = text;
@@ -126,14 +139,24 @@ async function initForumPage(session) {
     let categories = [];
     let activeCat = null;
 
-    // New-thread button: composer for members, login redirect for visitors
+    // New-thread button: composer for Premium members, an explanation for
+    // other signed-in accounts, login redirect for visitors
+    const postAllowed = await canPost(c, session);
+    if (session && !postAllowed) {
+        document.getElementById('newThreadForm').style.display = 'none';
+        const note = el('p', 'form-msg', PREMIUM_POST_NOTE + ' ');
+        const link = el('a', null, 'See Premium');
+        link.href = 'premium.html';
+        note.appendChild(link);
+        composer.appendChild(note);
+    }
     newBtn.addEventListener('click', () => {
         if (!session) {
             window.location.href = 'login.html?next=forum';
             return;
         }
         composer.style.display = composer.style.display === 'block' ? 'none' : 'block';
-        if (composer.style.display === 'block') {
+        if (composer.style.display === 'block' && postAllowed) {
             document.getElementById('newThreadTitle').focus();
         }
     });
@@ -242,7 +265,7 @@ async function initForumPage(session) {
 
         submit.disabled = false;
         if (error) {
-            setMsg(composerMsg, 'Could not post your thread. Please try again.', 'error');
+            setMsg(composerMsg, error.code === '42501' ? PREMIUM_POST_NOTE : 'Could not post your thread. Please try again.', 'error');
             console.error('new thread error:', error);
             return;
         }
@@ -343,6 +366,12 @@ async function initThreadPage(session) {
         signinPrompt.style.display = 'block';
         signinPrompt.querySelector('p').textContent = 'This thread is locked. No new replies can be added.';
         signinPrompt.querySelector('a').style.display = 'none';
+    } else if (session && !(await canPost(c, session))) {
+        signinPrompt.style.display = 'block';
+        signinPrompt.querySelector('p').textContent = PREMIUM_POST_NOTE;
+        const link = signinPrompt.querySelector('a');
+        link.textContent = 'See Premium';
+        link.href = 'premium.html';
     } else if (session) {
         replyBox.style.display = 'block';
         document.getElementById('replyForm').addEventListener('submit', async (e) => {
@@ -358,7 +387,7 @@ async function initThreadPage(session) {
             submit.disabled = false;
 
             if (error) {
-                setMsg(replyMsg, 'Could not post your reply. Please try again.', 'error');
+                setMsg(replyMsg, error.code === '42501' ? PREMIUM_POST_NOTE : 'Could not post your reply. Please try again.', 'error');
                 console.error('reply error:', error);
                 return;
             }
