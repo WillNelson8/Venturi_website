@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Cookie consent + Google Ads tag. consent.js injects the Ads tag once
+     it is allowed to run; see the file header for the region rules. -->
+<script src="/consent.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="description" content="Venturi for aircraft partnerships: costs, maintenance, ADs, the logbook and the schedule in one app. 30 days of Premium free, and co-owners join free.">
+<title>For Aircraft Partnerships - Venturi</title>
+<!--
+  Landing page for the 2026-12 postcard mailing to co-owned and partnership
+  aircraft (FAA registry list). The QR code on the card points to
+  /partners?src=postcard. The page is noindex and linked from nowhere else,
+  so its Vercel Web Analytics page views are the postcard scans.
+
+  No checkout here: every new Venturi account gets 30 days of Premium from the
+  server (profiles insert trigger, subscription_provider = 'promo'), so the job
+  of this page is just "get the app". Every path is root-absolute because the
+  page is served from /partners/ (and /partners without the slash).
+-->
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/forum.css">
+<style>
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding: 56px 0 40px; }
+  .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+  .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.06; color: var(--text); }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero .sub { font-size: 17px; color: var(--text-2); line-height: 1.6; margin: 18px 0 22px; max-width: 470px; }
+  .gift { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: var(--text);
+          background: rgba(255,255,255,0.75); border: 1px solid rgba(66,96,255,0.3); border-radius: 100px; padding: 8px 16px 8px 10px; margin-bottom: 22px; }
+  .gift svg { flex-shrink: 0; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .ctas a { text-decoration: none; font-size: 15px; padding: 13px 22px; }
+  .fine { font-size: 13px; color: var(--text-3); margin-top: 12px; }
+  .hero-dev { display: flex; justify-content: center; }
+  .hero-dev img { width: 100%; max-width: 270px; height: auto; filter: drop-shadow(0 24px 40px rgba(14,27,46,0.18)); }
+
+  /* PROMISES */
+  .promises { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0 64px; }
+  .promise { padding: 26px 26px 24px; }
+  .promise .ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+                  background: rgba(66,96,255,0.09); border: 1px solid rgba(66,96,255,0.18); margin-bottom: 14px; }
+  .promise h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); margin-bottom: 6px; }
+  .promise p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+  /* FEATURES */
+  .sec-title { text-align: center; font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--text); margin-bottom: 8px; text-wrap: balance; }
+  .sec-sub { text-align: center; font-size: 16px; color: var(--text-2); margin: 0 auto 36px; max-width: 560px; line-height: 1.6; }
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; margin-bottom: 56px; }
+  .feat.flip .feat-img { order: 2; }
+  .feat-img { display: flex; justify-content: center; }
+  .feat-img img { width: 100%; max-width: 330px; height: auto; border-radius: 18px; border: 1px solid rgba(190,220,255,0.7);
+                  box-shadow: 0 18px 40px rgba(14,27,46,0.12); }
+  .feat h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.7px; color: var(--text); margin-bottom: 10px; }
+  .feat p { font-size: 15px; color: var(--text-2); line-height: 1.65; }
+
+  /* STEPS */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 64px; }
+  .step { padding: 22px; }
+  .step .n { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; font-weight: 800;
+             display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .step h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .step p { font-size: 14px; color: var(--text-2); line-height: 1.55; }
+
+  /* PRICE */
+  .price { max-width: 620px; margin: 0 auto 20px; padding: 30px 32px; text-align: center; border: 1.5px solid rgba(66,96,255,0.35); }
+  .price .amt { font-size: 40px; font-weight: 900; letter-spacing: -1.5px; color: var(--text); }
+  .price .amt span { font-size: 16px; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
+  .price .or { font-size: 14px; color: var(--text-3); margin: 2px 0 14px; }
+  .price p { font-size: 15px; color: var(--text-2); line-height: 1.6; max-width: 480px; margin: 0 auto; }
+  .price a { color: var(--blue); font-weight: 600; text-decoration: none; }
+
+  /* FAQ (same as premium.html) */
+  .faq { max-width: 720px; margin: 56px auto 40px; }
+  .faq h2 { text-align: center; font-size: 26px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 24px; }
+  .faq-item { padding: 0 24px; margin-bottom: 12px; overflow: hidden; }
+  .faq-q { width: 100%; text-align: left; background: none; border: none; cursor: pointer; font-family: inherit;
+           padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+           font-size: 15px; font-weight: 700; color: var(--text); }
+  .faq-q .ico { flex-shrink: 0; transition: transform 0.25s; color: var(--blue); }
+  .faq-item.open .faq-q .ico { transform: rotate(45deg); }
+  .faq-a { max-height: 0; transition: max-height 0.28s ease, padding 0.28s ease; }
+  .faq-a p { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+  .faq-a a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .faq-item.open .faq-a { max-height: 260px; }
+  .faq-item.open .faq-a p { padding-bottom: 18px; }
+
+  /* NOTE FROM WILL */
+  .note { max-width: 620px; margin: 0 auto 90px; padding: 26px 30px; }
+  .note p { font-size: 15px; color: var(--text-2); line-height: 1.65; }
+  .note .who { margin-top: 12px; font-size: 14px; color: var(--text-3); }
+  .note .who strong { color: var(--text); }
+  .note a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .bottom-cta { text-align: center; margin: 0 0 30px; }
+  .bottom-cta a { text-decoration: none; font-size: 15px; padding: 13px 24px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 36px; text-align: left; }
+    .hero h1 { font-size: 34px; }
+    .hero-dev img { max-width: 220px; }
+    .ctas a { flex: 1 1 100%; justify-content: center; text-align: center; }
+    .promises, .steps { grid-template-columns: 1fr; }
+    .feat, .feat.flip { grid-template-columns: 1fr; gap: 18px; margin-bottom: 44px; }
+    .feat.flip .feat-img { order: 0; }
+    .feat-img img { max-width: 280px; }
+    .sec-title { font-size: 25px; }
+    .price { padding: 26px 22px; }
+  }
+</style>
+<link rel="stylesheet" href="/nav.css">
+<script src="/nav.js" defer></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-page="partners">
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-label="Venturi, back to home"><img src="/assets/venturi-mark.svg" alt="Venturi" width="35" height="30"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="/#coowners">Co-Owners</a></li>
+      <li><a href="/#clubs">Clubs</a></li>
+      <li><a href="/premium.html">Premium</a></li>
+      <li><a href="/support.html">Support</a></li>
+      <li><a class="nav-cta" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Today</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <section class="hero">
+      <div>
+        <div class="lbl">For aircraft partnerships</div>
+        <h1>Who owes what.<br>What's due next.<br><em>Who's flying.</em></h1>
+        <p class="sub">One app for every owner of a shared airplane: costs, maintenance, ADs, the logbook and the schedule. Everyone sees the same numbers, so nobody has to keep the spreadsheet.</p>
+        <div class="gift">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" stroke="#41536B" stroke-width="1.6"/><path d="M2.5 9h19M12 9v11.5" stroke="#41536B" stroke-width="1.6"/><path d="M12 9c-1.5-3.5-5.5-4.5-5.5-2S10 9 12 9c2 0 5.5-.5 5.5-2s-4-1.5-5.5 2z" stroke="#4260FF" stroke-width="1.9"/></svg>
+          Our gift: 30 days of Premium, free
+        </div>
+        <div class="ctas">
+          <a class="btn-blue" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download on the App Store</a>
+          <a class="btn-ghost" href="/login.html">Create an account on the web</a>
+        </div>
+        <p class="fine">On iPhone and iPad. Your free month starts when you create your account. No card needed.</p>
+      </div>
+      <div class="hero-dev"><img src="/assets/partners-iphone-home.png" width="460" height="950" alt="Venturi home screen on iPhone"></div>
+    </section>
+
+    <section class="promises">
+      <div class="promise glass">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2" stroke="#41536B" stroke-width="1.6"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5" stroke="#41536B" stroke-width="1.6"/><path d="M16 5.2a3 3 0 010 5.6M18.5 19.5c-.3-1.9-1.2-3.3-2.6-4.2" stroke="#4260FF" stroke-width="1.9"/></svg></div>
+        <h3>One owner subscribes. Co-owners join free.</h3>
+        <p>One partner adds the airplane and invites everyone else. Every co-owner gets every feature on that aircraft at no cost.</p>
+      </div>
+      <div class="promise glass">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2" stroke="#41536B" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#41536B" stroke-width="1.6"/><path d="M9 15l2 2 4-4" stroke="#4260FF" stroke-width="1.9"/></svg></div>
+        <h3>30 days free, automatically.</h3>
+        <p>Every new account starts with a month of Premium. Add the airplane, invite your partners and see if it settles the group text.</p>
+      </div>
+    </section>
+
+    <h2 class="sec-title">Everything the partnership argues about, in one place</h2>
+    <p class="sec-sub">Built for airplanes with more than one name on the registration.</p>
+
+    <div class="feat">
+      <div class="feat-img"><img src="/assets/partners-costs.webp" width="760" height="1221" loading="lazy" alt="Costs and split screen showing who owes whom"></div>
+      <div>
+        <h3>Costs split automatically</h3>
+        <p>Log the annual, the hangar, insurance and fuel once. Venturi splits each cost by your agreement and keeps a running balance of who owes whom, so settling up takes one look.</p>
+      </div>
+    </div>
+    <div class="feat flip">
+      <div class="feat-img"><img src="/assets/partners-maintenance.webp" width="760" height="850" loading="lazy" alt="Adding a maintenance item with Airworthiness Directive, due date and due hours options"></div>
+      <div>
+        <h3>Maintenance and ADs for your exact aircraft</h3>
+        <p>Enter your N-number and Venturi fills in the airplane from the FAA registry and matches Airworthiness Directives to it. Every item shows what is due next, by date or by hours.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-img"><img src="/assets/partners-logbook.webp" width="760" height="746" loading="lazy" alt="Upcoming maintenance and the Start flight and log button"></div>
+      <div>
+        <h3>A shared logbook and calendar</h3>
+        <p>Flights and Hobbs times land in one logbook every owner can see, next to the schedule. No more asking who flew last or who has it on the weekend.</p>
+      </div>
+    </div>
+
+    <h2 class="sec-title">Set up your partnership in a few minutes</h2>
+    <p class="sec-sub">Only the first owner does any setup.</p>
+    <div class="steps">
+      <div class="step glass"><div class="n">1</div><h4>Add the airplane</h4><p>Download Venturi and enter your N-number. The make, model and ADs fill in for you.</p></div>
+      <div class="step glass"><div class="n">2</div><h4>Invite your partners</h4><p>Send each co-owner an invite. They join free and see the same aircraft.</p></div>
+      <div class="step glass"><div class="n">3</div><h4>Fly and log</h4><p>Costs, maintenance and flights stay in sync for everyone.</p></div>
+    </div>
+
+    <div class="price glass">
+      <div class="amt">$24.99<span>/mo</span></div>
+      <div class="or">or $250 a year, after your 30 free days</div>
+      <p>Paid by one owner. Co-owners are free. If you decide not to subscribe, your account stays on the Free plan with one aircraft, flight logging and your logbook. <a href="/premium.html">Compare plans</a></p>
+    </div>
+
+    <div class="faq">
+      <h2>Questions from owners</h2>
+
+      <div class="faq-item glass">
+        <button class="faq-q" type="button">How did you get my address?<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>From the FAA's public aircraft registry, which lists the registered owners and address for every N-number. We wrote to aircraft registered to more than one owner, because that is who Venturi is built for.</p></div>
+      </div>
+
+      <div class="faq-item glass">
+        <button class="faq-q" type="button">Do I need a card for the free month?<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>No. Premium is on for 30 days from the moment you create your account. Nothing is charged, and nothing renews on its own. If you want to keep Premium after that, subscribe in the app or on the web.</p></div>
+      </div>
+
+      <div class="faq-item glass">
+        <button class="faq-q" type="button">Do all of my partners need to pay?<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>No. The owner who adds the aircraft has Premium, and everyone they invite gets every feature on that aircraft at no cost. A co-owner only needs their own Premium to add an aircraft of their own.</p></div>
+      </div>
+
+      <div class="faq-item glass">
+        <button class="faq-q" type="button">What if one of my partners won't use an app?<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>That is common. Whoever handles the books can enter the shared costs for the group, and the balances still come out right. Partners can join later and see everything that is already there.</p></div>
+      </div>
+
+      <div class="faq-item glass">
+        <button class="faq-q" type="button">Who can see our aircraft's data?<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Only the owners you invite to the aircraft. We never sell your information. The details are in our <a href="/privacy.html">privacy policy</a>.</p></div>
+      </div>
+
+      <div class="faq-item glass">
+        <button class="faq-q" type="button">Is there an Android version?<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Not yet. Venturi is on iPhone and iPad today, and an Android version is in development.</p></div>
+      </div>
+    </div>
+
+    <div class="note glass">
+      <p>I'm one of the two people building Venturi. We made it because shared airplanes run on group texts, spreadsheets and one partner who remembers when the annual is due. If you have a question, or want help setting up your partnership, write to me directly at <a href="mailto:will.nelson@venturimx.co">will.nelson@venturimx.co</a>.</p>
+      <p class="who">Blue skies,<br><strong>Will Nelson</strong>, Co-Founder, Venturi MX</p>
+    </div>
+
+    <div class="bottom-cta"><a class="btn-blue" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Venturi, 30 days free</a></div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="foot-brand">Venturi</div>
+      <div class="foot-links">
+        <a href="/forum.html">Community</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item .faq-q').forEach(function (q) {
+    q.addEventListener('click', function () { q.closest('.faq-item').classList.toggle('open'); });
+  });
+</script>
+</body>
+</html>
