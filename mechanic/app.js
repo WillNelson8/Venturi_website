@@ -22,6 +22,7 @@ const isoDay = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(
 const today = () => isoDay(new Date());
 const inAYear = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return isoDay(d); };
 const when = (t) => { const d = new Date(t); return isoDay(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const localDay = (t) => isoDay(new Date(t));
 const hrs = (v) => Number(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const safeUrl = (u) => (/^https:\/\/www\.federalregister\.gov\//.test(u || '') ? u : null);
@@ -168,12 +169,12 @@ const entry = (e) => `<div class="entry"><p><b>${LABEL[e.kind]}</b>${e.is_correc
 
 function maintenanceTab() {
     const { items, squawks } = plane.maintenance, w = plane.review.can_write;
-    const due = (i) => [i.due_date ? 'Due ' + i.due_date.slice(0, 10) : '', i.due_hours != null ? 'Due at ' + hrs(i.due_hours) + ' ' + i.due_hours_time_type : ''].filter(Boolean).join(', ');
+    const due = (i) => [i.due_date ? 'Due ' + localDay(i.due_date) : '', i.due_hours != null ? 'Due at ' + hrs(i.due_hours) + ' ' + i.due_hours_time_type : ''].filter(Boolean).join(', ');
     const row = (kind, id, title, sub, done, isAd) => `<div class="person"><span><b>${E(title)}</b><small class="num">${E(sub)}</small></span>${done ? '<span class="st complied">Done</span>' : isAd ? '<span class="st review">Sign on the ADs tab</span>' : w ? `<button class="b" data-a="done" data-v="${kind}" data-id="${E(id)}" data-t="${E(title)}">Mark work done</button>` : '<span class="st applies">Open</span>'}</div>`;
     const sev = { grounded: 'Grounded', defer: 'Can wait', note: 'Note' };
     return `<div class="two open" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
-    <div class="card"><h2>Squawks</h2>${squawks.map((s) => row('squawk', s.id, s.title, [sev[s.severity], s.details, s.reporter ? 'Reported by ' + s.reporter + ' ' + s.created_at.slice(0, 10) : '', s.fix_note ? 'Fix: ' + s.fix_note : ''].filter(Boolean).join('. '), s.status === 'resolved')).join('') || '<p class="note" style="margin:8px 0 0">No squawks.</p>'}</div>
-    <div class="card"><h2>Maintenance</h2>${items.map((i) => row('item', i.id, i.title, due(i) || (i.last_completed_date ? 'Last done ' + i.last_completed_date.slice(0, 10) : 'No due date'), i.status === 'completed', i.is_ad)).join('') || '<p class="note" style="margin:8px 0 0">Nothing tracked yet.</p>'}
+    <div class="card"><h2>Squawks</h2>${squawks.map((s) => row('squawk', s.id, s.title, [sev[s.severity], s.details, s.reporter ? 'Reported by ' + s.reporter + ' ' + localDay(s.created_at) : '', s.fix_note ? 'Fix: ' + s.fix_note : ''].filter(Boolean).join('. '), s.status === 'resolved')).join('') || '<p class="note" style="margin:8px 0 0">No squawks.</p>'}</div>
+    <div class="card"><h2>Maintenance</h2>${items.map((i) => row('item', i.id, i.title, due(i) || (i.last_completed_date ? 'Last done ' + localDay(i.last_completed_date) : 'No due date'), i.status === 'completed', i.is_ad)).join('') || '<p class="note" style="margin:8px 0 0">Nothing tracked yet.</p>'}
     ${w ? '<div class="btns"><button class="b" data-a="additem">Add maintenance</button></div>' : ''}</div></div>`;
 }
 
