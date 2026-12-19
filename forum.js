@@ -415,7 +415,7 @@ async function initThreadPage(session) {
 // forum instead of back at the member price. goDest() clears it once used.
 const NEXT_KEY = 'venturi_next';
 const NEXT_TTL_MS = 3 * 24 * 60 * 60 * 1000;
-const NEXT_MAP = { premium: 'premium.html', forum: 'forum.html', cpa: '/cpa/', clubs: '/clubs/' };
+const NEXT_MAP = { premium: 'premium.html', forum: 'forum.html', cpa: '/cpa/', clubs: '/clubs/', mechanic: '/mechanic/' };
 function nextDest() {
     const has = (k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(NEXT_MAP, k);
     let next = new URLSearchParams(window.location.search).get('next');
