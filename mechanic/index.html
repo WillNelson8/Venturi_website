@@ -11,14 +11,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Onest:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
 <link rel="stylesheet" href="app.css">
+<script>try{if(localStorage.getItem("venturi_dark")==="1")document.documentElement.classList.add("dark")}catch(e){}</script>
 </head>
 <body>
 <div id="shell">
 <aside id="rail"></aside>
 <main id="app"><p class="load">Loading</p></main>
 </div>
+<button class="ask" id="ask" data-a="ask" aria-label="Ask Venturi"></button>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script type="module" src="app.js"></script>

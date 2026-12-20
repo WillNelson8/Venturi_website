@@ -52,6 +52,7 @@ let invite = null;    // { token, info }
 let plane = null;     // the aircraft on screen, see openPlane
 let ui = { filter: 'todo', ad: null, sub: 'ads', month: null, find: '', cover: 'all' };
 
+const AID_DETAIL = "Signing here records work and AD reviews for the people on the aircraft. It is not a maintenance record entry or an approval for return to service. Make any required entry in the aircraft's maintenance records. AD lists are possible matches and may be incomplete. Check the FAA for the official rules.";
 const AID = "Venturi is an aid to your mechanic's work. It does not replace official maintenance records or FAA requirements.";
 const MEANS = 'The required work was done';
 
@@ -139,18 +140,35 @@ function section() {
 // ---------------------------------------------------------------------------
 
 const planeName = (a) => [a.year, a.make, a.model].filter(Boolean).join(' ');
+// Solid shapes that follow the app's menu. Drawn for the site: Apple's own symbols may only be used in apps.
+const LINE = 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {
-    home: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
-    logbook: '<path d="M6 3h12v18H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM5 18a2 2 0 0 1 2-1h11M9 7h5"/>',
-    fuel: '<path d="M5 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17M3 21h13M7.5 7h4v4h-4zM14 12h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
-    maintenance: '<path d="M14.5 6.5a4 4 0 0 1 5-3.3L17 5.7l1.3 1.3 2.5-2.5a4 4 0 0 1-5.4 4.9L7 17.8a2 2 0 1 1-2.8-2.8l8.4-8.4"/>',
-    calendar: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
-    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/>',
-    ads: '<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h4"/>', history: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
-    squawk: '<path d="M4 5h16v11h-9l-4 4v-4H4zM12 8v3M12 13.2v.2"/>',
-    plane: '<path d="m3 13 8-2V5a1.5 1.5 0 0 1 3 0v6l7 2v2l-7-1v4l2 1.5V21l-3.500-.8L9 21v-1.500l2-1.500v-4l-8 1z"/>',
+    home: `<path ${LINE} stroke-width="2.2" d="M2.5 11.8 12 3.7l9.5 8.1"/><path d="M5 12.7 12 6.8l7 5.9v6.8a1.5 1.5 0 0 1-1.5 1.5h-3.3v-5.5H9.8V21H6.5A1.5 1.5 0 0 1 5 19.5zM16.2 4h2.4v3.4l-2.4-2z"/>`,
+    logbook: '<path fill-rule="evenodd" d="M7 2.5h12.2c.5 0 .8.3.8.8v13H7.2a1.4 1.4 0 0 0 0 2.8H20v1.6c0 .5-.3.8-.8.8H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zm.3 1.8v10.4h1.2V4.3z"/>',
+    fuel: `<path fill-rule="evenodd" d="M6.3 2.5h6.4A1.8 1.8 0 0 1 14.5 4.3v15.2h.5a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2h.5V4.3A1.8 1.8 0 0 1 6.3 2.5zm.5 2.7v5h5.4v-5z"/><path ${LINE} stroke-width="1.7" d="M14.5 12.5h1.2a1.3 1.3 0 0 1 1.3 1.3v3.4a1.7 1.7 0 0 0 3.4 0V9.3L17 6"/>`,
+    maintenance: '<mask id="mw" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/><path stroke="#000" stroke-width="6.4" d="M3 3l8 8"/><path stroke="#000" stroke-width="4.6" d="m10 10 8 8"/><path stroke="#000" stroke-width="7" stroke-linecap="round" d="m17 17 2.5 2.5"/></mask><path mask="url(#mw)" d="M20.9 5.3a5 5 0 0 1-6.3 6.2l-7.7 8.6a2.2 2.2 0 1 1-3.1-3.1l8.6-7.7a5 5 0 0 1 6.2-6.3l-3 3 .5 1.8 1.8.5z"/><path d="m2.3 4 1.7-1.7a1 1 0 0 1 1.4 0l4.5 4.5a1 1 0 0 1 0 1.4L8.2 9.9a1 1 0 0 1-1.4 0L2.3 5.4a1 1 0 0 1 0-1.4z"/><path stroke="currentColor" stroke-width="2" d="m9 9 7.5 7.5"/><path stroke="currentColor" stroke-width="3.8" stroke-linecap="round" d="m17.2 17.2 2.3 2.3"/>',
+    calendar: '<path fill-rule="evenodd" d="M7 2.3a1 1 0 0 1 1 1V4h8v-.7a1 1 0 0 1 2 0V4h.5A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4H6v-.7a1 1 0 0 1 1-1zM4.9 9.7v8.7c0 .4.3.7.7.7h12.8c.4 0 .7-.3.7-.7V9.7zM7 11.5h2.2v2.2H7zm3.9 0h2.2v2.2h-2.2zm3.9 0H17v2.2h-2.2zM7 15.2h2.2v2.2H7zm3.9 0h2.2v2.2h-2.2z"/>',
+    settings: '<path fill-rule="evenodd" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M10.0 5.2L10.4 2.7L13.6 2.7L14.0 5.2L15.4 5.8L17.4 4.3L19.7 6.6L18.2 8.6L18.8 10.0L21.3 10.4L21.3 13.6L18.8 14.0L18.2 15.4L19.7 17.4L17.4 19.7L15.4 18.2L14.0 18.8L13.6 21.3L10.4 21.3L10.0 18.8L8.6 18.2L6.6 19.7L4.3 17.4L5.8 15.4L5.2 14.0L2.7 13.6L2.7 10.4L5.2 10.0L5.8 8.6L4.3 6.6L6.6 4.3L8.6 5.8zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/>',
+    ads: `<path ${LINE} d="M19 10V4.7A1.7 1.7 0 0 0 17.3 3H6.7A1.7 1.7 0 0 0 5 4.7v14.6A1.7 1.7 0 0 0 6.7 21H11M8.5 7.5h7M8.5 11h4"/><circle ${LINE} cx="15.8" cy="16" r="3"/><path ${LINE} d="m18.2 18.4 2.3 2.3"/>`,
+    history: `<circle ${LINE} cx="12" cy="12" r="8.8"/><path ${LINE} d="M12 7v5.2l3.3 2"/>`,
+    squawk: `<path ${LINE} d="M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.3 3.7V17H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 7.5v3.4M12 13.6v.1"/>`,
+    plane: '<path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5C13 2.7 12.3 2 11.5 2S10 2.7 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+    moon: '<path d="M20.5 14.7A9 9 0 0 1 9.3 3.5a.7.7 0 0 0-.9-.9 10 10 0 1 0 13 13 .7.7 0 0 0-.9-.9z"/>',
+    info: `<circle ${LINE} cx="12" cy="12" r="9"/><path ${LINE} d="M12 11v5.5M12 7.6v.1"/>`,
+    privacy: `<path ${LINE} d="M12 3l7.5 2.8v5.7c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V5.8zM9 12l2.2 2.2L15.3 10"/>`,
+    terms: `<path ${LINE} d="M6.7 3h7L19 8.3v11a1.7 1.7 0 0 1-1.7 1.7H6.7A1.7 1.7 0 0 1 5 19.3V4.7A1.7 1.7 0 0 1 6.7 3zM8.5 12h7M8.5 16h7"/>`,
+    sign: `<path ${LINE} d="M3 17.5c3-1.5 6.5-7 6-11-.3-2-2.7-1.3-2.7 2 0 4 1.2 8.5 3 8.5 1.5 0 2-3 3.2-3s.8 2.5 2 2.5 1.5-1.5 2.5-1.5.8 1.5 4 1.5M3 21h18"/>`,
+    ask: '<path d="M4.5 3h8.8A2.7 2.7 0 0 1 16 5.7v.8h-4.5A4 4 0 0 0 7.5 10.5V13L4.7 15.2a.6.6 0 0 1-1-.5V12.7A2.7 2.7 0 0 1 2 10.2V5.7A2.6 2.6 0 0 1 4.5 3z"/><path d="M11.7 8h7.6A2.7 2.7 0 0 1 22 10.7v4.6a2.7 2.7 0 0 1-1.8 2.5v2.1a.6.6 0 0 1-1 .5L16.3 18h-4.6A2.7 2.7 0 0 1 9 15.3v-4.6A2.7 2.7 0 0 1 11.7 8z"/>',
+    help: `<circle ${LINE} cx="12" cy="12" r="9"/><path ${LINE} d="M9.5 9.7a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.5v.1"/>`,
+    lock: `<path ${LINE} d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10"/><path d="M6.5 10h11a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10z"/>`,
+    out: `<path ${LINE} d="M14 8V5.5A2.5 2.5 0 0 0 11.5 3h-5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h5a2.5 2.5 0 0 0 2.5-2.5V16M9 12h12M18 9l3 3-3 3"/>`,
+    trash: `<path ${LINE} d="M4 6.5h16M9 6.5V4.2A1.2 1.2 0 0 1 10.2 3h3.6A1.2 1.2 0 0 1 15 4.2v2.3M6 6.5l.9 12.7A2 2 0 0 0 8.9 21h6.2a2 2 0 0 0 2-1.8L18 6.5M10 10.5v6.5M14 10.5v6.5"/>`,
+    link: `<path ${LINE} d="M9.5 14.5l5-5M11 6.5l1.7-1.7a4.6 4.6 0 0 1 6.5 6.5L17.5 13M13 17.5l-1.7 1.7a4.6 4.6 0 0 1-6.5-6.5L6.5 11"/>`,
+    check: '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 7.8-5.7 6.6a1 1 0 0 1-1.5 0l-2.7-2.9 1.5-1.4 1.9 2.1 5-5.7z"/>',
+    ring: `<circle ${LINE} cx="12" cy="12" r="9"/>`, down: `<path ${LINE} stroke-width="2.6" d="m5 9 7 7 7-7"/>`,
+    plus: `<path ${LINE} stroke-width="2.6" d="M12 4.5v15M4.5 12h15"/>`, share: `<path ${LINE} d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5.5v11h13V10H17"/>`,
 };
-const icon = (n) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONS[n]}</svg>`;
 
 function hoursLeft(ad) {
     const now = { tach: plane.review.aircraft.tach, hobbs: plane.review.aircraft.hobbs }[ad.hours_type];
@@ -233,7 +251,7 @@ const photoButton = (bucket, path, label) => (path ? `<button class="b t" style=
 const head = (title, sub_, actions = '', back = false) => `<div class="head"><div>${back ? '<a class="up" href="#/maintenance">Maintenance</a>' : ''}<h1>${E(title)}</h1><p>${E(sub_)}</p></div>${actions ? `<div class="btns" style="margin:0">${actions}</div>` : ''}</div>${plane && !plane.own && !plane.review.can_write ? '<p class="banner">View only. The owner\'s Venturi Premium has ended. Your records are safe and you can still make the report.</p>' : ''}`;
 const stat = (label, value, unit, detail, tone) => `<div class="stat ${tone}"><span>${label}</span><b class="num">${value}${unit ? ` <i>${unit}</i>` : ''}</b><small>${E(detail)}</small></div>`;
 const tag = (text, tone) => `<span class="tag ${tone}">${E(text)}</span>`;
-const line = (ic, title, text, right, attrs = '') => `<${attrs ? 'button' : 'div'} class="item" ${attrs}><span class="ic">${icon(ic)}</span><span><b>${E(title)}</b><small class="num">${E(text)}</small></span>${right}</${attrs ? 'button' : 'div'}>`;
+const line = (ic, title, text, right, attrs = '') => `<${attrs ? 'button' : 'div'} class="item" ${attrs}>${ic ? `<span class="ic">${icon(ic)}</span>` : ''}<span><b>${E(title)}</b><small class="num">${E(text)}</small></span>${right}</${attrs ? 'button' : 'div'}>`;
 
 const SEV = { grounded: ['Grounded', 'bad'], defer: ['Defer (INOP)', 'due'], note: ['Note', 'info'] };
 const RANK = { grounded: 0, defer: 1, note: 2 };
@@ -260,7 +278,7 @@ function homeScreen() {
     return head(`Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}${name ? ', ' + name : ''}`, new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))
     + `<div class="stats">${stat('Hobbs time', hrs(m.hobbs_time), 'hr', 'Airframe total', 'blue')}${stat('Tach time', hrs(m.tach_time), 'hr', 'Used for maintenance due', 'sky')}${stat('Last annual', m.last_annual ? nice(m.last_annual) : 'Not entered', '', 'Inspection on file', 'ok')}${stat('Next maintenance', first?.due ? first.due.text.replace(/ (left|overdue)$/, '') : 'None', '', first?.due ? first.i.title + (first.due.left < 0 ? ', overdue' : '') : 'Nothing scheduled', first?.due?.tone || 'ok')}</div>
     <div class="cols"><section class="card"><div class="ch"><h2>Upcoming maintenance</h2><a href="#/maintenance">All items</a></div>
-    ${next.slice(0, 3).map(({ i, due }) => line(i.due_date && i.due_hours == null ? 'calendar' : 'maintenance', i.title, due?.text || 'No due date', due ? tag(due.label, due.tone) : '', `data-a="item" data-v="${E(i.id)}"`)).join('') || '<p class="note" style="margin:0">Nothing coming up.</p>'}</section>
+    ${next.slice(0, 3).map(({ i, due }) => line(i.due_date && i.due_hours == null ? 'calendar' : 'maintenance', i.title, due?.text || 'No due date', due ? tag(due.label, toneOf(due)) : '', `data-a="item" data-v="${E(i.id)}"`)).join('') || '<p class="note" style="margin:0">Nothing coming up.</p>'}</section>
     <section class="card"><div class="ch"><h2>Needs attention</h2><a href="#/maintenance">Maintenance</a></div>
     ${sq.slice(0, 3).map((s) => line('squawk', s.title, s.details || 'Open squawk', tag(...SEV[s.severity]), `data-a="squawk" data-v="${E(s.id)}"`)).join('')}
     ${line('ads', 'Airworthiness directives', m.open_ads ? 'Possible matches to check' : 'Every listed AD has been looked at', tag(m.open_ads ? m.open_ads + ' to look at' : 'Done', m.open_ads ? 'info' : 'ok'), 'data-a="go" data-v="ads"')}</section></div>`;
@@ -276,15 +294,15 @@ function logbookScreen() {
     return head('Logbook', plural(all.length, 'flight') + ' on record')
     + `<div class="stats cards">${stat('Total time', hm(sum(all)), '', 'Every flight logged', 'blue')}${stat('Year to date', hm(sum(all.filter((f) => monthKey(f.date).startsWith(year)))), '', year, 'sky')}${stat('Month to date', hm(sum(all.filter((f) => monthKey(f.date) === month))), '', monthName(month), 'ok')}${stat('Flights logged', all.length, '', 'By everyone on the aircraft', 'due')}</div>
     <label class="find"><span class="vh">Search flights</span><input id="find" type="search" placeholder="${plane.meta.access.pilots ? 'Search by airport or pilot' : 'Search by airport'}" value="${E(ui.find)}"></label>
-    ${groups.map((g) => `<h3 class="group">${monthName(g)}</h3><div class="card list">${list.filter((f) => monthKey(f.date) === g).map((f) =>
-        `<div class="item"><span class="ic">${icon('plane')}</span><span><b>${E((f.departure || '?').toUpperCase())} to ${E((f.arrival || '?').toUpperCase())}</b><small class="num">${[nice(f.date), f.pilot_name, f.tach_end ? `Tach ${hrs(f.tach_start)} to ${hrs(f.tach_end)}` : f.hobbs_end ? `Hobbs ${hrs(f.hobbs_start)} to ${hrs(f.hobbs_end)}` : ''].filter(Boolean).map(E).join(', ')}</small></span><b class="num">${hm(f.duration)}</b></div>`).join('')}</div>`).join('') || `<div class="card"><p class="note" style="margin:0">${q ? 'No flights match.' : 'No flights logged yet.'}</p></div>`}`;
+    ${groups.map((g) => `<h3 class="group">${monthName(g)}</h3><div class="card rows">${list.filter((f) => monthKey(f.date) === g).map((f) =>
+        `<div class="item"><span class="ic">${icon('plane')}</span><span><b>${E((f.departure || '?').toUpperCase())} to ${E((f.arrival || '?').toUpperCase())}</b><small class="num">${[nice(f.date), f.pilot_name, f.tach_end ? `Tach ${hrs(f.tach_start)} to ${hrs(f.tach_end)}` : f.hobbs_end ? `Hobbs ${hrs(f.hobbs_start)} to ${hrs(f.hobbs_end)}` : ''].filter(Boolean).map(E).join(', ')}</small></span><b class="num amount">${hm(f.duration)}</b></div>`).join('')}</div>`).join('') || `<div class="card"><p class="note" style="margin:0">${q ? 'No flights match.' : 'No flights logged yet.'}</p></div>`}`;
 }
 
 function fuelScreen() {
     const l = plane.fuel.slice().sort((a, b) => (a.date < b.date ? 1 : -1)), gal = l.reduce((n, f) => n + Number(f.gallons), 0), paid = l.reduce((n, f) => n + f.gallons * f.price_per_gallon, 0);
     return head('Fuel', plural(l.length, 'fill-up') + ' on record')
     + `<div class="stats cards">${stat('Total gallons', hrs(gal), 'gal', 'Every fill-up logged', 'blue')}${stat('Average price', gal ? money(paid / gal) : 'None', gal ? 'per gal' : '', 'Across every fill-up', 'sky')}${stat('Total paid', money(paid), '', 'Every fill-up logged', 'ok')}</div>
-    <div class="card list">${l.map((f) => `<div class="item"><span class="ic">${icon('fuel')}</span><span><b class="num">${hrs(f.gallons)} gallons</b><small class="num">${[nice(f.date), f.pilot_name, money(f.price_per_gallon) + ' per gallon'].filter(Boolean).map(E).join(', ')}</small></span><b class="num">${money(f.gallons * f.price_per_gallon)}</b></div>`).join('') || '<p class="note" style="margin:14px">Fuel the owners log shows up here.</p>'}</div>`;
+    <div class="card rows">${l.map((f) => `<div class="item"><span class="ic">${icon('fuel')}</span><span><b class="num">${hrs(f.gallons)} gallons</b><small class="num">${[nice(f.date), f.pilot_name, money(f.price_per_gallon) + ' per gallon'].filter(Boolean).map(E).join(', ')}</small></span><b class="num amount">${money(f.gallons * f.price_per_gallon)}</b></div>`).join('') || '<p class="none">Fuel the owners log shows up here.</p>'}</div>`;
 }
 
 function calendarScreen() {
@@ -305,17 +323,22 @@ function calendarScreen() {
 function maintenanceScreen() {
     const { items, squawks } = plane.maint, w = plane.review.can_write, sq = openSquawks(), fixed = squawks.filter((s) => s.status === 'resolved');
     const done = items.filter((i) => i.status === 'completed').sort((a, b) => ((a.last_completed_date || '') < (b.last_completed_date || '') ? 1 : -1));
-    const count = (s) => plane.review.ads.filter((a) => a.status === s).length;
-    const ads = [[count('review') + count('discuss'), 'to look at'], [count('applies'), 'to do'], [count('complied'), 'complied with'], [count('not_applicable'), 'not applicable']].filter(([n]) => n).map((x) => x.join(' ')).join(', ');
-    const item = (i) => line(i.due_date && i.due_hours == null ? 'calendar' : 'maintenance', i.title, i.status === 'completed' ? (i.last_completed_date ? 'Done ' + nice(i.last_completed_date) : '') : dueText(i) || 'No due date', i.status === 'completed' ? tag('Completed', 'ok') : ((d) => tag(d?.label || 'Open', d?.tone || 'info'))(dueIn(i)), `data-a="item" data-v="${E(i.id)}"`);
-    const squawk = (s) => line('squawk', s.title, [s.reporter_name, nice(s.created_at), s.photo_path ? 'Photo' : ''].filter(Boolean).join(', '), s.status === 'resolved' ? tag('Fixed', 'ok') : tag(...SEV[s.severity]), `data-a="squawk" data-v="${E(s.id)}"`);
-    return head('Maintenance', plural(items.length, 'item') + ' tracked', '<button class="b" data-a="go" data-v="report">Report</button>')
-    + `<div class="cols"><section class="card list"><div class="ch"><h2>Maintenance list</h2>${w ? '<button class="b t" data-a="additem">Add item</button>' : ''}</div>
-    ${upcoming().map(({ i }) => item(i)).join('')}${done.map(item).join('') || (items.length ? '' : '<p class="note" style="margin:0 14px 14px">Nothing tracked yet.</p>')}</section>
-    <div class="stack"><section class="card list"><div class="ch"><h2>Squawks <small>${sq.length} open</small></h2>${w ? '<button class="b t" data-a="report">Report squawk</button>' : ''}</div>
-    ${sq.map(squawk).join('') || '<p class="note" style="margin:0 14px 14px">No open squawks.</p>'}${fixed.length ? `<details><summary>${plural(fixed.length, 'fixed squawk')}</summary>${fixed.map(squawk).join('')}</details>` : ''}</section>
-    <section class="card list">${line('ads', 'Airworthiness directives (ADs)', ads || 'No matches in the catalog', '<span class="go">Open</span>', 'data-a="go" data-v="ads"')}${line('history', 'History', 'Who did what, and when', '<span class="go">Open</span>', 'data-a="go" data-v="history"')}</section></div></div>`;
+        const item = (i) => line('', i.title, i.status === 'completed' ? (i.last_completed_date ? 'Done ' + nice(i.last_completed_date) : '') : dueText(i) || 'No due date', i.status === 'completed' ? tag('Completed', 'ok') : ((d) => tag(d?.label || 'Open', toneOf(d)))(dueIn(i)), `data-a="item" data-v="${E(i.id)}"`);
+    const squawk = (s) => line('', s.title, [s.reporter_name, nice(s.created_at), s.photo_path ? 'Photo' : ''].filter(Boolean).join(', '), s.status === 'resolved' ? tag('Fixed', 'ok') : tag(...SEV[s.severity]), `data-a="squawk" data-v="${E(s.id)}"`);
+    const ad = (f, title, text) => `<button class="item" data-a="ads" data-v="${f}"><span><b>${title}</b><small>${text}</small></span><b class="num">${plane.review.ads.filter(FILTERS[f][1]).length}</b>${icon('down', 'chev')}</button>`;
+    const open = upcoming();
+    const part = (title, count, action, body) => `<section class="part"><div class="ch"><h2>${title} <small class="num">${count}</small></h2>${action}</div><div class="card rows">${body}</div></section>`;
+    const add = (a, label) => (w ? `<button class="b t" data-a="${a}">${icon('plus')}${label}</button>` : '');
+    return head('Maintenance', plural(items.length, 'item') + ' tracked', `<button class="b" data-a="go" data-v="history">${icon('history')}History</button><button class="b" data-a="go" data-v="report">${icon('share')}Report</button>`)
+    + part('Maintenance items', open.length + ' open', add('additem', 'Add item'), (open.map(({ i }) => item(i)).join('') || '<p class="none">Nothing open.</p>') + fold('completed', 'Completed', done.map(item)))
+    + part('Squawks', sq.length + ' open', add('report', 'Report squawk'), (sq.map(squawk).join('') || '<p class="none">No open squawks.</p>') + fold('fixed', 'Fixed', fixed.map(squawk)))
+    + part('Airworthiness directives', plural(plane.review.ads.length, 'possible match').replace('matchs', 'matches'), '<button class="b t" data-a="ads" data-v="all">See all</button>',
+        ad('todo', 'To do', 'Not looked at yet, or work still to be done') + ad('complied', 'Complied with', MEANS) + ad('na', 'Not applicable', 'Checked, and not for this aircraft'));
 }
+/** A finished list, closed until it is opened. Stays as it was left while the page is open. */
+const fold = (key, title, rows) => (rows.length ? `<details class="more" data-fold="${key}" ${ui.open?.[key] ? 'open' : ''}><summary>${icon('down')}${title} <small class="num">${rows.length}</small></summary>${rows.join('')}</details>` : '');
+/** Late work in soft red. Solid red is only for a grounded aircraft. */
+const toneOf = (d) => (d?.tone === 'bad' ? 'over' : d?.tone || 'info');
 
 const signedWork = (id) => plane.maint.signed.filter((w) => w.subject_id === id).map((w) => `<div class="entry"><p>${E(w.note)}</p><small class="num">${E(w.name)}${w.certificate ? ', ' + E(w.certificate) + ' (self-reported)' : ''}. ${when(w.at)}</small><br>${photoButton('ad-photos', w.photo_path, 'Show photo')}</div>`).join('');
 const facts = (rows) => `<dl>${rows.filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd class="num">${E(v)}</dd>`).join('')}</dl>`;
@@ -371,6 +394,7 @@ function reportScreen() {
         return [`${E(a.ad_number)}<br>${E(a.title)}`, LABEL[a.status], e ? [[e.reason, e.method, e.note].filter(Boolean).map(E).join('. '), e.done_on ? nice(e.done_on) + (e.done_hours != null ? ', ' + hrs(e.done_hours) + ' ' + E(e.hours_type || 'hours') : '') : '', `Signed by ${E(e.name)}, ${e.role}${e.certificate ? ', ' + E(e.certificate) + ' (self-reported)' : ''}`].filter(Boolean).join('<br>') : '',
             [a.next_due_hours != null ? hrs(a.next_due_hours) + ' ' + E(a.hours_type || 'hours') : '', nice(a.next_due_on)].filter(Boolean).join('<br>')];
     };
+    const recorded = (a) => a.entries.length > 0, unseen = ads.filter((a) => !recorded(a)).length;
     return head('Report', 'Everything recorded about this aircraft', '<button class="b p" data-a="print">Print or save as PDF</button>', true)
     + `<div class="card cover"><div class="pair"><label>Cover<select id="cover">${Object.entries(COVER).map(([k, l]) => `<option value="${k}" ${k === ui.cover ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${ui.cover === 'pick' ? `<label>From<input id="from" type="date" max="${today()}" value="${E(ui.from || '')}"></label><label>To<input id="to" type="date" max="${today()}" value="${E(ui.to || today())}"></label>` : ''}</div></div>
     <div class="card page"><h2>${E(ac.tail_number)} aircraft report</h2><p>${E(planeName(ac))}</p><p class="num">${r ? nice(r[0]) + ' to ' + nice(r[1]) : 'All records'}. Made ${nice(today())} by ${E(home.profile?.name || session.user.email)}.</p>
@@ -380,17 +404,27 @@ function reportScreen() {
     ${table('Squawks', ['Squawk', 'Status', 'Fix', 'Reported'], squawks.map((s) => [E(s.title) + (s.details ? '<br>' + E(s.details) : ''), s.status === 'resolved' ? 'Fixed ' + nice(s.resolved_at) : s.status === 'moved' ? 'Now a maintenance item' : SEV[s.severity][0], work(s.id).join('<br>') || E(s.fix_note), [E(s.reporter_name), nice(s.created_at)].filter(Boolean).join('<br>')]))}
     ${flights ? table('Flights', ['Date', 'Route', 'Meter', 'Time'], flights.map((f) => [nice(f.date), `${E((f.departure || '').toUpperCase())} to ${E((f.arrival || '').toUpperCase())}${f.pilot_name ? '<br>' + E(f.pilot_name) : ''}`, f.tach_end ? `${hrs(f.tach_start)} to ${hrs(f.tach_end)} tach` : f.hobbs_end ? `${hrs(f.hobbs_start)} to ${hrs(f.hobbs_end)} hobbs` : '', hrs((f.duration || 0) / 3600) + ' hrs'])) : '<p class="note sec">Flights are not shared with the mechanic.</p>'}
     ${fuel ? table('Fuel', ['Date', see.pilots ? 'Added by' : '', 'Gallons', 'Paid'], fuel.map((f) => [nice(f.date), E(f.pilot_name), hrs(f.gallons) + ' gal', money(f.gallons * f.price_per_gallon)])) : '<p class="note sec">Fuel is not shared with the mechanic.</p>'}
-    ${SECTIONS.map((s) => { const c = components.find((x) => x.kind === s); return table(`${cap(s)} ADs, as of ${nice(today())}: ${E([c.make, c.model].filter(Boolean).join(' ') || 'not entered')}, serial ${E(c.serial_number) || 'not entered'}`, ['AD', 'Status', 'Method or reason', 'Next due'], ads.filter((a) => a.section === s).map(adRow), 'No matches in the catalog. Check the FAA.'); }).join('')}
-    <p class="note" style="margin:12px 0 0">Most ADs from before mid-1997 are not in the catalog, and some listed may not apply.</p></div>`;
+    ${SECTIONS.map((s) => { const c = components.find((x) => x.kind === s); return table(`${cap(s)} ADs, as of ${nice(today())}: ${E([c.make, c.model].filter(Boolean).join(' ') || 'not entered')}, serial ${E(c.serial_number) || 'not entered'}`, ['AD', 'Status', 'Method or reason', 'Next due'], ads.filter((a) => a.section === s && recorded(a)).map(adRow), 'Nothing recorded yet.'); }).join('')}
+    ${unseen ? `<p class="num" style="margin:14px 0 0"><b>${unseen} other possible ${unseen === 1 ? 'match has' : 'matches have'} nothing recorded and ${unseen === 1 ? 'is' : 'are'} not listed here.</b></p>` : ''}<p class="note" style="margin:12px 0 0">Only ADs with something recorded are listed. Most ADs from before mid-1997 are not in the catalog, and some listed may not apply.</p></div>`;
 }
 
 const PARTS = { logbook: 'logbook', fuel: 'fuel', calendar: 'calendar', costs: 'maintenance costs', pilots: 'pilot names' };
 const alsoSees = (access) => { const l = Object.keys(PARTS).filter((k) => access[k]).map((k) => PARTS[k]); return l.length ? new Intl.ListFormat('en-US').format(l) : 'nothing more'; };
+const initial = () => E((home.profile?.name || session.user.email).split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
+const isDark = () => document.documentElement.classList.contains('dark');
+// Same sections and order as the app's Settings. Owner-only parts stay in the app.
 function settingsScreen() {
-    return head('Settings', session.user.email)
-    + `<div class="stack" style="max-width:760px">${plane && !plane.own ? `<section class="card"><h2>${E(plane.meta.tail_number)}</h2><p class="note" style="margin:6px 0 0">You maintain this${plane.meta.owner ? ' for ' + E(plane.meta.owner) : ''}. You see maintenance, squawks, ADs and hours, plus ${alsoSees(plane.meta.access)}. The owner chooses, and can change it.</p><div class="btns"><button class="b" data-a="leave">Stop maintaining ${E(plane.meta.tail_number)}</button></div></section>` : ''}
-    <section class="card"><h2>Signatures and ADs</h2><p class="note" style="margin:6px 0 0">${AID} Signing here records work and AD reviews for the people on the aircraft. It is not a maintenance record entry or an approval for return to service. Make any required entry in the aircraft's maintenance records. AD lists are possible matches and may be incomplete. Check the FAA for the official rules.</p></section>
-    <section class="card"><h2>Account</h2><p class="note" style="margin:6px 0 0"><a href="/privacy.html">Privacy</a> and <a href="/terms.html">terms</a></p><div class="btns"><button class="b" data-a="signout">Sign out</button></div></section></div>`;
+    const p = home.profile, part = (title, body, foot = '') => `<section><h2>${title}</h2><div class="card rows">${body}</div>${foot ? `<p class="foot">${foot}</p>` : ''}</section>`;
+    const row = (ic, title, text, attrs, cls = '', end = icon('down', 'chev')) => { const t = attrs.startsWith('href') ? 'a' : 'button'; return `<${t} class="item ${cls}" ${attrs}>${icon(ic)}<span><b>${title}</b>${text ? `<small>${text}</small>` : ''}</span>${end}</${t}>`; };
+    const pick = (a, text, leave) => { const on = a.aircraft_id === plane?.id; return `<div class="item tall"><button class="pickme" data-a="open" data-v="${E(a.aircraft_id)}" aria-pressed="${on}">${icon(on ? 'check' : 'ring')}<span><b>${E(a.tail_number)}</b><small>${E(planeName(a))}${a.owner ? ', ' + E(a.owner) : ''}</small><small>${text}</small></span></button>${leave ? `<button class="sq" data-a="leave" data-v="${E(a.aircraft_id)}" aria-label="Stop maintaining ${E(a.tail_number)}">${icon('out')}</button>` : ''}</div>`; };
+    return head('Settings', 'Your profile, aircraft and account')
+    + `<div class="set">${part('Profile', `<div class="item tall"><span class="av big">${initial()}</span><span style="flex:1"><b>${E(p?.name || 'Signed in')}</b><small>${E(session.user.email)}</small>${p?.certificate ? `<small>Cert: ${E(p.certificate)}</small>` : ''}</span></div>`)}
+    ${home.own.length ? part('My aircraft', home.own.map((a) => pick(a, 'Yours. Open it in the app on iPhone or iPad')).join('')) : ''}
+    ${part('Aircraft I maintain', home.maintain.map((a) => pick(a, `You see maintenance, squawks, ADs, hours, ${alsoSees(a.access)}`, true)).join('') + row('link', 'Accept a mechanic invite', 'Paste the link an owner sent you', 'data-a="paste"'), 'The owner chooses what you see, and can change it.')}
+    ${part('Preferences', `<div class="item">${icon('moon')}<span><b>Dark mode</b></span><button class="sw" role="switch" aria-checked="${isDark()}" aria-label="Dark mode" data-a="dark"></button></div>`)}
+    ${part('Membership', `<div class="item">${icon('check')}<span><b>Free for mechanics</b><small>On every aircraft you maintain</small></span></div>`)}
+    ${part('About', row('privacy', 'Privacy Policy', '', 'href="/privacy.html"') + row('terms', 'Terms of Service', '', 'href="/terms.html"') + row('sign', 'Signatures and ADs', '', 'data-a="aid"') + row('ask', 'Ask Venturi', '', 'data-a="ask"') + row('help', 'Help &amp; Support', '', 'href="/support.html"'))}
+    ${part('Account', row('lock', 'Change Password', '', 'data-a="password"') + row('out', 'Sign Out', '', 'data-a="signout"', '', '') + row('trash', 'Delete Account', '', 'data-a="erase"', 'out', ''), 'Deleting your account permanently removes your data from Venturi.')}</div>`;
 }
 
 const SCREENS = { home: homeScreen, logbook: logbookScreen, fuel: fuelScreen, maintenance: maintenanceScreen, calendar: calendarScreen, settings: settingsScreen, ads: adsScreen, history: historyScreen, report: reportScreen };
@@ -412,10 +446,10 @@ function rail() {
     const pick = (a) => `<button class="pk" data-a="open" data-v="${E(a.aircraft_id)}" ${a.aircraft_id === plane?.id ? 'aria-current="true"' : ''}><b>${E(a.tail_number)}</b><small>${E(planeName(a))}</small></button>`;
     const item = (k) => `<a href="#/${k}" ${(SUBS[now] || now) === k ? 'aria-current="page"' : ''}>${icon(k)}<span>${NAMES[k]}</span></a>`;
     return `<a class="logo" href="#/home"><img src="/assets/venturi-mark.svg" alt="" width="27" height="23">Venturi</a>
-    <details class="craft"><summary>${m ? `<span class="ic">${icon('plane')}</span><span><b>${E(m.tail_number)}</b><small>${E([m.make, m.model].filter(Boolean).join(' '))}</small>${plane.own ? '' : `<small class="for">You maintain this${m.owner ? ' for ' + E(m.owner) : ''}</small>`}</span>` : '<span><b>No aircraft</b></span>'}<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+    <details class="craft"><summary>${m ? `<span class="ic">${icon('plane')}</span><span><b>${E(m.tail_number)}</b><small>${E([m.make, m.model].filter(Boolean).join(' '))}</small>${plane.own ? '' : `<small class="for">You maintain this${m.owner ? ' for ' + E(m.owner) : ''}</small>`}</span>` : '<span><b>No aircraft</b></span>'}${icon('down')}</summary>
     <div class="picker">${home.own.length ? `<h3>My aircraft</h3>${home.own.map(pick).join('')}` : ''}${home.maintain.length ? `<h3>Aircraft I maintain</h3>${home.maintain.map(pick).join('')}` : ''}${home.own.length + home.maintain.length ? '' : '<p>An owner has to invite you first.</p>'}</div></details>
-    <nav aria-label="Sections">${item('home')}<h3>Operations</h3>${['logbook', 'fuel', 'maintenance', 'calendar'].filter(shows).map(item).join('')}${item('settings')}</nav>
-    <div class="me"><b>${E(home.profile?.name || 'Signed in')}</b><small>${E(session.user.email)}</small></div>`;
+    <nav aria-label="Sections">${item('home')}<h3>OPERATIONS</h3>${['logbook', 'fuel', 'maintenance', 'calendar'].filter(shows).map(item).join('')}${item('settings')}</nav>
+    <a class="me" href="#/settings"><span class="av">${initial()}</span><span><b>${E(home.profile?.name || 'Signed in')}</b><small>${E(session.user.email)}</small></span></a>`;
 }
 
 function draw() {
@@ -497,6 +531,13 @@ const CLICKS = {
     open: async (v) => { await openPlane(v); if (!shows(section())) window.location.hash = '#/home'; await loadSection(); },
     go: (v) => { go(v); return false; },
     sub: (v) => { ui.sub = v; },
+    ads: (v) => { ui.filter = v; ui.sub = 'ads'; go('ads'); return false; },
+    dark: () => { const on = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('venturi_dark', on ? '1' : '0'); } catch (e) { /* this visit only */ } },
+    aid: () => { modal('Signatures and ADs', `<p class="note">${AID} ${AID_DETAIL}</p><div class="btns"><button class="b p" type="button" data-a="close">OK</button></div>`); return false; },
+    paste: () => { modal('Accept a mechanic invite', `<p class="note">The aircraft's owner sends it to you.</p><form data-f="paste"><label>Invite link<input name="link" required autocomplete="off" spellcheck="false"></label>${bar('Continue')}</form>`); return false; },
+    password: () => { modal('Change Password', `<form data-f="password"><label>Current password<input name="current" type="password" required autocomplete="current-password"></label><label>New password<input name="next" type="password" required minlength="6" autocomplete="new-password"></label><label>Confirm new password<input name="again" type="password" required minlength="6" autocomplete="new-password"></label><p class="note" style="margin:0">Use at least 6 characters.</p>${bar('Save')}</form>`); return false; },
+    erase: () => { modal('Delete Account', `<p class="note">This permanently deletes your Venturi account, including any aircraft only you own. It can't be undone. Work you signed stays on the owner's aircraft.</p><form data-f="erase"><label>Type DELETE to confirm<input name="sure" required autocomplete="off" pattern="DELETE"></label><p class="err" hidden></p><div class="btns" style="margin:0"><button class="b red">Delete Account</button><button class="b" type="button" data-a="close">Cancel</button></div></form>`); return false; },
+    ask: () => { askOpen(); return false; },
     month: (v) => { const d = new Date((ui.month || today().slice(0, 7)) + '-15T12:00'); d.setMonth(d.getMonth() + Number(v)); ui.month = isoDay(d).slice(0, 7); },
     item: (v) => { itemDetail(v); return false; },
     squawk: (v) => { squawkDetail(v); return false; },
@@ -504,7 +545,7 @@ const CLICKS = {
     filter: (v) => { ui.filter = v; ui.ad = null; },
     ad: (v) => { ui.ad = v; if (innerWidth < 900) scrollTo(0, 0); },
     back: () => { ui.ad = null; },
-    signout: async () => { await sb.auth.signOut(); session = home = plane = null; history.replaceState(null, '', window.location.pathname); },
+    signout: async () => { await sb.auth.signOut(); session = home = plane = null; chat = []; history.replaceState(null, '', window.location.pathname); },
     skipinvite: () => { const signedIn = !!session; dropToken(); if (!signedIn) window.location.href = '/login.html?next=mechanic'; },
     print: () => { window.print(); return false; },
     older: async () => {
@@ -526,11 +567,59 @@ const CLICKS = {
     additem: () => { modal('Add maintenance', `<form data-f="additem"><label>Title<input name="title" required maxlength="160"></label><label>Details<textarea name="description" maxlength="2000"></textarea></label><div class="pair"><label>Due date<input name="due_date" type="date"></label><label>Due at hours<input name="due_hours" type="number" step="0.1" min="0" inputmode="decimal"></label><label>Measured by<select name="due_hours_time_type"><option value="tach">Tach</option><option value="hobbs">Hobbs</option></select></label></div>${bar('Add')}</form>`); return false; },
     done: (v, b) => { modal(v === 'squawk' ? 'Sign as fixed' : 'Sign work done', `<p class="note">${E(b.dataset.t)}</p><form data-f="done" data-kind="${E(v)}" data-id="${E(b.dataset.id)}"><label>What you did<textarea name="note" required maxlength="2000"></textarea></label><label>Photo, optional<input name="photo" type="file" accept="image/*"></label>${signBox()}${bar('Sign')}</form>`); return false; },
     serial: (v) => { modal('Suggest ' + v + ' serial number', `<form data-f="serial" data-kind="${E(v)}"><label>Serial number<input name="serial" required maxlength="60"></label>${bar('Send to owner')}</form>`); return false; },
-    leave: () => { modal('Stop maintaining this aircraft', `<p class="note">You lose access to ${E(plane.review.aircraft.tail_number)}. Everything you signed stays on its record.</p><form data-f="leave">${bar('Leave')}</form>`); return false; },
+    leave: (v) => { const a = home.maintain.find((x) => x.aircraft_id === v); modal(`Stop maintaining ${E(a.tail_number)}?`, `<p class="note">You lose access right away. What you signed stays on the aircraft's record. The owner would have to invite you again.</p><form data-f="leave" data-id="${E(v)}">${bar('Leave')}</form>`); return false; },
 };
+
+// Ask Venturi: the app's help chat. The server answers only from what the owner shares.
+let chat = [];
+function askOpen() {
+    const tail = plane?.meta.tail_number;
+    modal('Ask Venturi', `<p class="note" style="margin:0">${tail ? `About ${E(tail)}, or how Venturi works.` : 'How Venturi works.'}</p><div id="chat" role="log" aria-live="polite"></div><form data-f="ask"><div class="askbar"><input name="q" required maxlength="500" autocomplete="off" aria-label="Your question" placeholder="${tail ? 'What is due next?' : 'How do I sign work?'}"><button class="b p">Send</button></div><p class="err" hidden></p></form><p class="foot">Answers can be wrong. Check the records before you act on one.</p><div class="btns"><button class="b" type="button" data-a="close">Done</button></div>`);
+    chatDraw();
+    $('dlg').querySelector('input').focus();
+}
+function chatDraw(wait) {
+    const c = $('chat');
+    if (!c) return;
+    c.innerHTML = chat.map((m) => `<p class="say ${m.mine ? 'mine' : ''}">${E(m.text)}</p>`).join('') + (wait ? '<p class="say">Thinking</p>' : '');
+    c.scrollTop = c.scrollHeight;
+}
+async function askSend(q) {
+    if (!q) return;
+    chat.push({ mine: true, text: q });
+    chatDraw(true);
+    const { data, error } = await sb.functions.invoke('ask-venturi', { body: { message: q, aircraft_id: plane?.id ?? null } });
+    chat.push({ text: error ? 'Ask Venturi could not be reached. Try again, or email support@venturimx.co.' : data.fallback ? data.message : data.answer });
+    chatDraw();
+}
 
 const record = (e) => rpc('ad_record', { p_aircraft: plane.id, p_entry: { ad_number: ui.ad, ...e } });
 const FORMS = {
+    paste: async (d) => {
+        const m = d.link.match(/invite=([0-9a-f]{48})/);
+        if (!m) throw new Error("That isn't a mechanic invite link. Copy the whole link from the owner's message.");
+        invite = { token: m[1], info: await rpc('mech_invite_preview', { p_token: m[1] }) };
+        return '';
+    },
+    password: async (d) => {
+        if (d.next !== d.again) throw new Error("The new passwords don't match.");
+        const email = session.user.email;
+        const check = await sb.auth.signInWithPassword({ email, password: d.current });
+        if (check.error) throw new Error(check.error.code === 'invalid_credentials' ? 'Your current password is incorrect.' : 'Your password could not be checked. Try again.');
+        session = check.data.session;
+        const { error } = await sb.auth.updateUser({ password: d.next });
+        if (error) throw new Error(error.message);
+        return 'Password changed.';
+    },
+    erase: async () => {
+        const { error } = await sb.functions.invoke('delete-account');
+        if (error) throw new Error('Could not delete your account. Check your connection and try again.');
+        await sb.auth.signOut().catch(() => {});
+        session = home = plane = null;
+        history.replaceState(null, '', window.location.pathname);
+        return 'Your account was deleted.';
+    },
+    ask: async (d, f) => { f.reset(); await askSend(d.q.trim()); return null; },
     accept: async (d) => {
         const id = await rpc('mech_accept_invite', { p_token: invite.token, p_name: d.name, p_certificate: d.certificate });
         dropToken();
@@ -563,7 +652,7 @@ const FORMS = {
         return 'Signed. The owner can see it now.';
     },
     serial: async (d, f) => { await rpc('ad_set_component', { p_aircraft: plane.id, p_kind: f.dataset.kind, p_serial: d.serial }); return 'Sent to the owner.'; },
-    leave: async () => { await rpc('mech_remove', { p_aircraft: plane.id, p_user: session.user.id }); plane = null; await reloadHome(); window.location.hash = '#/home'; return 'You no longer have access.'; },
+    leave: async (d, f) => { await rpc('mech_remove', { p_aircraft: f.dataset.id, p_user: session.user.id }); plane = null; await reloadHome(); window.location.hash = '#/home'; return 'You no longer have access.'; },
 };
 
 document.addEventListener('click', async (ev) => {
@@ -578,6 +667,7 @@ document.addEventListener('change', (ev) => {
     if (t.name === 'swap') signForm(t.value, true);
     if (['cover', 'from', 'to'].includes(t.id)) { ui[t.id] = t.value; if (t.id === 'cover' && !ui.to) ui.to = today(); draw(); }
 });
+document.addEventListener('toggle', (ev) => { const k = ev.target.dataset?.fold; if (k) (ui.open ??= {})[k] = ev.target.open; }, true);
 document.addEventListener('input', (ev) => {
     if (ev.target.id !== 'find') return;
     const at = ev.target.selectionStart;
@@ -594,6 +684,7 @@ document.addEventListener('submit', async (ev) => {
     const fromPlane = plane;
     try {
         const message = await FORMS[f.dataset.f](Object.fromEntries(new FormData(f)), f);
+        if (message === null) { btn.disabled = false; return; }   // the chat stays open
         $('dlg').close();
         toast(message);
         if (plane && plane === fromPlane) await reloadPlane();
@@ -617,6 +708,7 @@ async function start() {
 window.addEventListener('hashchange', () => {
     if (window.location.hash.includes('invite=')) { plane = null; boot(); return; }
     ui.ad = null;
+    ui.filter = section() === 'ads' ? ui.filter : 'todo';
     show(true).catch((e) => toast(e.message));
 });
 // The owner may have changed the switches while this tab was in the background.
@@ -625,6 +717,7 @@ document.addEventListener('visibilitychange', async () => {
     const before = JSON.stringify(home);
     try { await reloadHome(); if (JSON.stringify(home) !== before) { if (plane) { const id = plane.id; plane = null; remember(id); await reloadHome(); } await show(); } } catch (e) { /* stays as it was */ }
 });
+$('ask').innerHTML = icon('ask');
 const boot = () => start().catch((e) => {
     $('app').innerHTML = `<div class="card door"><h1>Venturi could not load</h1><p>${E(e.message)}</p><div class="btns"><button class="b p" onclick="location.reload()">Try again</button></div></div>`;
 });
