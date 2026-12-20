@@ -574,7 +574,7 @@ const CLICKS = {
 let chat = [];
 function askOpen() {
     const tail = plane?.meta.tail_number;
-    modal('Ask Venturi', `<p class="note" style="margin:0">${tail ? `About ${E(tail)}, or how Venturi works.` : 'How Venturi works.'}</p><div id="chat" role="log" aria-live="polite"></div><form data-f="ask"><div class="askbar"><input name="q" required maxlength="500" autocomplete="off" aria-label="Your question" placeholder="${tail ? 'What is due next?' : 'How do I sign work?'}"><button class="b p">Send</button></div><p class="err" hidden></p></form><p class="foot">Answers can be wrong. Check the records before you act on one.</p><div class="btns"><button class="b" type="button" data-a="close">Done</button></div>`);
+    modal('Ask Venturi', `<p class="note" style="margin:0">${tail ? `About ${E(tail)}, its ADs, or how Venturi works.` : 'How Venturi works.'}</p><div id="chat" role="log" aria-live="polite"></div><form data-f="ask"><div class="askbar"><input name="q" required maxlength="500" autocomplete="off" aria-label="Your question" placeholder="${tail ? 'What is due next?' : 'How do I sign work?'}"><button class="b p">Send</button></div><p class="err" hidden></p></form><p class="foot">Answers can be wrong. Check the records before you act on one.</p><div class="btns"><button class="b" type="button" data-a="close">Done</button></div>`);
     chatDraw();
     $('dlg').querySelector('input').focus();
 }
