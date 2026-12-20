@@ -536,7 +536,11 @@ const CLICKS = {
     aid: () => { modal('Signatures and ADs', `<p class="note">${AID} ${AID_DETAIL}</p><div class="btns"><button class="b p" type="button" data-a="close">OK</button></div>`); return false; },
     paste: () => { modal('Accept a mechanic invite', `<p class="note">The aircraft's owner sends it to you.</p><form data-f="paste"><label>Invite link<input name="link" required autocomplete="off" spellcheck="false"></label>${bar('Continue')}</form>`); return false; },
     password: () => { modal('Change Password', `<form data-f="password"><label>Current password<input name="current" type="password" required autocomplete="current-password"></label><label>New password<input name="next" type="password" required minlength="6" autocomplete="new-password"></label><label>Confirm new password<input name="again" type="password" required minlength="6" autocomplete="new-password"></label><p class="note" style="margin:0">Use at least 6 characters.</p>${bar('Save')}</form>`); return false; },
-    erase: () => { modal('Delete Account', `<p class="note">This permanently deletes your Venturi account, including any aircraft only you own. It can't be undone. Work you signed stays on the owner's aircraft.</p><form data-f="erase"><label>Type DELETE to confirm<input name="sure" required autocomplete="off" pattern="DELETE"></label><p class="err" hidden></p><div class="btns" style="margin:0"><button class="b red">Delete Account</button><button class="b" type="button" data-a="close">Cancel</button></div></form>`); return false; },
+    erase: async () => {
+        const { data: p } = await sb.from('profiles').select('subscription_tier, subscription_provider').eq('id', session.user.id).maybeSingle();
+        const bill = p?.subscription_tier !== 'premium' ? '' : p.subscription_provider === 'apple' ? '<p class="warn">Apple bills your Premium and will keep charging you until you cancel it. On your iPhone or iPad, open Settings, tap your name, then Subscriptions, and cancel it first.</p>'
+            : p.subscription_provider === 'stripe' ? '<p class="note">Your Premium subscription ends right away, with no refund for unused time.</p>' : '';
+        modal('Delete Account', `<p class="note">This permanently deletes your Venturi account, including any aircraft only you own. It can't be undone. Work you signed stays on the owner's aircraft.</p>${bill}<form data-f="erase"><label>Type DELETE to confirm<input name="sure" required autocomplete="off" pattern="DELETE"></label><p class="err" hidden></p><div class="btns" style="margin:0"><button class="b red">Delete Account</button><button class="b" type="button" data-a="close">Cancel</button></div></form>`); return false; },
     ask: () => { askOpen(); return false; },
     month: (v) => { const d = new Date((ui.month || today().slice(0, 7)) + '-15T12:00'); d.setMonth(d.getMonth() + Number(v)); ui.month = isoDay(d).slice(0, 7); },
     item: (v) => { itemDetail(v); return false; },
@@ -616,7 +620,7 @@ const FORMS = {
     },
     erase: async () => {
         const { error } = await sb.functions.invoke('delete-account');
-        if (error) throw new Error('Could not delete your account. Check your connection and try again.');
+        if (error) throw new Error('Could not delete your account, so nothing was removed. Try again, or email support@venturimx.co.');
         await sb.auth.signOut().catch(() => {});
         session = home = plane = null;
         history.replaceState(null, '', window.location.pathname);
