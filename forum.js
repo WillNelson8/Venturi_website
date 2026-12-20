@@ -424,34 +424,18 @@ function nextDest() {
             localStorage.setItem(NEXT_KEY, JSON.stringify({ k: next, t: Date.now() }));
         } else {
             const saved = JSON.parse(localStorage.getItem(NEXT_KEY) || 'null');
-            if (saved && has(saved.k) && Date.now() - saved.t < NEXT_TTL_MS) next = saved.k;
+            if (saved && has(saved.k) && saved.k !== 'forum' && Date.now() - saved.t < NEXT_TTL_MS) next = saved.k;
         }
     } catch (e) { /* storage blocked: fall back to the URL only */ }
-    return has(next) ? NEXT_MAP[next] : 'forum.html';
+    return has(next) ? NEXT_MAP[next] : NEXT_MAP.mechanic;
 }
 
-// A mechanic who signs in from the plain Log In page lands in the mechanic
-// portal instead of the forum. A page that asked for somewhere specific
-// (?next=..., or one remembered from sign-up) still wins.
-function destWasChosen() {
-    if (new URLSearchParams(window.location.search).has('next')) return true;
-    try {
-        const saved = JSON.parse(localStorage.getItem(NEXT_KEY) || 'null');
-        return !!(saved && Date.now() - saved.t < NEXT_TTL_MS);
-    } catch (e) { return false; }
-}
-
-async function isMechanic(c) {
-    try {
-        const { data, error } = await c.rpc('mech_my_aircraft');
-        if (error || !data) return false;
-        return !!data.profile || (data.maintain || []).length > 0;
-    } catch (e) { return false; }
-}
-
+// The plain Log In page sends everyone (mechanics and owners alike) to the
+// mechanic site. A page that asked for somewhere specific (?next=..., or a
+// CPA/club/premium destination remembered from sign-up) still wins. A
+// remembered 'forum' is ignored so an old forum visit cannot hijack a login.
 async function destFor(c, dest) {
-    if (destWasChosen()) return dest;
-    return (await isMechanic(c)) ? NEXT_MAP.mechanic : dest;
+    return dest;
 }
 
 function goDest(dest) {
