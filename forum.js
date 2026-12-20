@@ -496,8 +496,23 @@ async function initLoginPage(session) {
         }
     });
 
-    if (new URLSearchParams(window.location.search).get('confirmed') === '1') {
-        setMsg(msg, dest === 'forum.html' ? 'Email confirmed. Sign in below to join the discussion.' : 'Email confirmed. Sign in below to continue.', 'success');
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('confirmed') === '1') {
+        const fromApp = qs.get('app') === '1';
+        const onIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (fromApp && onIOS) {
+            // They signed up in the app and tapped the email on this device: hand them back to it.
+            setMsg(msg, 'Email confirmed. Opening Venturi so you can sign in.', 'success');
+            const open = document.createElement('a');
+            open.href = 'venturi://confirmed';
+            open.textContent = 'Open the Venturi app';
+            open.className = 'btn-blue';
+            open.style.cssText = 'width:100%;justify-content:center;margin-top:14px;text-decoration:none;';
+            msg.insertAdjacentElement('afterend', open);
+            setTimeout(() => { window.location.href = 'venturi://confirmed'; }, 300);
+        } else {
+            setMsg(msg, dest === 'forum.html' ? 'Email confirmed. Sign in below to join the discussion.' : 'Email confirmed. Sign in below to continue.', 'success');
+        }
     }
 
     // Sign in
