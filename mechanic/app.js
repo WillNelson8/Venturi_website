@@ -249,7 +249,7 @@ const photoButton = (bucket, path, label) => (path ? `<button class="b t" style=
 
 /** Title line at the top of a screen. `back` is for screens inside Maintenance. */
 const head = (title, sub_, actions = '', back = false) => `<div class="head"><div>${back ? '<a class="up" href="#/maintenance">Maintenance</a>' : ''}<h1>${E(title)}</h1><p>${E(sub_)}</p></div>${actions ? `<div class="btns" style="margin:0">${actions}</div>` : ''}</div>${plane && !plane.own && !plane.review.can_write ? '<p class="banner">View only. The owner\'s Venturi Premium has ended. Your records are safe and you can still make the report.</p>' : ''}`;
-const stat = (label, value, unit, detail, tone) => `<div class="stat ${tone}"><span>${label}</span><b class="num">${value}${unit ? ` <i>${unit}</i>` : ''}</b><small>${E(detail)}</small></div>`;
+const stat = (label, value, unit, detail, tone) => `<div class="stat ${tone}"><span>${label}</span><b class="num${String(value).length > 14 ? ' long' : ''}">${E(value)}${unit ? ` <i>${unit}</i>` : ''}</b><small>${E(detail)}</small></div>`;
 const tag = (text, tone) => `<span class="tag ${tone}">${E(text)}</span>`;
 const line = (ic, title, text, right, attrs = '') => `<${attrs ? 'button' : 'div'} class="item" ${attrs}>${ic ? `<span class="ic">${icon(ic)}</span>` : ''}<span><b>${E(title)}</b><small class="num">${E(text)}</small></span>${right}</${attrs ? 'button' : 'div'}>`;
 
@@ -276,7 +276,7 @@ function homeScreen() {
     const m = plane.meta, next = upcoming(), first = next[0], hour = new Date().getHours(), sq = openSquawks();
     const name = (home.profile?.name || '').split(' ')[0];
     return head(`Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}${name ? ', ' + name : ''}`, new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))
-    + `<div class="stats">${stat('Hobbs time', hrs(m.hobbs_time), 'hr', 'Airframe total', 'blue')}${stat('Tach time', hrs(m.tach_time), 'hr', 'Used for maintenance due', 'sky')}${stat('Last annual', m.last_annual ? nice(m.last_annual) : 'Not entered', '', 'Inspection on file', 'ok')}${stat('Next maintenance', first?.due ? first.due.text.replace(/ (left|overdue)$/, '') : 'None', '', first?.due ? first.i.title + (first.due.left < 0 ? ', overdue' : '') : 'Nothing scheduled', first?.due?.tone || 'ok')}</div>
+    + `<div class="stats">${stat('Hobbs time', hrs(m.hobbs_time), 'hr', 'Airframe total', 'blue')}${stat('Tach time', hrs(m.tach_time), 'hr', 'Used for maintenance due', 'sky')}${stat('Last annual', m.last_annual ? nice(m.last_annual) : 'Not entered', '', 'Inspection on file', 'ok')}${stat('Next maintenance', first?.due ? first.due.text.replace(/ (left|overdue)$/, '') : first ? first.i.title : 'None', '', first?.due ? first.i.title + (first.due.left < 0 ? ', overdue' : '') : first ? (first.i.due_hours != null ? 'Due at ' + dueText(first.i) : 'No due date') : 'Nothing scheduled', first?.due?.tone || (first ? 'blue' : 'ok'))}</div>
     <div class="cols"><section class="card"><div class="ch"><h2>Upcoming maintenance</h2><a href="#/maintenance">All items</a></div>
     ${next.slice(0, 3).map(({ i, due }) => line(i.due_date && i.due_hours == null ? 'calendar' : 'maintenance', i.title, due?.text || 'No due date', due ? tag(due.label, toneOf(due)) : '', `data-a="item" data-v="${E(i.id)}"`)).join('') || '<p class="note" style="margin:0">Nothing coming up.</p>'}</section>
     <section class="card"><div class="ch"><h2>Needs attention</h2><a href="#/maintenance">Maintenance</a></div>
