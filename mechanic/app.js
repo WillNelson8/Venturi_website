@@ -586,10 +586,13 @@ function chatDraw(wait) {
 }
 async function askSend(q) {
     if (!q) return;
+    const id = plane?.id ?? null;
+    // The last three answered questions about this aircraft, so a follow-up makes sense. Kept in this tab only.
+    const history = chat.flatMap((m) => (m.answered && m.plane === id ? [{ question: m.asked, answer: m.text }] : [])).slice(-3);
     chat.push({ mine: true, text: q });
     chatDraw(true);
-    const { data, error } = await sb.functions.invoke('ask-venturi', { body: { message: q, aircraft_id: plane?.id ?? null } });
-    chat.push({ text: error ? 'Ask Venturi could not be reached. Try again, or email support@venturimx.co.' : data.fallback ? data.message : data.answer });
+    const { data, error } = await sb.functions.invoke('ask-venturi', { body: { message: q, aircraft_id: id, history } });
+    chat.push({ text: error ? 'Ask Venturi could not be reached. Try again, or email support@venturimx.co.' : data.fallback ? data.message : data.answer, asked: q, answered: !error && !data.fallback, plane: id });
     chatDraw();
 }
 
