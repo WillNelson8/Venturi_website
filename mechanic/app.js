@@ -84,14 +84,25 @@ const remember = (id) => { try { sessionStorage.setItem('venturi_plane', id); } 
 const recall = () => { try { return sessionStorage.getItem('venturi_plane'); } catch (e) { return null; } };
 
 /** Opens an aircraft, with what Home and Maintenance need. The rest loads with its screen. */
-async function openPlane(id) {
+async function buildPlane(id) {
     const own = home.own.find((a) => a.aircraft_id === id);
-    if (own) plane = { id, meta: own, own: true };
-    else {
+    const [review, maint] = await Promise.all([rpc('ad_review', { p_aircraft: id }), rpc('mech_maintenance', { p_aircraft: id })]);
+    if (own) {
+        // The owner sees what their mechanic sees: every part switched on, view only here.
+        let extra = {};
+        try { const r = await sb.from('aircraft').select('last_annual,last_100_hour,serial_number').eq('id', id).maybeSingle(); extra = r.data || {}; } catch (e) { /* the page still works without it */ }
+        const a = review.aircraft || {};
+        const meta = { ...own, ...extra, owner: '', tach_time: a.tach || 0, hobbs_time: a.hobbs || 0,
+            access: { logbook: true, fuel: true, calendar: true, costs: true, pilots: true },
+            open_ads: (review.ads || []).filter((x) => x.status === 'review' || x.status === 'discuss').length };
+        plane = { id, meta, own: true, review: { ...review, can_write: false }, maint };
+    } else {
         const meta = home.maintain.find((a) => a.aircraft_id === id);
-        const [review, maint] = await Promise.all([rpc('ad_review', { p_aircraft: id }), rpc('mech_maintenance', { p_aircraft: id })]);
         plane = { id, meta, review, maint };
     }
+}
+async function openPlane(id) {
+    await buildPlane(id);
     Object.assign(ui, { filter: 'todo', ad: null, sub: 'ads', month: null, find: '' });
     remember(id);
 }
@@ -105,16 +116,14 @@ async function reloadHome() {
 async function reloadPlane() {
     const id = plane.id;
     await reloadHome();
-    if (plane && plane.id === id && !plane.own) {
-        const keep = plane, meta = home.maintain.find((a) => a.aircraft_id === id);
-        const [review, maint] = await Promise.all([rpc('ad_review', { p_aircraft: id }), rpc('mech_maintenance', { p_aircraft: id })]);
-        plane = { ...keep, meta, review, maint, timeline: null };
+    if (plane && plane.id === id) {
+        await buildPlane(id);
     }
     await loadSection();
 }
 const usage = async (kind) => { plane[kind] ??= await rpc('mech_usage', { p_aircraft: plane.id, p_kind: kind }); };
 async function loadSection() {
-    if (!plane || plane.own) return;
+    if (!plane) return;
     const s = section(), see = plane.meta.access;
     if (s === 'logbook') await usage('flights');
     if (s === 'fuel') await usage('fuel');
@@ -127,7 +136,7 @@ async function loadSection() {
 const SUBS = { ads: 'maintenance', history: 'maintenance', report: 'maintenance' };
 function shows(s) {
     if (s === 'settings') return true;
-    if (!plane || plane.own) return s === 'home';
+    if (!plane) return s === 'home';
     return ['logbook', 'fuel', 'calendar'].includes(s) ? !!plane.meta.access[s] : s in SCREENS;
 }
 function section() {
@@ -248,7 +257,7 @@ const entry = (e) => `<div class="entry"><p><b>${LABEL[e.kind]}</b>${e.is_correc
 const photoButton = (bucket, path, label) => (path ? `<button class="b t" style="padding:0" data-a="photo" data-v="${E(path)}" data-bucket="${bucket}">${label}</button>` : '');
 
 /** Title line at the top of a screen. `back` is for screens inside Maintenance. */
-const head = (title, sub_, actions = '', back = false) => `<div class="head"><div>${back ? '<a class="up" href="#/maintenance">Maintenance</a>' : ''}<h1>${E(title)}</h1><p>${E(sub_)}</p></div>${actions ? `<div class="btns" style="margin:0">${actions}</div>` : ''}</div>${plane && !plane.own && !plane.review.can_write ? '<p class="banner">View only. The owner\'s Venturi Premium has ended. Your records are safe and you can still make the report.</p>' : ''}`;
+const head = (title, sub_, actions = '', back = false) => `<div class="head"><div>${back ? '<a class="up" href="#/maintenance">Maintenance</a>' : ''}<h1>${E(title)}</h1><p>${E(sub_)}</p></div>${actions ? `<div class="btns" style="margin:0">${actions}</div>` : ''}</div>${plane && plane.own ? '<p class="banner">This is your aircraft, shown the way your mechanic sees it. View only here. Make changes in the Venturi app.</p>' : ''}${plane && !plane.own && !plane.review.can_write ? '<p class="banner">View only. The owner\'s Venturi Premium has ended. Your records are safe and you can still make the report.</p>' : ''}`;
 const stat = (label, value, unit, detail, tone) => `<div class="stat ${tone}"><span>${label}</span><b class="num${String(value).length > 14 ? ' long' : ''}">${E(value)}${unit ? ` <i>${unit}</i>` : ''}</b><small>${E(detail)}</small></div>`;
 const tag = (text, tone) => `<span class="tag ${tone}">${E(text)}</span>`;
 const line = (ic, title, text, right, attrs = '') => `<${attrs ? 'button' : 'div'} class="item" ${attrs}>${ic ? `<span class="ic">${icon(ic)}</span>` : ''}<span><b>${E(title)}</b><small class="num">${E(text)}</small></span>${right}</${attrs ? 'button' : 'div'}>`;
@@ -272,7 +281,6 @@ const dueText = (i) => [nice(i.due_date), i.due_hours != null ? hrs(i.due_hours)
 
 function homeScreen() {
     if (!plane) return head('No aircraft yet', "An aircraft owner with Venturi Premium can invite you from their Settings. Open the link they send you.");
-    if (plane.own) return head(plane.meta.tail_number, planeName(plane.meta)) + `<div class="card"><h2>This one is yours</h2><p class="note" style="margin:8px 0 0">Open it in the Venturi app on iPhone or iPad. The browser is for aircraft you maintain for someone else.</p></div>`;
     const m = plane.meta, next = upcoming(), first = next[0], hour = new Date().getHours(), sq = openSquawks();
     const name = (home.profile?.name || '').split(' ')[0];
     return head(`Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}${name ? ', ' + name : ''}`, new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))
@@ -419,7 +427,7 @@ function settingsScreen() {
     const pick = (a, text, leave) => { const on = a.aircraft_id === plane?.id; return `<div class="item tall"><button class="pickme" data-a="open" data-v="${E(a.aircraft_id)}" aria-pressed="${on}">${icon(on ? 'check' : 'ring')}<span><b>${E(a.tail_number)}</b><small>${E(planeName(a))}${a.owner ? ', ' + E(a.owner) : ''}</small><small>${text}</small></span></button>${leave ? `<button class="sq" data-a="leave" data-v="${E(a.aircraft_id)}" aria-label="Stop maintaining ${E(a.tail_number)}">${icon('out')}</button>` : ''}</div>`; };
     return head('Settings', 'Your profile, aircraft and account')
     + `<div class="set">${part('Profile', `<div class="item tall"><span class="av big">${initial()}</span><span style="flex:1"><b>${E(p?.name || 'Signed in')}</b><small>${E(session.user.email)}</small>${p?.certificate ? `<small>Cert: ${E(p.certificate)}</small>` : ''}</span></div>`)}
-    ${home.own.length ? part('My aircraft', home.own.map((a) => pick(a, 'Yours. Open it in the app on iPhone or iPad')).join('')) : ''}
+    ${home.own.length ? part('My aircraft', home.own.map((a) => pick(a, 'Yours. See what your mechanic sees')).join('')) : ''}
     ${part('Aircraft I maintain', home.maintain.map((a) => pick(a, `You see maintenance, squawks, ADs, hours, ${alsoSees(a.access)}`, true)).join('') + row('link', 'Accept a mechanic invite', 'Paste the link an owner sent you', 'data-a="paste"'), 'The owner chooses what you see, and can change it.')}
     ${part('Preferences', `<div class="item">${icon('moon')}<span><b>Dark mode</b></span><button class="sw" role="switch" aria-checked="${isDark()}" aria-label="Dark mode" data-a="dark"></button></div>`)}
     ${part('Membership', `<div class="item">${icon('check')}<span><b>Free for mechanics</b><small>On every aircraft you maintain</small></span></div>`)}
@@ -720,7 +728,7 @@ window.addEventListener('hashchange', () => {
 });
 // The owner may have changed the switches while this tab was in the background.
 document.addEventListener('visibilitychange', async () => {
-    if (document.hidden || !session || !plane || plane.own || $('dlg').open || document.activeElement?.id === 'find') return;
+    if (document.hidden || !session || !plane || $('dlg').open || document.activeElement?.id === 'find') return;
     const before = JSON.stringify(home);
     try { await reloadHome(); if (JSON.stringify(home) !== before) { if (plane) { const id = plane.id; plane = null; remember(id); await reloadHome(); } await show(); } } catch (e) { /* stays as it was */ }
 });
