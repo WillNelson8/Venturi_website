@@ -1,8 +1,8 @@
 /* Mechanic portal. Sizes, colors and spacing follow the app (VenturiTheme.swift). */
-:root{color-scheme:light;--blue:#4260ff;--sky:#0ea5e9;--link:#3350f0;--ink:#0b1220;--ink2:#566070;--ink3:#667084;--faint:#9aa3b2;--line:#0b122014;--ok:#0a7a54;--due:#965900;--bad:#c23a3a;--card:#fff;--rail:#eaf0fb;--field:#f7f9ff;--fill:#4260ff14;--fill2:#4260ff24;--bg1:#dce7fb;--bg2:#eaf1fe;--lift:0 10px 26px #2440a012;--btn:linear-gradient(90deg,#4260ff,#0ea5e9)}
+:root{color-scheme:light;--blue:#4260ff;--sky:#0ea5e9;--link:#4260ff;--ink:#0c1628;--ink2:#374060;--ink3:#5b6a8f;--faint:#8994b8;--line:#d7e2fb;--ok:#0a7a54;--due:#965900;--bad:#c23a3a;--card:#fff;--rail:#f4f8ff;--field:#f1f5ff;--fill:#eef3ff;--fill2:#d9e3ff;--bg1:#c9dbfb;--bg2:#eef3fe;--lift:0 12px 30px #1c355e14;--btn:linear-gradient(90deg,#4260ff,#2f86f6 60%,#0ea5e9)}
 :root.dark{color-scheme:dark;--link:#93a5ff;--ink:#f2f5fa;--ink2:#a7b3c6;--ink3:#93a0b5;--faint:#6b7689;--line:#ffffff1a;--ok:#4fce9f;--due:#f0ab4a;--bad:#ff8d8d;--card:#1a2335;--rail:#111a2b;--field:#121a2a;--fill:#6f86ff29;--fill2:#6f86ff3d;--bg1:#0e1626;--bg2:#0a111f;--lift:0 10px 26px #0005}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,Geist,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 900px) var(--bg2) fixed;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,Geist,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 460px) var(--bg2) fixed;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2}
 h1{font-size:27px;font-weight:800;letter-spacing:-.015em}h2{font-size:17px;font-weight:700;letter-spacing:-.01em}h3{font-size:15px;font-weight:700}
 a{color:var(--link)}
@@ -35,13 +35,13 @@ main{max-width:1240px;margin:auto;padding:6px 20px 80px}
 .picker p{margin:12px;color:var(--ink2)}
 .pk{width:100%;text-align:left;padding:9px 12px;border-radius:11px;min-height:50px}.pk:hover{background:var(--fill)}.pk[aria-current]{background:var(--fill2)}
 .me{margin-top:auto;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-decoration:none}.me b,.me small{display:block;overflow-wrap:anywhere}.me b{font-size:14px}.me small{font-size:12.5px;color:var(--ink2)}
-.av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4260ff,#0ea5e9);color:#fff;font-size:14px;font-weight:700;flex:none}.av.big{width:60px;height:60px;font-size:23px}
+.av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4260ff,#2f86f6 60%,#0ea5e9);color:#fff;font-size:14px;font-weight:700;flex:none}.av.big{width:60px;height:60px;font-size:23px}
 .head{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;margin-bottom:26px}.head p:not(.banner){color:var(--ink2);margin-top:3px;font-size:14px}
 .up{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;font-weight:600}.up::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 8px 0 3px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:28px}
 .stat{position:relative;padding-left:15px}.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:var(--blue)}
 .stat span{display:block;font-size:13px;font-weight:600;color:var(--ink2)}.stat b{display:block;font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin:3px 0}.stat i{font:700 14px/1 inherit;font-style:normal;font-size:14px;color:var(--ink3)}.stat small{display:block;font-size:12.5px;color:var(--ink2)}
-.stat.sky::before{background:var(--sky)}.stat.ok::before{background:#0e9f6e}.stat.due::before{background:#b26b00}.stat.bad::before{background:#d64545}
+.stat.sky::before{background:var(--sky)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start}
 /* One thing per section: its name above, its rows in one card */
 .part{margin-bottom:30px}.part>.ch{min-height:44px;padding:0 4px 4px}.part>.ch h2{font-size:18px}
@@ -88,7 +88,7 @@ button.item:hover,a.item:hover{background:var(--fill)}.card:not(.rows)>button.it
 .st{font-size:13.5px;font-weight:600;text-align:right;max-width:130px}
 .review{color:var(--link)}.applies{color:var(--due)}.complied{color:var(--ok)}.na{color:var(--ink2)}.discuss{color:var(--bad)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.b{min-height:46px;padding:0 18px;border-radius:13px;font-weight:600;font-size:14.5px;background:var(--fill);color:var(--link)}.b:hover{background:var(--fill2)}
+.b{min-height:46px;padding:0 22px;border-radius:23px;font-weight:600;font-size:14.5px;background:var(--fill);color:var(--link)}.b:hover{background:var(--fill2)}
 .b.p{background:var(--btn);color:#fff;box-shadow:0 8px 18px #4260ff3d}
 .b.t{background:none;padding:0 8px}.b.red{background:#c23a3a;color:#fff}
 .b .i{width:17px;height:17px}.b:has(.i){display:inline-flex;align-items:center;gap:8px}
@@ -108,7 +108,7 @@ dialog{border:0;border-radius:24px;padding:24px;width:min(560px,calc(100vw - 24p
 dialog::backdrop{background:#0c162866}
 dialog h2{font-size:20px;margin-bottom:8px}dialog .note{margin-bottom:16px}
 .sign{background:var(--fill);border-radius:14px;padding:14px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b1220;color:#fff;border-radius:16px;padding:12px 18px;width:max-content;max-width:calc(100vw - 24px);z-index:9}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0c1628;color:#fff;border-radius:16px;padding:12px 18px;width:max-content;max-width:calc(100vw - 24px);z-index:9}
 .toast:empty{display:none}
 .hist{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 20px;padding:15px 0;border-top:1px solid var(--line)}
 .hist:first-of-type{border:0}.hist time{color:var(--ink2)}
