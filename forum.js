@@ -430,6 +430,30 @@ function nextDest() {
     return has(next) ? NEXT_MAP[next] : 'forum.html';
 }
 
+// A mechanic who signs in from the plain Log In page lands in the mechanic
+// portal instead of the forum. A page that asked for somewhere specific
+// (?next=..., or one remembered from sign-up) still wins.
+function destWasChosen() {
+    if (new URLSearchParams(window.location.search).has('next')) return true;
+    try {
+        const saved = JSON.parse(localStorage.getItem(NEXT_KEY) || 'null');
+        return !!(saved && Date.now() - saved.t < NEXT_TTL_MS);
+    } catch (e) { return false; }
+}
+
+async function isMechanic(c) {
+    try {
+        const { data, error } = await c.rpc('mech_my_aircraft');
+        if (error || !data) return false;
+        return !!data.profile || (data.maintain || []).length > 0;
+    } catch (e) { return false; }
+}
+
+async function destFor(c, dest) {
+    if (destWasChosen()) return dest;
+    return (await isMechanic(c)) ? NEXT_MAP.mechanic : dest;
+}
+
 function goDest(dest) {
     try { localStorage.removeItem(NEXT_KEY); } catch (e) { /* ignore */ }
     window.location.href = dest;
@@ -442,7 +466,7 @@ async function initLoginPage(session) {
 
     // Already signed in: bounce to wherever they were headed
     if (session && !window.location.hash.includes('type=recovery')) {
-        goDest(dest);
+        goDest(await destFor(c, dest));
         return;
     }
 
@@ -496,7 +520,8 @@ async function initLoginPage(session) {
             console.error('signin error:', error);
             return;
         }
-        goDest(dest);
+        setMsg(msg, 'Signed in.', 'success');
+        goDest(await destFor(c, dest));
     });
 
     // Create account (same account as the iOS app)
