@@ -41,7 +41,7 @@ main{max-width:1240px;margin:auto;padding:6px 20px 80px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:28px}
 .stat{position:relative;padding-left:15px}.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:var(--blue)}
 .stat span{display:block;font-size:13px;font-weight:600;color:var(--ink2)}.stat b{display:block;font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin:3px 0}.stat i{font:700 14px/1 inherit;font-style:normal;font-size:14px;color:var(--ink3)}.stat small{display:block;font-size:12.5px;color:var(--ink2)}
-.stat.sky::before{background:var(--sky)}
+.stat.sky::before{background:var(--sky)}.stat b.long{font-size:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start}
 /* One thing per section: its name above, its rows in one card */
 .part{margin-bottom:30px}.part>.ch{min-height:44px;padding:0 4px 4px}.part>.ch h2{font-size:18px}
