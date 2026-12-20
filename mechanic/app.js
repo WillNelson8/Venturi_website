@@ -323,7 +323,7 @@ const closeBar = (extra = '') => `<div class="btns">${extra}<button class="b" ty
 
 function itemDetail(id) {
     const i = plane.maint.items.find((x) => x.id === id), work = signedWork(id), open = i.status !== 'completed' && plane.review.can_write;
-    modal(E(i.title), facts([['Status', { open: 'Open', in_progress: 'In progress', completed: 'Completed' }[i.status] || cap(i.status)], ['Due', dueText(i)], ['Last done', nice(i.last_completed_date)], ['Details', i.description], ['Notes', (i.notes || []).join('\n')],
+    modal(E(i.title), facts([['Status', { open: 'Open', in_progress: 'In progress', completed: 'Completed' }[i.status] || cap(i.status)], ['Due', dueText(i)], ['Last done', nice(i.last_completed_date)], ['Details', i.description], ['Notes', (i.notes || []).filter((n) => !plane.maint.signed.some((w) => w.subject_id === id && n.endsWith(w.note))).join('\n')],
         ['Cost', i.cost != null ? money(i.cost) : ''], ['Paid by', i.paid_by], ['Split with', (i.split_with || []).join(', ')]])
         + (work ? `<h3>Signed work</h3>${work}` : '')
         + closeBar(!open ? '' : i.is_airworthiness_directive ? '<button class="b p" type="button" data-a="go" data-v="ads">Sign it on the AD list</button>' : `<button class="b p" type="button" data-a="done" data-v="item" data-id="${E(i.id)}" data-t="${E(i.title)}">Sign work done</button>`));
