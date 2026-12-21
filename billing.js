@@ -24,8 +24,13 @@ const PORTAL_FN = SUPABASE_URL + '/functions/v1/create-portal-session';
 // Pricing copy (display only — the real charge comes from the Stripe Price ids
 // configured on the edge function). Keep these in sync with Stripe.
 const PLANS = {
-    monthly: { amount: '$24.99', per: '/mo', sub: 'Billed monthly. Cancel anytime.', cap: 'Billed monthly. Cancel anytime.', save: false },
-    annual:  { amount: '$250', per: '/yr', sub: 'Billed annually. Cancel anytime.', cap: "That's about $20.83/mo, billed once a year. Save ~$50.", save: true },
+    monthly: { amount: '$24.99', per: '/mo', sub: 'For owners. 30 days free.', cap: 'Billed monthly. Cancel anytime.', save: false },
+    annual:  { amount: '$250', per: '/yr', sub: 'About $20.83/mo. 30 days free.', cap: 'Billed once a year. Cancel anytime.', save: true },
+};
+// Student plan (display only; Stripe products set the real price).
+const STUDENT_PLANS = {
+    monthly: { amount: '$10', per: '/mo', sub: 'For student pilots. 14 days free.' },
+    annual:  { amount: '$100', per: '/yr', sub: 'About $8.33/mo. 14 days free.' },
 };
 
 // Partner pages (/cpa/, /clubs/) declare <body data-partner="cpa">. They show
@@ -112,6 +117,13 @@ function renderPrice() {
     if (sub) sub.textContent = p.sub;
     if (cap) cap.textContent = p.cap;
     if (save) save.style.display = p.save ? 'inline-block' : 'none';
+    const st = STUDENT_PLANS[selectedPlan];
+    const sAmt = document.getElementById('studentPrice');
+    const sPer = document.getElementById('studentPer');
+    const sSub = document.getElementById('studentSub');
+    if (sAmt) sAmt.textContent = st.amount;
+    if (sPer) sPer.textContent = st.per;
+    if (sSub) sSub.textContent = st.sub;
 }
 
 function wireToggle() {
@@ -234,7 +246,7 @@ function setStudentMsg(text, type) {
 }
 
 function studentButtons() {
-    return ['studentMonthlyBtn', 'studentAnnualBtn'].map((id) => document.getElementById(id)).filter(Boolean);
+    return ['studentBtn'].map((id) => document.getElementById(id)).filter(Boolean);
 }
 
 async function startStudentCheckout(c, plan) {
@@ -272,13 +284,12 @@ function wireStudent(c, profile) {
         if (note) note.textContent = profile.subscription_tier === 'student'
             ? (profile.subscription_provider === 'apple'
                 ? 'You have the Student plan, billed through the App Store. Manage it in iPhone Settings.'
-                : 'You have the Student plan. Manage billing from the button above, or email support@venturimx.co.')
+                : 'You have the Student plan. Manage it from Premium, or email support@venturimx.co.')
             : 'You have Premium, which already includes everything in Student.';
         return;
     }
-    const [m, a] = studentButtons();
-    if (m) m.addEventListener('click', () => startStudentCheckout(c, 'student_monthly'));
-    if (a) a.addEventListener('click', () => startStudentCheckout(c, 'student_annual'));
+    const [b] = studentButtons();
+    if (b) b.addEventListener('click', () => startStudentCheckout(c, selectedPlan === 'annual' ? 'student_annual' : 'student_monthly'));
 }
 
 (async function () {
