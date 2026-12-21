@@ -340,7 +340,7 @@ function wireStudent(c, profile) {
     if (!session) {
         wireStudent(c, null);
         if (btn) {
-            btn.textContent = PARTNER ? 'Sign in to claim member price' : 'Sign in to upgrade';
+            btn.textContent = PARTNER ? 'Sign in to claim member price' : 'Start free trial';
             btn.addEventListener('click', () => { window.location.href = LOGIN_URL; });
         }
         return;

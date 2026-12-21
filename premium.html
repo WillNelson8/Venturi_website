@@ -75,7 +75,7 @@
     padding: 2px 9px; border-radius: 100px;
   }
   .plan-tag { font-size: 14px; color: var(--text-2); line-height: 1.5; margin: 16px 0 18px; position: relative; z-index: 1; }
-  .plan-feats { list-style: none; display: flex; flex-direction: column; gap: 11px; margin: 20px 0 26px; position: relative; z-index: 1; flex: 1; }
+  .plan-feats { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 22px 0 28px; position: relative; z-index: 1; flex: 1; }
   .plan-feats li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; color: var(--text-2); line-height: 1.45; }
   .plan-feats li strong { color: var(--text); font-weight: 600; }
   .check {
@@ -104,7 +104,12 @@
   /* STUDENT PLAN */
   .plan-card.student { border: 1.5px solid rgba(66,96,255,0.22); }
   .student .check, .premium .check { background: linear-gradient(135deg,#4260FF 0%,#0EA5E9 100%); }
-  .plan-note { font-size: 12px; color: var(--text-3); text-align: center; margin-top: 10px; position: relative; z-index: 1; }
+  .plan-note { font-size: 12px; color: var(--text-3); text-align: center; margin-top: 10px; min-height: 18px; position: relative; z-index: 1; }
+  .plan-foot { margin-top: auto; position: relative; z-index: 1; }
+  .plan-foot .btn-blue, .plan-foot .btn-ghost { height: 50px; padding: 0 13px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  .plan-foot .form-msg:empty { display: none; }
+  .plan-sub { white-space: nowrap; }
+  .plan-feats li { white-space: nowrap; }
   #studentMsg { text-align: center; }
 
   /* TRUST ROW */
@@ -184,12 +189,17 @@
         <div class="plan-price"><span class="amt">$0</span><span class="per">forever</span></div>
         <div class="plan-sub">Try Venturi on one aircraft.</div>
         <ul class="plan-feats">
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>1 aircraft</strong> with FAA autofill</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Log flights</strong> and keep your logbook</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Ask Venturi</strong> help chat</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Every feature</strong> on a plane a Premium owner shares with you</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>1 aircraft</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>FAA autofill</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Flight logging</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Your logbook</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Ask Venturi chat</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Full access on shared planes</span></li>
         </ul>
-        <a href="index.html#preview" class="btn-ghost">Get the app</a>
+        <div class="plan-foot">
+          <a href="index.html#preview" class="btn-ghost">Get the app</a>
+          <p class="plan-note">No card needed.</p>
+        </div>
       </div>
 
       <div class="plan-card student glass" id="studentCard">
@@ -198,16 +208,20 @@
         <div class="plan-sub" id="studentSub">For student pilots. 14 days free.</div>
         <ul class="plan-feats">
           <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Everything in Free</strong></span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Training goals</strong> and progress</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Training costs</strong> and cost to finish</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Lesson journal</strong></span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>ForeFlight import</strong> and logbook export</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Currency reminders</strong></span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Pre-flight checklist</strong> and weather</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Training goals</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Training costs</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Cost to finish estimate</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Lesson journal</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>ForeFlight import</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Logbook export</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Currency reminders</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Checklist and weather</span></li>
         </ul>
-        <button class="btn-blue" id="studentBtn" type="button">Start free trial</button>
-        <p class="plan-note" id="studentNote">Turn on Student pilot in the app.</p>
-        <p class="form-msg" id="studentMsg"></p>
+        <div class="plan-foot">
+          <button class="btn-blue" id="studentBtn" type="button">Start free trial</button>
+          <p class="plan-note" id="studentNote">Turn on Student pilot in the app.</p>
+          <p class="form-msg" id="studentMsg"></p>
+        </div>
       </div>
 
       <div class="plan-card premium glass" id="premiumCard">
@@ -217,16 +231,19 @@
         <div class="plan-sub" id="premiumSub">For owners. 30 days free.</div>
         <ul class="plan-feats">
           <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Everything in Student</strong></span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Unlimited aircraft</strong></span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Co-owners ride free</strong></span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Cost splits</strong> and settle up</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Maintenance and AD tracking</strong></span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Mechanic portal</strong> for your mechanic</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Fuel, trips</strong> and analytics</span></li>
-          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Forum posting</strong> and priority support</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Unlimited aircraft</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Co-owners ride free</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Cost splits and settle up</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Maintenance and ADs</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Mechanic portal</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Fuel and trips</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Analytics</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Forum and priority support</span></li>
         </ul>
 
-        <button class="btn-blue" id="upgradeBtn">Upgrade to Premium</button>
+        <div class="plan-foot">
+          <button class="btn-blue" id="upgradeBtn">Start free trial</button>
+          <p class="plan-note">Cancel anytime.</p>
 
         <div id="premiumActive">
           <div class="pa-check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -237,6 +254,7 @@
 
         <p class="form-msg" id="billingMsg"></p>
         <p id="comingSoon">Premium is launching soon. Leave your email on the home page to be notified the moment it opens.</p>
+        </div>
       </div>
     </div>
 
