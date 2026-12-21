@@ -85,6 +85,8 @@
   .premium .check { background: linear-gradient(135deg,#4260FF 0%,#0EA5E9 100%); }
   .free .check { background: rgba(120,140,175,0.18); }
   .free .check svg { stroke: var(--text-3); }
+  .student-card .check { background: linear-gradient(135deg,#4260FF 0%,#0EA5E9 100%); }
+  .student-card .check svg { stroke: #fff; }
   .plan-card .btn-blue, .plan-card .btn-ghost { width: 100%; justify-content: center; font-size: 15px; padding: 13px; position: relative; z-index: 1; }
 
   /* PREMIUM-ACTIVE STATE (replaces the buy CTA when already subscribed) */
@@ -100,6 +102,18 @@
 
   #comingSoon { display: none; position: relative; z-index: 1; margin-top: 14px; font-size: 13px; color: var(--text-3); line-height: 1.5; text-align: center; }
   #billingMsg { text-align: center; }
+
+  /* STUDENT PLAN */
+  .student-card {
+    max-width: 880px; margin: 22px auto 0; padding: 28px 32px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+  }
+  .student-card .plan-tag { margin: 10px 0 0; }
+  .student-card .plan-feats { margin: 16px 0 0; gap: 10px; }
+  .student-actions { display: flex; flex-direction: column; gap: 10px; }
+  .student-actions .btn-blue, .student-actions .btn-ghost { width: 100%; justify-content: center; font-size: 15px; padding: 13px; }
+  .student-actions .note { font-size: 12.5px; color: var(--text-3); line-height: 1.5; text-align: center; }
+  #studentMsg { text-align: center; }
 
   /* TRUST ROW */
   .trust-row {
@@ -127,6 +141,7 @@
   @media (max-width: 760px) {
     .pricing-grid { grid-template-columns: 1fr; max-width: 440px; }
     .plan-card.premium { order: -1; }
+    .student-card { grid-template-columns: 1fr; max-width: 440px; padding: 28px 24px; }
     .page-head h1 { font-size: 30px; }
   }
 </style>
@@ -211,6 +226,25 @@
 
         <p class="form-msg" id="billingMsg"></p>
         <p id="comingSoon">Premium is launching soon. Leave your email on the home page to be notified the moment it opens.</p>
+      </div>
+    </div>
+
+    <!-- Student plan (student pilot mode in the app) -->
+    <div class="student-card glass" id="studentCard">
+      <div>
+        <div class="plan-name">Student</div>
+        <p class="plan-tag">Learning to fly on a school or club plane? Track your training, not someone else's aircraft.</p>
+        <ul class="plan-feats">
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Training goals, journal and costs</strong>, with an estimate of what it will cost to finish.</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>ForeFlight import and logbook export</strong>, and currency reminders.</span></li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>The <strong>pre-flight checklist and weather</strong> on the planes you train in.</span></li>
+        </ul>
+      </div>
+      <div class="student-actions">
+        <button class="btn-blue" id="studentMonthlyBtn" type="button">Start 14-day free trial, monthly</button>
+        <button class="btn-ghost" id="studentAnnualBtn" type="button">Start 14-day free trial, yearly</button>
+        <p class="note" id="studentNote">Turn on Student pilot in the app under Settings &gt; Preferences. Your price is shown at checkout. Premium already includes everything in Student.</p>
+        <p class="form-msg" id="studentMsg"></p>
       </div>
     </div>
 

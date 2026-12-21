@@ -210,6 +210,9 @@ async function startCheckout(c) {
         } else if (out.error === 'already_premium') {
             setMsg('You already have Premium. Thank you.', 'success');
             if (btn) btn.disabled = false;
+        } else if (out.error === 'already_student') {
+            setMsg('You have the Student plan. To move to Premium, email support@venturimx.co and we will switch it for you.', 'info');
+            if (btn) btn.disabled = false;
         } else {
             setMsg('Could not start checkout. Please try again, or email support@venturimx.co.', 'error');
             if (btn) btn.disabled = false;
@@ -219,6 +222,63 @@ async function startCheckout(c) {
         setMsg('Something went wrong. Please try again shortly.', 'error');
         if (btn) btn.disabled = false;
     }
+}
+
+// Student plan: its own buttons, sent as plan student_monthly / student_annual.
+// The 14-day trial and the price come from the server and Stripe.
+function setStudentMsg(text, type) {
+    const m = document.getElementById('studentMsg');
+    if (!m) return;
+    m.textContent = text;
+    m.className = 'form-msg ' + (type || '');
+}
+
+function studentButtons() {
+    return ['studentMonthlyBtn', 'studentAnnualBtn'].map((id) => document.getElementById(id)).filter(Boolean);
+}
+
+async function startStudentCheckout(c, plan) {
+    const { data: { session: s } } = await c.auth.getSession();
+    if (!s) { window.location.href = '/login.html?next=premium'; return; }
+    studentButtons().forEach((b) => { b.disabled = true; });
+    setStudentMsg('Redirecting to secure checkout...', 'info');
+    try {
+        const res = await fetch(CHECKOUT_FN, {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + s.access_token, 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ plan }),
+        });
+        const out = await res.json();
+        if (res.ok && out.url) { window.location.href = out.url; return; }
+        if (out.error === 'already_premium') setStudentMsg('You have Premium, which already includes everything in Student.', 'success');
+        else if (out.error === 'already_student') setStudentMsg('You already have the Student plan. Thank you.', 'success');
+        else setStudentMsg('Could not start checkout. Please try again, or email support@venturimx.co.', 'error');
+    } catch (e) {
+        console.error('student checkout error:', e);
+        setStudentMsg('Something went wrong. Please try again shortly.', 'error');
+    }
+    studentButtons().forEach((b) => { b.disabled = false; });
+}
+
+function wireStudent(c, profile) {
+    const card = document.getElementById('studentCard');
+    if (!card) return;
+    // Partner pages sell discounted Premium only.
+    if (PARTNER) { card.style.display = 'none'; return; }
+    const paid = profile && profile.subscription_provider !== 'promo';
+    if (paid && (profile.subscription_tier === 'premium' || profile.subscription_tier === 'student')) {
+        studentButtons().forEach((b) => { b.style.display = 'none'; });
+        const note = document.getElementById('studentNote');
+        if (note) note.textContent = profile.subscription_tier === 'student'
+            ? (profile.subscription_provider === 'apple'
+                ? 'You have the Student plan, billed through the App Store. Manage it in iPhone Settings.'
+                : 'You have the Student plan. Manage billing from the button above, or email support@venturimx.co.')
+            : 'You have Premium, which already includes everything in Student.';
+        return;
+    }
+    const [m, a] = studentButtons();
+    if (m) m.addEventListener('click', () => startStudentCheckout(c, 'student_monthly'));
+    if (a) a.addEventListener('click', () => startStudentCheckout(c, 'student_annual'));
 }
 
 (async function () {
@@ -259,6 +319,7 @@ async function startCheckout(c) {
 
     // DORMANT path: show coming-soon, keep the button inert.
     if (!BILLING_ENABLED) {
+        studentButtons().forEach((b) => { b.disabled = true; });
         if (comingSoon) comingSoon.style.display = 'block';
         if (btn) { btn.textContent = 'Coming Soon'; btn.disabled = true; }
         return;
@@ -266,6 +327,7 @@ async function startCheckout(c) {
 
     // Signed out: route to login, come back to premium after.
     if (!session) {
+        wireStudent(c, null);
         if (btn) {
             btn.textContent = PARTNER ? 'Sign in to claim member price' : 'Sign in to upgrade';
             btn.addEventListener('click', () => { window.location.href = LOGIN_URL; });
@@ -284,11 +346,27 @@ async function startCheckout(c) {
     // the owner's rule is that promo users may buy during the trial, so they get
     // the checkout button rather than the "You are Premium" state.
     const onPromoTrial = profile?.subscription_tier === 'premium' && profile?.subscription_provider === 'promo';
+    wireStudent(c, profile);
     if (onPromoTrial) {
         const end = profile?.subscription_current_period_end;
         const nice = end ? new Date(end).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) : null;
         setMsg((nice ? 'Your free trial runs until ' + nice + '.' : 'Your free trial is active.')
             + ' Subscribe now to keep Premium when it ends.', 'info');
+    }
+
+    // Student on Stripe: the billing portal manages it (cancel, card, invoices).
+    if (profile?.subscription_tier === 'student' && profile?.subscription_provider === 'stripe') {
+        const manage = document.getElementById('manageBtn');
+        const active = document.getElementById('premiumActive');
+        if (manage && active) {
+            active.style.display = 'block';
+            active.querySelector('h3').textContent = 'You are on Student';
+            const line = document.getElementById('renewalLine');
+            if (line) line.textContent = 'Upgrade to Premium any time by emailing support@venturimx.co.';
+            if (btn) btn.style.display = 'none';
+            manage.addEventListener('click', () => openPortal(session.access_token));
+        }
+        return;
     }
 
     if (profile?.subscription_tier === 'premium' && !onPromoTrial) {
