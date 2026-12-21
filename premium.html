@@ -108,7 +108,9 @@
     max-width: 880px; margin: 22px auto 0; padding: 28px 32px;
     display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
   }
-  .student-card .plan-tag { margin: 10px 0 0; }
+  .student-card .plan-price { margin: 8px 0 2px; }
+  .student-card .plan-price .amt { font-size: 40px; }
+  .student-card .plan-tag { margin: 12px 0 0; }
   .student-card .plan-feats { margin: 16px 0 0; gap: 10px; }
   .student-actions { display: flex; flex-direction: column; gap: 10px; }
   .student-actions .btn-blue, .student-actions .btn-ghost { width: 100%; justify-content: center; font-size: 15px; padding: 13px; }
@@ -233,6 +235,8 @@
     <div class="student-card glass" id="studentCard">
       <div>
         <div class="plan-name">Student</div>
+        <div class="plan-price"><span class="amt">$10</span><span class="per">/mo</span></div>
+        <div class="plan-sub">or $100 a year, about $8.33 a month. 14 days free to start.</div>
         <p class="plan-tag">Learning to fly on a school or club plane? Track your training, not someone else's aircraft.</p>
         <ul class="plan-feats">
           <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Training goals, journal and costs</strong>, with an estimate of what it will cost to finish.</span></li>
@@ -241,9 +245,9 @@
         </ul>
       </div>
       <div class="student-actions">
-        <button class="btn-blue" id="studentMonthlyBtn" type="button">Start 14-day free trial, monthly</button>
-        <button class="btn-ghost" id="studentAnnualBtn" type="button">Start 14-day free trial, yearly</button>
-        <p class="note" id="studentNote">Turn on Student pilot in the app under Settings &gt; Preferences. Your price is shown at checkout. Premium already includes everything in Student.</p>
+        <button class="btn-blue" id="studentMonthlyBtn" type="button">Start free trial, $10/mo</button>
+        <button class="btn-ghost" id="studentAnnualBtn" type="button">Start free trial, $100/yr</button>
+        <p class="note" id="studentNote">Turn on Student pilot in the app under Settings &gt; Preferences. You are not charged until the 14 days end. Cancel anytime. Premium already includes everything in Student.</p>
         <p class="form-msg" id="studentMsg"></p>
       </div>
     </div>
