@@ -29,8 +29,8 @@ const PLANS = {
 };
 // Student plan (display only; Stripe products set the real price).
 const STUDENT_PLANS = {
-    monthly: { amount: '$10', per: '/mo', sub: 'For student pilots. 14 days free.' },
-    annual:  { amount: '$100', per: '/yr', sub: 'About $8.33/mo. 14 days free.' },
+    monthly: { amount: '$9.99', per: '/mo', sub: 'For student pilots. 14 days free.' },
+    annual:  { amount: '$99.99', per: '/yr', sub: 'About $8.33/mo. 14 days free.' },
 };
 
 // Partner pages (/cpa/, /clubs/) declare <body data-partner="cpa">. They show
