@@ -53,20 +53,20 @@
 
   /* SINGLE MEMBER CARD */
   .member-wrap { max-width: 500px; margin: 0 auto 18px; }
-  .plan-card { padding: 34px 32px; display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1.5px solid rgba(66,96,255,0.45); }
+  .plan-card { padding: 34px 32px; display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1.5px solid rgba(26,111,212,0.45); }
   .plan-card::before {
     content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 20px;
-    box-shadow: 0 0 0 1px rgba(66,96,255,0.18), 0 22px 60px rgba(66,96,255,0.16);
+    box-shadow: 0 0 0 1px rgba(26,111,212,0.18), 0 22px 60px rgba(26,111,212,0.16);
   }
   .plan-card::after {
     content: ''; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
     width: 460px; height: 260px; pointer-events: none;
-    background: radial-gradient(ellipse, rgba(66,96,255,0.16) 0%, transparent 65%);
+    background: radial-gradient(ellipse, rgba(26,111,212,0.16) 0%, transparent 65%);
   }
   .off-badge {
     position: absolute; top: 18px; right: 18px; z-index: 2;
     font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-    color: #fff; background: linear-gradient(135deg,#4260FF 0%,#0EA5E9 100%);
+    color: #fff; background: linear-gradient(135deg,#1A6FD4 0%,#0EA5E9 100%);
     padding: 5px 12px; border-radius: 100px; box-shadow: 0 0 16px var(--glow);
   }
   .plan-name { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); position: relative; z-index: 1; padding-right: 84px; }
@@ -82,14 +82,14 @@
   .check {
     width: 19px; height: 19px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
     display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg,#4260FF 0%,#0EA5E9 100%);
+    background: linear-gradient(135deg,#1A6FD4 0%,#0EA5E9 100%);
   }
   .plan-card .btn-blue, .plan-card .btn-ghost { width: 100%; justify-content: center; font-size: 15px; padding: 13px; position: relative; z-index: 1; }
 
   #premiumActive { display: none; position: relative; z-index: 1; text-align: center; }
   #premiumActive .pa-check {
     width: 46px; height: 46px; border-radius: 50%; margin: 4px auto 12px;
-    background: linear-gradient(135deg,#4260FF 0%,#0EA5E9 100%);
+    background: linear-gradient(135deg,#1A6FD4 0%,#0EA5E9 100%);
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 0 22px var(--glow);
   }
@@ -142,7 +142,8 @@
     <ul class="nav-links" id="nav-menu">
       <li><a href="/#coowners">Co-Owners</a></li>
       <li><a href="/#clubs">Clubs</a></li>
-      <li><a href="/premium.html">Premium</a></li>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/premium.html">Pricing</a></li>
       <li><a href="/support.html">Support</a></li>
       <span id="navAuthSlot" style="display:contents"></span>
       <li><a class="nav-cta" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Today</a></li>
@@ -237,14 +238,54 @@
 
 <footer>
   <div class="container">
-    <div class="foot">
-      <div class="foot-brand">Venturi</div>
-      <div class="foot-links">
-        <a href="/forum.html">Community</a>
-        <a href="/support.html">Support</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Service</a>
+    <div class="foot-top">
+      <div class="foot-about">
+        <a href="/index.html" aria-label="Venturi home"><img src="/assets/venturi-mark.svg" alt="" width="35" height="30"></a>
+        <p>Aircraft ownership, organized. For owners, partnerships and flying clubs.</p>
+        <a href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Get the app</a>
       </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Co-owners</a></li>
+          <li><a href="/index.html#settleup">Cost splits</a></li>
+          <li><a href="/index.html#preflight">Pre-flight</a></li>
+          <li><a href="/index.html#maintenance">Maintenance</a></li>
+          <li><a href="/index.html#fuel">Fuel</a></li>
+          <li><a href="/premium.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/getting-started/">Getting started</a></li>
+          <li><a href="/learn/split-costs/">Split costs</a></li>
+          <li><a href="/learn/maintenance/">Track maintenance</a></li>
+          <li><a href="/learn/airworthiness-directives/">Keep up with ADs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who it's for</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Partnerships</a></li>
+          <li><a href="/index.html#clubs">Flying clubs</a></li>
+          <li><a href="/premium.html">Student pilots</a></li>
+          <li><a href="/mechanic/">Mechanics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/login.html">Log in</a></li>
+          <li><a href="mailto:support@venturimx.co">Email us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Venturi Aviation. All rights reserved.</span>
+      <span><a href="/privacy.html">Privacy Policy</a> &nbsp; &nbsp; <a href="/terms.html">Terms of Service</a></span>
     </div>
   </div>
 </footer>

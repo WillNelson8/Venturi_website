@@ -77,3 +77,44 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-toggle span { transition: none; }
 }
+
+/* Shared footer. The markup is written into every page by tools/build_site.py. */
+footer { position: relative; z-index: 1; border-top: 1px solid rgba(26,111,212,0.16); padding: 60px 0 36px; background: rgba(255,255,255,0.55); }
+footer .container { max-width: 1120px; padding: 0 40px; }
+.foot-top { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 40px 32px; }
+.foot-about img { display: block; height: 30px; width: auto; }
+.foot-about p { font-size: 14px; line-height: 1.6; color: var(--text-2); margin: 16px 0 14px; max-width: 230px; }
+.foot-top h2 { font-size: 14px; font-weight: 700; letter-spacing: 0; line-height: 1.4; color: var(--text); margin: 0 0 8px; text-align: left; }
+.foot-top ul { list-style: none; margin: 0; padding: 0; }
+footer a { color: var(--text-2); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 0.18s; }
+footer a:hover { color: var(--blue); }
+footer a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.foot-top li a { display: inline-block; padding: 6px 0; }
+.foot-about a { color: var(--blue); font-weight: 600; }
+.foot-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 28px; margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(26,111,212,0.12); font-size: 13px; line-height: 1.5; color: var(--text-3); }
+.foot-base nav { all: unset; display: flex; gap: 24px; }
+.foot-base a { font-size: 13px; }
+@media (max-width: 880px) {
+  footer { padding: 44px 0 30px; }
+  footer .container { padding: 0 24px; }
+  .foot-top { grid-template-columns: 1fr 1fr; }
+  .foot-about { grid-column: 1 / -1; }
+  .foot-about p { max-width: 340px; }
+  .foot-top li a { padding: 10px 0; }
+}
+
+/* Click-to-play video (video.js) */
+.vid { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #EAF4FE; border: 1px solid rgba(140,185,235,0.5); box-shadow: 0 22px 54px rgba(12,43,90,0.13); }
+.vid button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+.vid img, .vid iframe, .vid video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.vid .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; box-shadow: 0 8px 26px rgba(12,43,90,0.28); transition: background 0.2s; }
+.vid button:hover .play { background: #1259AF; }
+.vid button:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; border-radius: 18px; }
+@media (max-width: 560px) { .vid .play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
+
+/* Laptops and wide windows: menu and footer line up with the wide homepage */
+@media (min-width: 1100px) {
+  nav { padding: 0 clamp(48px, 5vw, 72px); }
+  .nav-inner { max-width: 1536px; }
+  footer .container { max-width: 1680px; padding: 0 clamp(48px, 5vw, 72px); }
+}

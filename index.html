@@ -6,7 +6,7 @@
 <script src="consent.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Venturi - Aircraft cost management for co-owners, flying clubs, and private pilots. Split costs, organize records, and forecast expenses with precision.">
+<meta name="description" content="Venturi - Aircraft cost management for co-owners, flying clubs, and private pilots. Split costs, organize records, and see what your flying really costs.">
 <title>Venturi - Aircraft Ownership, Organized</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Venturi">
 <meta property="og:title" content="Venturi - Aircraft Ownership, Organized">
-<meta property="og:description" content="Split costs between co-owners, track every maintenance item, and forecast expenses with precision. Built for private pilots.">
+<meta property="og:description" content="Split costs between co-owners, track every maintenance item, and see what your flying really costs. Built for private pilots.">
 <meta property="og:url" content="https://www.venturimx.co/">
 <meta property="og:image" content="https://www.venturimx.co/assets/screen-analytics.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Venturi - Aircraft Ownership, Organized">
-<meta name="twitter:description" content="Split costs between co-owners, track every maintenance item, and forecast expenses with precision. Built for private pilots.">
+<meta name="twitter:description" content="Split costs between co-owners, track every maintenance item, and see what your flying really costs. Built for private pilots.">
 <meta name="twitter:image" content="https://www.venturimx.co/assets/screen-analytics.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,12 +28,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --blue:   #4260FF;
+  --blue:   #1A6FD4;
   --sky:    #0EA5E9;
-  --glow:   rgba(66,96,255,0.26);
+  --glow:   rgba(26,111,212,0.26);
   --text:   #0C1628;
   --text-2: #374060;
-  --text-3: #8994B8;
+  --text-3: #5B6B88;
   --bsoft:  rgba(170,205,255,0.45);
 }
 
@@ -51,7 +51,7 @@ body {
 body::before {
   content: ''; position: fixed; top: -180px; right: -180px;
   width: 640px; height: 640px;
-  background: radial-gradient(circle, rgba(66,96,255,0.11) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(26,111,212,0.11) 0%, transparent 65%);
   pointer-events: none; z-index: 0;
 }
 body::after {
@@ -84,14 +84,14 @@ nav {
 .nav-links a { text-decoration: none; color: var(--text-2); font-size: 14px; font-weight: 500; transition: color 0.2s; }
 .nav-links a:hover { color: var(--text); }
 .nav-cta {
-  background: linear-gradient(135deg, #4260FF 0%, #1E90FF 100%) !important; color: white !important;
+  background: linear-gradient(135deg, #1A6FD4 0%, #1D87EA 100%) !important; color: white !important;
   padding: 8px 22px; border-radius: 100px;
   font-weight: 700 !important; font-size: 14px !important;
   box-shadow: 0 0 24px var(--glow), inset 0 1px 0 rgba(255,255,255,0.25);
   transition: all 0.2s !important;
 }
 .nav-cta:hover {
-  box-shadow: 0 0 42px rgba(66,96,255,0.5), inset 0 1px 0 rgba(255,255,255,0.3) !important;
+  box-shadow: 0 0 42px rgba(26,111,212,0.5), inset 0 1px 0 rgba(255,255,255,0.3) !important;
   transform: translateY(-1px); color: white !important;
 }
 
@@ -104,12 +104,12 @@ nav {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 55%;
   background:
     radial-gradient(ellipse 55% 45% at 15% 0%, rgba(14,165,233,0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 45% at 85% 0%, rgba(66,96,255,0.10) 0%, transparent 70%);
+    radial-gradient(ellipse 55% 45% at 85% 0%, rgba(26,111,212,0.10) 0%, transparent 70%);
   pointer-events: none;
 }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,0.72); border: 1px solid rgba(66,96,255,0.28);
+  background: rgba(255,255,255,0.72); border: 1px solid rgba(26,111,212,0.28);
   backdrop-filter: blur(12px);
   padding: 6px 18px; border-radius: 100px;
   font-size: 12px; font-weight: 700; color: var(--blue);
@@ -121,8 +121,8 @@ nav {
   animation: blink 2.2s infinite;
 }
 @keyframes blink {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(66,96,255,0.55); }
-  50%       { opacity: 0.75; box-shadow: 0 0 0 5px rgba(66,96,255,0); }
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(26,111,212,0.55); }
+  50%       { opacity: 0.75; box-shadow: 0 0 0 5px rgba(26,111,212,0); }
 }
 .app-store-line {
   display: inline-flex; align-items: center; gap: 8px;
@@ -130,7 +130,7 @@ nav {
   letter-spacing: 0.01em;
   margin-bottom: 18px; position: relative; z-index: 1;
   background: linear-gradient(110deg,
-    var(--text-2) 40%, #B9CBFF 48%, #FFFFFF 50%, #B9CBFF 52%, var(--text-2) 60%);
+    var(--text-2) 40%, #BBD9FA 48%, #FFFFFF 50%, #BBD9FA 52%, var(--text-2) 60%);
   background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   animation: shimmer 4.5s ease-in-out infinite;
@@ -149,7 +149,7 @@ nav {
   font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
   margin-bottom: 28px; position: relative; z-index: 1;
   background: linear-gradient(110deg,
-    var(--blue) 40%, #B9CBFF 48%, #FFFFFF 50%, #B9CBFF 52%, var(--blue) 60%);
+    var(--blue) 40%, #BBD9FA 48%, #FFFFFF 50%, #BBD9FA 52%, var(--blue) 60%);
   background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   animation: shimmer 4.5s ease-in-out infinite;
@@ -164,29 +164,16 @@ nav {
 }
 .hero h1 em {
   font-style: normal;
-  background: linear-gradient(135deg, #4260FF 0%, #0EA5E9 100%);
+  background: linear-gradient(135deg, #1A6FD4 0%, #0EA5E9 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .hero-sub {
   font-size: 19px; color: var(--text-2); line-height: 1.65;
   max-width: 540px; margin: 0 auto 28px; position: relative; z-index: 1;
 }
-.hero-form {
-  display: inline-flex; align-items: center;
-  background: rgba(255,255,255,0.82); border: 1px solid rgba(170,210,255,0.65);
-  backdrop-filter: blur(16px);
-  border-radius: 100px; padding: 6px 6px 6px 22px;
-  box-shadow: 0 4px 28px rgba(66,96,255,0.11);
-  position: relative; z-index: 1;
-}
-.hero-form input {
-  border: none; background: transparent; font-size: 15px;
-  color: var(--text); outline: none; width: 230px; font-family: inherit;
-}
-.hero-form input::placeholder { color: var(--text-3); }
 .btn-blue {
   display: inline-flex; align-items: center; gap: 8px;
-  background: linear-gradient(135deg, #4260FF 0%, #1E90FF 100%);
+  background: linear-gradient(135deg, #1A6FD4 0%, #1D87EA 100%);
   color: white; padding: 11px 24px; border-radius: 100px;
   font-size: 14px; font-weight: 700; text-decoration: none;
   border: none; cursor: pointer; font-family: inherit;
@@ -194,9 +181,10 @@ nav {
   transition: all 0.2s;
 }
 .btn-blue:hover {
-  box-shadow: 0 0 42px rgba(66,96,255,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+  box-shadow: 0 0 42px rgba(26,111,212,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
   transform: translateY(-1px);
 }
+.hero-cta { padding: 16px 34px; font-size: 17px; position: relative; z-index: 1; }
 .hero-note { font-size: 13px; color: var(--text-3); margin-top: 13px; position: relative; z-index: 1; }
 
 .ipad-frame {
@@ -204,13 +192,13 @@ nav {
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(190,220,255,0.70);
   border-radius: 26px; padding: 13px;
-  box-shadow: 0 28px 72px rgba(66,96,255,0.14), 0 6px 20px rgba(0,0,0,0.07);
+  box-shadow: 0 28px 72px rgba(26,111,212,0.14), 0 6px 20px rgba(0,0,0,0.07);
 }
 .ipad-frame img { display: block; border-radius: 14px; width: 318px; height: auto; }
 
-/* HERO STAGE: floating devices + drifting fact chips.
-   --p is scroll progress (0..1) set by JS; devices drift apart and chips
-   fade as the hero disconnects from the stats bar below. */
+/* HERO STAGE: floating devices.
+   --p is scroll progress (0..1) set by JS; devices drift apart
+   as the hero disconnects from the stats bar below. */
 .hero-stage {
   --p: 0;
   margin-top: 36px; position: relative; z-index: 1;
@@ -263,39 +251,8 @@ nav {
   0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 1; }
   50%      { transform: translateX(-50%) scaleX(0.94); opacity: 0.78; }
 }
-.chip-layer {
-  position: absolute; inset: 0; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  opacity: calc(1 - var(--p) * 1.6);
-}
-.chip-layer.back  { z-index: 1; }
-.chip-layer.front { z-index: 1; }
-.fact-chip {
-  position: absolute; left: 100%;
-  display: inline-flex; align-items: center; gap: 9px;
-  background: rgba(255,255,255,0.78); border: 1px solid rgba(190,220,255,0.75);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  padding: 9px 17px; border-radius: 100px;
-  font-family: 'Geist Mono', monospace;
-  font-size: 12px; font-weight: 500; color: var(--text-2);
-  box-shadow: 0 6px 22px rgba(66,96,255,0.10);
-  white-space: nowrap;
-  animation: chip-drift linear infinite;
-}
-.chip-layer.back .fact-chip { opacity: 0.8; font-size: 12.5px; }
-@keyframes chip-drift {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-1500px); }
-}
-.chip-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-.chip-dot.g { background: #10B981; }
-.chip-dot.b { background: var(--blue); }
-.chip-dot.a { background: #F59E0B; }
 @media (prefers-reduced-motion: reduce) {
   .dev-float, .stage-shadow { animation: none; }
-  .fact-chip { animation: none; }
-  .chip-layer { display: none; }
 }
 
 /* STATS */
@@ -306,7 +263,7 @@ nav {
   border: 1px solid rgba(190,220,255,0.42);
   border-radius: 24px; padding: 42px 60px;
   display: flex; justify-content: center; gap: 64px;
-  box-shadow: 0 4px 28px rgba(66,96,255,0.07);
+  box-shadow: 0 4px 28px rgba(26,111,212,0.07);
 }
 .stat { text-align: center; }
 .stat-n { font-family: 'Geist Mono', monospace; font-size: 42px; font-weight: 600; letter-spacing: -1px; color: var(--blue); }
@@ -322,8 +279,9 @@ section { padding: 100px 0; position: relative; z-index: 1; }
 }
 .lbl.c { text-align: center; }
 h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1; color: var(--text); margin-bottom: 18px; }
-.sub { font-size: 18px; color: var(--text-2); line-height: 1.65; max-width: 520px; }
+.sub { font-size: 18px; color: var(--text-2); line-height: 1.65; max-width: 520px; text-wrap: balance; }
 .sub.c { text-align: center; margin: 0 auto 56px; }
+h2.c { text-align: center; }
 
 /* Two-column */
 .tc { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
@@ -334,8 +292,8 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
 /* Bullets */
 .blist { display: flex; flex-direction: column; gap: 18px; }
 .bi { display: flex; gap: 14px; align-items: flex-start; }
-.bd { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-top: 8px; flex-shrink: 0; box-shadow: 0 0 8px var(--glow); }
-.bi p { font-size: 16px; color: var(--text-2); line-height: 1.55; }
+.bd { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-top: 9px; flex-shrink: 0; }
+.bi p { font-size: 18px; color: var(--text); line-height: 1.45; }
 .bi strong { color: var(--text); font-weight: 600; }
 
 /* Screenshot panels */
@@ -354,60 +312,38 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
 .two-up .sect-dev { width: 320px; }
 @media (prefers-reduced-motion: reduce) { .sect-float { animation: none; } }
 
-/* Floating info badges */
-.fbadge {
-  position: absolute;
-  background: rgba(255,255,255,0.93);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(180,215,255,0.55);
-  border-radius: 14px; padding: 11px 17px;
-  box-shadow: 0 8px 30px rgba(66,96,255,0.12);
-  font-size: 13px; font-weight: 700; color: var(--text);
-  white-space: nowrap; z-index: 10;
-}
-.fbadge .fs { font-size: 11px; font-weight: 500; color: var(--text-3); margin-top: 3px; }
-.fbadge .fdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-.fbadge.tr { top: -18px; right: -26px; }
-.fbadge.bl { bottom: -10px; left: -26px; }
 
 /* Two-up */
 .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; }
 
-/* Features grid */
-.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
-.fcard {
-  background: rgba(255,255,255,0.68);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(190,220,255,0.48);
-  border-radius: 20px; padding: 30px 26px; transition: all 0.25s;
-}
-.fcard:hover { background: rgba(255,255,255,0.88); box-shadow: 0 8px 36px rgba(66,96,255,0.10); transform: translateY(-2px); }
-.ficon {
-  width: 44px; height: 44px;
-  background: linear-gradient(135deg, rgba(66,96,255,0.11), rgba(14,165,233,0.07));
-  border: 1px solid rgba(66,96,255,0.18); border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--blue); margin-bottom: 18px;
-}
-.fcard h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
-/* Clubs and groups */
-.club-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.club-card { padding: 34px 30px; }
-.club-card h3 { font-size: 20px; letter-spacing: -0.3px; margin-bottom: 6px; }
-.club-card .club-for { font-size: 14px; color: var(--text-2); margin-bottom: 18px; }
-.club-card .blist { margin-top: 0; }
-.club-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
-.club-strip .fcard { padding: 22px 24px; }
-.club-strip h3 { font-size: 15px; margin-bottom: 4px; }
-.club-cta { text-align: center; margin-top: 44px; }
-.club-cta p { font-size: 16px; color: var(--text-2); margin-bottom: 16px; }
-.fcard p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+/* Overview video */
+#tour { padding: 40px 0 90px; scroll-margin-top: 40px; }
+#tour .sub.c { margin-bottom: 36px; }
+#tour .vid { max-width: 920px; margin: 0 auto; }
+.tour-more { text-align: center; margin-top: 24px; }
+.tour-more a, .feat-list a { color: var(--blue); font-size: 15px; font-weight: 600; text-decoration: none; }
+.tour-more a:hover, .feat-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Features: a ruled index, no cards */
+.feat-list { list-style: none; border-bottom: 1px solid rgba(26,111,212,0.18); }
+.feat-list li { display: grid; grid-template-columns: 1fr 1.7fr auto; gap: 40px; align-items: baseline; padding: 26px 0; border-top: 1px solid rgba(26,111,212,0.18); }
+.feat-list h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); }
+.feat-list p { font-size: 16px; line-height: 1.6; color: var(--text-2); }
+
+/* Clubs and groups: a few words each beside a real app screen */
+.club-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 56px; }
+.club { display: flex; align-items: center; justify-content: flex-end; gap: 32px; text-align: right; }
+.club + .club { flex-direction: row-reverse; text-align: left; }
+.club img { flex: none; width: clamp(190px, 19vw, 320px); height: auto; filter: drop-shadow(0 26px 40px rgba(23,37,84,0.20)); }
+.club h3 { font-size: 30px; font-weight: 600; letter-spacing: -0.9px; line-height: 1.2; color: var(--text); }
+.club p { font-size: 19px; line-height: 1.5; color: var(--text-2); margin-top: 6px; }
+.club-cta { text-align: center; margin-top: 60px; }
 
 /* Signup */
 .signup-wrap { padding: 0 0 100px; }
 .signup-box {
-  background: linear-gradient(135deg, rgba(66,96,255,0.06), rgba(14,165,233,0.04));
-  border: 1px solid rgba(66,96,255,0.15); border-radius: 30px;
+  background: linear-gradient(135deg, rgba(26,111,212,0.06), rgba(14,165,233,0.04));
+  border: 1px solid rgba(26,111,212,0.15); border-radius: 30px;
   padding: 80px 60px; text-align: center;
   position: relative; overflow: hidden;
   backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
@@ -415,12 +351,12 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
 .signup-box::before {
   content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
   width: 700px; height: 320px;
-  background: radial-gradient(ellipse, rgba(66,96,255,0.15) 0%, transparent 65%);
+  background: radial-gradient(ellipse, rgba(26,111,212,0.15) 0%, transparent 65%);
 }
 .signup-box h2 { font-size: 44px; position: relative; z-index: 1; }
 .signup-box h2 em {
   font-style: normal;
-  background: linear-gradient(135deg, #4260FF 0%, #0EA5E9 100%);
+  background: linear-gradient(135deg, #1A6FD4 0%, #0EA5E9 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .signup-box > p { color: var(--text-2); font-size: 17px; margin-top: 12px; position: relative; z-index: 1; }
@@ -429,14 +365,11 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
   background: rgba(255,255,255,0.84); border: 1px solid rgba(190,220,255,0.65);
   border-radius: 100px; padding: 6px 6px 6px 24px;
   max-width: 480px; width: 100%; margin: 30px auto 0;
-  box-shadow: 0 4px 28px rgba(66,96,255,0.11);
+  box-shadow: 0 4px 28px rgba(26,111,212,0.11);
   position: relative; z-index: 1;
 }
 .signup-form input { flex: 1; border: none; background: transparent; font-size: 15px; color: var(--text); outline: none; font-family: inherit; }
 .signup-form input::placeholder { color: var(--text-3); }
-.perks { display: flex; justify-content: center; gap: 32px; margin-top: 22px; position: relative; z-index: 1; }
-.perk { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-3); font-weight: 500; }
-.perk-dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; }
 #signupMessage { margin-top: 12px; font-size: 14px; color: var(--blue); position: relative; z-index: 1; }
 
 /* Flight path scroll animation */
@@ -444,7 +377,9 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
   position: absolute; left: 0; pointer-events: none; overflow: visible;
 }
 #flightLine { z-index: 0; }
-#flightPlane { z-index: 0; }
+#flightLine circle { fill: rgba(26,111,212,0.62); }
+#flightLine circle.on { fill: #1A6FD4; }
+#flightPlane { z-index: 0; width: 90px; height: 90px; overflow: visible; will-change: transform; transition: opacity 0.2s ease; }
 #flightPlane .plane-body {
   fill: url(#planeGrad);
   filter: drop-shadow(0 2px 5px rgba(10,20,60,0.5));
@@ -478,43 +413,90 @@ h2 { font-size: 44px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.1
   .tc.flip .vis { order: 0; }
   .tc .col h2 { font-size: 30px; }
   .two-up { grid-template-columns: 1fr; gap: 44px; margin-top: 44px; }
-  .feat-grid { grid-template-columns: 1fr 1fr; margin-top: 40px; }
-  .club-grid { grid-template-columns: 1fr; }
-  .fbadge.tr { top: -14px; right: 6px; }
-  .fbadge.bl { bottom: -10px; left: 6px; }
+  #tour { padding: 24px 0 56px; }
+  .feat-list li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+  .feat-list a { padding: 8px 0; justify-self: start; }
+  .club-cols { gap: 18px; margin-top: 32px; }
+  .club, .club + .club { flex-direction: column; justify-content: space-between; gap: 22px; text-align: center; }
+  .club img { width: min(100%, 260px); }
+  .club h3 { font-size: clamp(20px, 5.6vw, 27px); }
+  .club p { font-size: 16px; line-height: 1.4; text-wrap: balance; }
+  .club-cta { margin-top: 38px; }
   .signup-box { padding: 52px 28px; }
   .signup-box h2 { font-size: 32px; }
-  .perks { flex-wrap: wrap; gap: 10px 22px; }
-  .foot { flex-direction: column; gap: 16px; }
+}
+@media (min-width: 640px) and (max-width: 880px) {
+  .stats-glass { flex-wrap: nowrap; justify-content: space-between; gap: 20px; }
 }
 @media (max-width: 560px) {
   .hero h1 { font-size: 34px; letter-spacing: -1.2px; }
-  .hero-form { display: flex; width: 100%; }
-  .hero-form input { width: auto; flex: 1; min-width: 0; }
   .ipad-frame img { width: 100%; }
   .hero-stage { height: 420px; }
   .dev-ipad { transform: translateX(-54%); }
   .dev-ipad .dev-img { width: 66vw; }
   .dev-iphone { top: 90px; transform: translateX(14%); }
   .dev-iphone .dev-img { width: 33vw; }
-  .chip-layer.back { display: none; }
-  .fact-chip { font-size: 12px; padding: 8px 14px; }
   .stage-shadow { width: 78vw; }
-  .feat-grid { grid-template-columns: 1fr; }
-  .club-strip { grid-template-columns: 1fr; }
-  .club-card { padding: 28px 22px; }
-  .signup-form { padding-left: 16px; }
-  .signup-form .btn-blue { padding: 11px 16px; }
+  br.wide { display: none; }
+  h2 { text-wrap: balance; }
+  /* Stack the box and the button: side by side the button spilled out */
+  .signup-form { flex-direction: column; align-items: stretch; gap: 10px; max-width: none; padding: 0; background: none; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .signup-form input { flex: none; font-size: 16px; padding: 14px 20px; border-radius: 100px; background: #fff; border: 1px solid rgba(170,210,255,0.9); }
+  .signup-form .btn-blue { justify-content: center; padding: 15px 20px; font-size: 16px; }
+}
+
+/* Laptops and wide windows: fill the screen instead of a narrow center column */
+@media (min-width: 1100px) {
+  .container { max-width: 1680px; padding: 0 clamp(48px, 5vw, 72px); }
+  .hero { padding-top: 24px; }
+  .hero > .container { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .hero-copy { text-align: left; }
+  .hero h1 { font-size: clamp(52px, 5vw, 90px); letter-spacing: -0.032em; margin-bottom: 22px; }
+  .hero-sub { font-size: clamp(18px, 1.35vw, 22px); max-width: 31em; margin: 0 0 32px; }
+  .hero-stage {
+    --ipad: clamp(380px, min(31vw, 72vh - 110px), 600px);
+    margin-top: 0; height: calc(var(--ipad) * 1.44 + 36px);
+  }
+  .dev-ipad { top: 28px; }
+  .dev-ipad .dev-img { width: var(--ipad); }
+  .dev-iphone { top: calc(var(--ipad) * 0.38 + 28px); }
+  .dev-iphone .dev-img { width: calc(var(--ipad) * 0.49); }
+  .stage-shadow { width: 90%; }
+
+  .club-cols { gap: clamp(36px, 4vw, 72px); }
+  .club { gap: clamp(32px, 3.4vw, 64px); }
+  .club h3 { font-size: clamp(30px, 2.7vw, 46px); }
+  .club p { font-size: clamp(19px, 1.4vw, 23px); }
+
+  .stats-glass { justify-content: space-around; }
+  .stat-n { font-size: clamp(42px, 3.4vw, 58px); }
+  .stat-l { font-size: 15px; }
+
+  h2 { font-size: clamp(44px, 3.6vw, 62px); letter-spacing: -0.03em; }
+  .sub { font-size: clamp(18px, 1.3vw, 21px); }
+  .tc { gap: clamp(60px, 7vw, 130px); }
+  .tc .col h2 { font-size: clamp(42px, 3.8vw, 66px); }
+  .tc .col .sub { max-width: 30em; }
+  .tc.flip .col { padding-left: 2vw; }
+  .bi p { font-size: clamp(18px, 1.3vw, 21px); }
+  .bd { margin-top: 0.62em; }
+  .sect-dev { width: clamp(360px, 30vw, 520px); }
+  .two-up .sect-dev { width: clamp(340px, 28vw, 480px); }
+
+  #tour > .container { display: grid; grid-template-columns: 1fr 1.75fr; grid-template-rows: 1fr auto 1fr; column-gap: clamp(48px, 5vw, 96px); }
+  #tour h2 { text-align: left; align-self: end; }
+  #tour .sub.c { text-align: left; margin: 0 0 24px; }
+  #tour .tour-more { grid-column: 1; text-align: left; margin: 0; }
+  #tour .vid { grid-column: 2; grid-row: 1 / 4; max-width: none; width: 100%; }
+
+  #features .lbl.c, #features h2 { text-align: left; }
+  #features .sub.c { text-align: left; margin: 0 0 56px; }
+  .feat-list h3 { font-size: clamp(22px, 1.7vw, 28px); }
+  .feat-list p { font-size: clamp(16px, 1.2vw, 19px); }
+
 }
 
 /* Footer */
-footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
-.foot { display: flex; justify-content: space-between; align-items: center; }
-.foot-brand { font-weight: 900; font-size: 18px; color: var(--text); }
-.foot-links { display: flex; gap: 28px; }
-.foot-links a { text-decoration: none; color: var(--text-3); font-size: 14px; font-weight: 500; transition: color 0.2s; }
-.foot-links a:hover { color: var(--text-2); }
-.foot-copy { margin-top: 20px; font-size: 12px; color: var(--text-3); text-align: center; }
 </style>
 <link rel="stylesheet" href="nav.css">
 <script src="nav.js" defer></script>
@@ -530,7 +512,8 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
     <ul class="nav-links" id="nav-menu">
       <li><a href="#coowners">Co-Owners</a></li>
       <li><a href="#clubs">Clubs</a></li>
-      <li><a href="premium.html">Premium</a></li>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="premium.html">Pricing</a></li>
       <li><a href="support.html">Support</a></li>
       <li><a class="nav-login" href="login.html">Log In</a></li>
       <li><a class="nav-cta" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Today</a></li>
@@ -541,23 +524,14 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
 <!-- HERO -->
 <section class="hero">
   <div class="container">
+    <div class="hero-copy">
     <div class="app-store-line"><span class="apple-mark">&#63743;</span>Available on the App Store</div>
     <h1>Aircraft Ownership,<br><em>Organized.</em></h1>
-    <p class="hero-sub">Split costs between co-owners, track every maintenance item, and forecast expenses with precision. Built for owners, partnerships, and flying clubs that run their aircraft like a business.</p>
-    <form class="hero-form" id="heroSignupForm">
-      <input type="email" id="heroEmail" placeholder="your@email.com" autocomplete="email" aria-label="Email address" required>
-      <button type="submit" class="btn-blue">Join the Community</button>
-    </form>
-    <p class="hero-note">Available for iPad &middot; iOS 17.0+ &middot; Available now</p>
+    <p class="hero-sub">Split costs between co-owners, track every maintenance item, and see what your flying really costs. Built for owners, partnerships, and flying clubs that run their aircraft like a business.</p>
+    <a class="btn-blue hero-cta" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Today</a>
+    <p class="hero-note">For iPhone and iPad &middot; iOS 17.0+</p>
+    </div>
     <div class="hero-stage" id="heroStage">
-      <div class="chip-layer back" aria-hidden="true">
-        <span class="fact-chip" style="top:4%;  animation-duration:66s; animation-delay:-12s;"><span class="chip-dot a"></span>Annual inspection due Jun 3</span>
-        <span class="fact-chip" style="top:20%; animation-duration:72s; animation-delay:-40s;"><span class="chip-dot b"></span>Oil change in 12.4 hrs</span>
-        <span class="fact-chip" style="top:36%; animation-duration:68s; animation-delay:-57s;"><span class="chip-dot g"></span>48.2 gal fuel logged</span>
-        <span class="fact-chip" style="top:52%; animation-duration:70s; animation-delay:-24s;"><span class="chip-dot b"></span>Hobbs 1,266.0 &middot; Tach 1,270.0</span>
-        <span class="fact-chip" style="top:68%; animation-duration:74s; animation-delay:-8s;"><span class="chip-dot b"></span>Reserve fund on track</span>
-        <span class="fact-chip" style="top:84%; animation-duration:69s; animation-delay:-50s;"><span class="chip-dot g"></span>Oil analysis normal</span>
-      </div>
       <div class="dev dev-ipad">
         <div class="dev-float">
           <img class="dev-img" src="assets/device-ipad-analytics.png" width="880" height="1220" alt="Venturi analytics overview on iPad Air">
@@ -567,14 +541,6 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
         <div class="dev-float">
           <img class="dev-img" src="assets/device-iphone-home.png" width="460" height="950" alt="Venturi home dashboard on iPhone 17">
         </div>
-      </div>
-      <div class="chip-layer front" aria-hidden="true">
-        <span class="fact-chip" style="top:12%; animation-duration:50s; animation-delay:-9s;"><span class="chip-dot g"></span>Ready to fly &middot; 30/30 checks</span>
-        <span class="fact-chip" style="top:28%; animation-duration:54s; animation-delay:-33s;"><span class="chip-dot b"></span>Pilot 2 owes $134.60</span>
-        <span class="fact-chip" style="top:44%; animation-duration:52s; animation-delay:-46s;"><span class="chip-dot a"></span>ELT battery due Nov 2026</span>
-        <span class="fact-chip" style="top:60%; animation-duration:56s; animation-delay:-18s;"><span class="chip-dot g"></span>Next annual in 92 hrs</span>
-        <span class="fact-chip" style="top:76%; animation-duration:53s; animation-delay:-38s;"><span class="chip-dot b"></span>$5.81/gal fuel average</span>
-        <span class="fact-chip" style="top:92%; animation-duration:55s; animation-delay:-5s;"><span class="chip-dot g"></span>4 co-owners synced</span>
       </div>
       <div class="stage-shadow" aria-hidden="true"></div>
     </div>
@@ -593,6 +559,16 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
   </div>
 </div>
 
+<!-- OVERVIEW VIDEO -->
+<section id="tour">
+  <div class="container">
+    <h2 class="c">See Venturi in one minute.</h2>
+    <p class="sub c">Add your airplane by tail number, then see your flights, maintenance and shared costs in one place.</p>
+    <div class="vid" data-video="overview"><button type="button" data-title="Getting started with Venturi" aria-label="Play video: Getting started with Venturi"><img src="/assets/learn/overview-poster.webp" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.2v13.6L19 12z"/></svg></span></button></div>
+    <p class="tour-more"><a href="/learn/">See all the lessons</a></p>
+  </div>
+</section>
+
 <!-- CO-OWNER INVITE -->
 <section id="coowners">
   <div class="container">
@@ -600,18 +576,16 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       <div class="col">
         <div class="lbl">Co-Ownership</div>
         <h2>Add a co-pilot<br>in 30 seconds.</h2>
-        <p class="sub">No more tangled spreadsheets or group texts to sort out costs. Type your co-owner's email and Venturi sends a pre-filled invitation. They sign up, connect to the aircraft, and costs split automatically from day one.</p>
+        <p class="sub">Enter their email and Venturi writes the invite.</p>
         <div class="blist">
-          <div class="bi"><span class="bd"></span><p><strong>One email, done.</strong> Venturi opens your Mail app with a pre-filled invite. Your co-owner creates their account using the aircraft tail number.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Separate identities, shared aircraft.</strong> Each pilot's logbook and flight profile stay completely distinct. No shared logins, no overlap.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Costs split from the first flight.</strong> The moment they log a flight, Venturi tracks their share of fuel, maintenance, and reserves automatically.</p></div>
+          <div class="bi"><span class="bd"></span><p>They join with the tail number</p></div>
+          <div class="bi"><span class="bd"></span><p>Everyone keeps their own logbook</p></div>
+          <div class="bi"><span class="bd"></span><p>Costs split from the first flight</p></div>
         </div>
       </div>
       <div class="vis">
         <div class="dev-frame sect-float">
           <img class="sect-dev" src="assets/device-invite.png" width="760" height="1054" loading="lazy" alt="Invite co-owner screen on iPad">
-          <div class="fbadge tr"><span class="fdot" style="background:#22C55E;"></span>Invite sent<div class="fs">co-pilot@example.com</div></div>
-          <div class="fbadge bl"><span class="fdot" style="background:#4260FF;"></span>Co-owner connected<div class="fs">Add all your co-owners</div></div>
         </div>
       </div>
     </div>
@@ -625,18 +599,16 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       <div class="col">
         <div class="lbl">Cost Splits</div>
         <h2>Always know<br>who owes what.</h2>
-        <p class="sub">Venturi calculates every pilot's share based on what they actually flew and what they actually paid. No estimates. No awkward conversations. Just a clear number at the end of each month.</p>
+        <p class="sub">Shares come from what each pilot flew and paid.</p>
         <div class="blist">
-          <div class="bi"><span class="bd"></span><p><strong>Per-pilot tracking.</strong> See what each co-owner paid, what they owe, and what is owed back to them in a single view.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Reimbursements made obvious.</strong> George owes Will $276.57, John owes Will $276.57, and Mark owes Will $198.27. No math, no disputes. Settle up and fly.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Total cost always visible.</strong> $1,106.30 split correctly based on equity.</p></div>
+          <div class="bi"><span class="bd"></span><p>What each person paid</p></div>
+          <div class="bi"><span class="bd"></span><p>What each person owes</p></div>
+          <div class="bi"><span class="bd"></span><p>One place to settle up</p></div>
         </div>
       </div>
       <div class="vis">
         <div class="dev-frame sect-float" style="animation-delay:-2s;">
           <img class="sect-dev" src="assets/device-ownership.png" width="760" height="1054" loading="lazy" alt="Ownership costs and reimbursements on iPad">
-          <div class="fbadge tr"><span class="fdot" style="background:#4260FF;"></span>$1,106.30 total<div class="fs">Split across 4 pilots</div></div>
-          <div class="fbadge bl"><span class="fdot" style="background:#F59E0B;"></span>3 transfers pending<div class="fs">Reimbursements auto-calculated</div></div>
         </div>
       </div>
     </div>
@@ -646,38 +618,18 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
 <!-- CLUBS AND GROUPS -->
 <section id="clubs">
   <div class="container">
-    <div class="lbl c">Clubs and Groups</div>
-    <h2 style="text-align:center">Built for flying clubs<br>and partnerships.</h2>
-    <p class="sub c">Whether three partners share a 172 or a club runs a fleet, every member gets their own login on the same aircraft. Costs, maintenance, and flights live in one place instead of a spreadsheet and a group text.</p>
-    <div class="club-grid">
-      <div class="fcard club-card">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Member-owned clubs and partnerships</h3>
-        <p class="club-for">For planes with more than one owner.</p>
-        <div class="blist">
-          <div class="bi"><span class="bd"></span><p><strong>Costs split fairly.</strong> Each member's share comes from what they flew and what they paid.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Who owes what, at a glance.</strong> No one has to keep the spreadsheet or chase the math.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Nothing slips.</strong> Maintenance reminders by date and Hobbs hours, and FAA Airworthiness Directives matched to the aircraft.</p></div>
-        </div>
+    <h2 class="c">Built for flying clubs<br>and partnerships.</h2>
+    <div class="club-cols">
+      <div class="club">
+        <div><h3>Partnerships</h3><p>Split every cost fairly.</p></div>
+        <img src="/assets/phone-costs.webp" width="640" height="1343" loading="lazy" alt="Venturi on iPhone showing what each co-owner paid and owes">
       </div>
-      <div class="fcard club-card">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <h3>Clubs with a fleet</h3>
-        <p class="club-for">For whoever looks after the club's airplanes.</p>
-        <div class="blist">
-          <div class="bi"><span class="bd"></span><p><strong>Every aircraft in one place.</strong> Switch between the club's planes in a tap.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Always know what is due.</strong> Maintenance tracked by date and Hobbs hours for each plane, with ADs matched to each one.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Flights and fuel, logged by the pilot.</strong> Members record their own time, so the records stay current.</p></div>
-        </div>
+      <div class="club">
+        <div><h3>Flying clubs</h3><p>Keep every plane on track.</p></div>
+        <img src="/assets/phone-maintenance.webp" width="640" height="1343" loading="lazy" alt="Venturi on iPhone showing an aircraft's maintenance list">
       </div>
-    </div>
-    <div class="club-strip">
-      <div class="fcard"><h3>A login for every member</h3><p>Each pilot's logbook and profile stay separate on a shared aircraft.</p></div>
-      <div class="fcard"><h3>Invite by email</h3><p>Add a member in about 30 seconds from the app.</p></div>
-      <div class="fcard"><h3>iPhone and iPad</h3><p>Members use whichever one they carry to the airport.</p></div>
     </div>
     <div class="club-cta">
-      <p>Run a club or a partnership? We would be glad to show you how it works.</p>
       <a href="mailto:will.nelson@venturimx.co?subject=Venturi%20for%20our%20club" class="btn-blue">Talk to us about your club</a>
     </div>
   </div>
@@ -687,19 +639,17 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
 <section id="preflight">
   <div class="container">
     <div class="lbl c">Pre-Flight</div>
-    <h2 style="text-align:center">Walk out. Tap. Fly.</h2>
-    <p class="sub c">Venturi runs through all 30 pre-flight items before you touch the plane. Airworthiness status, upcoming maintenance, and local weather are all on one screen before you leave the house.</p>
+    <h2 class="c">Walk out. Tap. Fly.</h2>
+    <p class="sub c">Your checklist, open maintenance and the weather, all on one screen.</p>
     <div class="two-up">
       <div class="vis">
         <div class="dev-frame sect-float">
           <img class="sect-dev" src="assets/device-preflight.png" width="760" height="1054" loading="lazy" alt="Ready to fly screen on iPad">
-          <div class="fbadge tr"><span class="fdot" style="background:#22C55E;"></span>Ready to fly<div class="fs">All 30 checks passed</div></div>
         </div>
       </div>
       <div class="vis">
         <div class="dev-frame sect-float" style="animation-delay:-3.5s;">
           <img class="sect-dev" src="assets/device-preflight-detail.png" width="760" height="1054" loading="lazy" alt="Pre-flight detail and start flight on iPad">
-          <div class="fbadge bl"><span class="fdot" style="background:#4260FF;"></span>Start Flight and Log<div class="fs">One tap to begin recording</div></div>
         </div>
       </div>
     </div>
@@ -710,40 +660,16 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
 <section id="features">
   <div class="container">
     <div class="lbl c">Features</div>
-    <h2 style="text-align:center">Everything you need to run<br>an aircraft like a business.</h2>
-    <p class="sub c">From cost splits between co-owners to forecasting your next annual, Venturi brings clarity to the financial side of aviation.</p>
-    <div class="feat-grid">
-      <div class="fcard">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Cost Splits for Co-Owners</h3>
-        <p>Share aircraft costs transparently with your co-ownership group. Track everyone's hours, expenses, and contributions in real time so reconciliations take seconds, not spreadsheets.</p>
-      </div>
-      <div class="fcard">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-        <h3>Maintenance Records</h3>
-        <p>Log every inspection, squawk, and AD in one organized place. Get reminded before anything is due, whether it is based on tach hours or the calendar.</p>
-      </div>
-      <div class="fcard">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <h3>Digital Flight Logbook</h3>
-        <p>Log flights in seconds. Hours, routes, categories, and pilots are all tracked and ready to export as CSV or PDF on demand.</p>
-      </div>
-      <div class="fcard">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-        <h3>Know Your Numbers</h3>
-        <p>See exactly what every flight costs. Break down expenses by aircraft, category, and time period with charts that make the picture obvious at a glance.</p>
-      </div>
-      <div class="fcard">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <h3>Forecast What is Ahead</h3>
-        <p>Project your aircraft's expenses over the next month, quarter, or year. Plan for annuals, overhauls, and reserve contributions with confidence.</p>
-      </div>
-      <div class="fcard">
-        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>Top-of-the-Line Security</h3>
-        <p>Your data is protected with industry-grade encryption and strict access controls. Privacy by design, the way it should be.</p>
-      </div>
-    </div>
+    <h2 class="c">Everything you need to run<br class="wide"> an aircraft like a business.</h2>
+    <p class="sub c">Costs, records and schedules, all in one app.</p>
+    <ul class="feat-list">
+      <li><h3>Cost splits</h3><p>Track everyone's hours, expenses and contributions, and see who owes what without a spreadsheet.</p><a href="/learn/split-costs/" aria-label="How it works: Cost splits">How it works</a></li>
+      <li><h3>Maintenance records</h3><p>Every inspection, squawk and AD in one place, with reminders by hours or by calendar.</p><a href="/learn/maintenance/" aria-label="How it works: Maintenance records">How it works</a></li>
+      <li><h3>Digital logbook</h3><p>Log hours, routes and pilots in seconds. Export to CSV or PDF whenever you need it.</p><a href="/learn/log-a-flight/" aria-label="How it works: Digital logbook">How it works</a></li>
+      <li><h3>Cost per hour</h3><p>See what your flying costs by aircraft, category and time period.</p><a href="/learn/read-your-analytics/" aria-label="How it works: Cost per hour">How it works</a></li>
+      <li><h3>Currency reminders</h3><p>Medical, flight review, registration and insurance, with a reminder before each one is due.</p><a href="/learn/stay-current/" aria-label="How it works: Currency reminders">How it works</a></li>
+      <li><h3>Shared calendar</h3><p>Plan trips where every co-owner can see them, so nobody double books the airplane.</p><a href="/learn/share-the-calendar/" aria-label="How it works: Shared calendar">How it works</a></li>
+    </ul>
   </div>
 </section>
 
@@ -754,17 +680,16 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       <div class="col">
         <div class="lbl">Fuel Analytics</div>
         <h2>Track every gallon.<br>Know every cost.</h2>
-        <p class="sub">See your fuel burn rate, price trends, and monthly consumption in one place. 1.7 gal/hr average, $5.81 per gallon. The numbers your mechanic will not tell you, but you should always know.</p>
+        <p class="sub">See what you burn and what you pay for it.</p>
         <div class="blist">
-          <div class="bi"><span class="bd"></span><p><strong>Fuel price trends over time.</strong> Spot expensive months before they arrive.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Actual burn rate.</strong> See your aircraft's real gal/hr, not what the POH approximates.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Cost broken down by pilot.</strong> Venturi tracks who burns more fuel and reflects it in each pilot's share automatically.</p></div>
+          <div class="bi"><span class="bd"></span><p>Price per gallon over time</p></div>
+          <div class="bi"><span class="bd"></span><p>Your real gallons per hour</p></div>
+          <div class="bi"><span class="bd"></span><p>Cost for each pilot</p></div>
         </div>
       </div>
       <div class="vis">
         <div class="dev-frame sect-float" style="animation-delay:-1.2s;">
           <img class="sect-dev" src="assets/device-fuel.png" width="760" height="1054" loading="lazy" alt="Fuel analysis chart on iPad">
-          <div class="fbadge tr"><span class="fdot" style="background:#0EA5E9;"></span>1.7 gal/hr average<div class="fs">140 gal total tracked</div></div>
         </div>
       </div>
     </div>
@@ -778,34 +703,17 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       <div class="col">
         <div class="lbl">Maintenance</div>
         <h2>Log it. Set it.<br>Never miss it.</h2>
-        <p class="sub">Add any maintenance item in seconds. Enter a title, flag it as an Airworthiness Directive if needed, set a due date by calendar or tach hours, and attach the cost. Venturi tracks everything and alerts you before it comes due.</p>
+        <p class="sub">Add an item once and get a reminder before it is due.</p>
         <div class="blist">
-          <div class="bi"><span class="bd"></span><p><strong>AD tracking.</strong> Flag Airworthiness Directives and keep them in one place for you and your mechanic.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Hours-based or calendar-based.</strong> Set due at 500 tach hours or in 2 months. Venturi adapts to how your aircraft is maintained.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Cost attached at entry.</strong> Log what you paid at the time so your annual totals stay accurate without extra work.</p></div>
-          <div class="bi"><span class="bd"></span><p><strong>Automated notifications to all co-owners.</strong> Get emails and in-app alerts before any maintenance item comes due so every pilot always stays on top of it.</p></div>
+          <div class="bi"><span class="bd"></span><p>Due by date or by hours</p></div>
+          <div class="bi"><span class="bd"></span><p>ADs kept in one place</p></div>
+          <div class="bi"><span class="bd"></span><p>Reminders for every co-owner</p></div>
         </div>
       </div>
       <div class="vis">
         <div class="dev-frame sect-float" style="animation-delay:-4.5s;">
           <img class="sect-dev" src="assets/device-maintenance.png" width="760" height="1054" loading="lazy" alt="Add maintenance item on iPad">
-          <div class="fbadge tr"><span class="fdot" style="background:#22C55E;"></span>4 items tracked<div class="fs">All maintenance in one place</div></div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PREMIUM TEASER -->
-<section id="premium-teaser" style="padding:72px 0;">
-  <div class="container">
-    <div style="max-width:760px;margin:0 auto;text-align:center;background:rgba(255,255,255,0.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(190,220,255,0.5);border-radius:24px;padding:44px 38px;position:relative;overflow:hidden;">
-      <div style="position:absolute;top:-110px;left:50%;transform:translateX(-50%);width:480px;height:260px;background:radial-gradient(ellipse,rgba(66,96,255,0.14) 0%,transparent 65%);pointer-events:none;"></div>
-      <div class="shimmer-eyebrow" style="justify-content:center;">Venturi Premium</div>
-      <h2 style="position:relative;z-index:1;margin:10px 0 12px;">The owner pays. Co-owners ride free.</h2>
-      <p style="position:relative;z-index:1;max-width:540px;margin:0 auto 26px;">Start free with one aircraft, flight logging and your logbook. Go Premium for every feature, and everyone you invite gets it on your aircraft at no cost. $24.99/mo or $250/yr, first month free.</p>
-      <div style="position:relative;z-index:1;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="premium.html" class="btn-blue">See Premium</a>
       </div>
     </div>
   </div>
@@ -823,33 +731,67 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
         <button type="submit" id="signupSubmit" class="btn-blue">Join the Community</button>
       </form>
       <p id="signupMessage"></p>
-      <div class="perks">
-        <div class="perk"><span class="perk-dot"></span>New feature announcements</div>
-        <div class="perk"><span class="perk-dot"></span>Exclusive promotions and offers</div>
-        <div class="perk"><span class="perk-dot"></span>No spam, ever</div>
-      </div>
     </div>
   </div>
 </div>
 
 <footer>
   <div class="container">
-    <div class="foot">
-      <div class="foot-brand">Venturi</div>
-      <div class="foot-links">
-        <a href="forum.html">Community</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+    <div class="foot-top">
+      <div class="foot-about">
+        <a href="/index.html" aria-label="Venturi home"><img src="/assets/venturi-mark.svg" alt="" width="35" height="30"></a>
+        <p>Aircraft ownership, organized. For owners, partnerships and flying clubs.</p>
+        <a href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Get the app</a>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Co-owners</a></li>
+          <li><a href="/index.html#settleup">Cost splits</a></li>
+          <li><a href="/index.html#preflight">Pre-flight</a></li>
+          <li><a href="/index.html#maintenance">Maintenance</a></li>
+          <li><a href="/index.html#fuel">Fuel</a></li>
+          <li><a href="/premium.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/getting-started/">Getting started</a></li>
+          <li><a href="/learn/split-costs/">Split costs</a></li>
+          <li><a href="/learn/maintenance/">Track maintenance</a></li>
+          <li><a href="/learn/airworthiness-directives/">Keep up with ADs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who it's for</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Partnerships</a></li>
+          <li><a href="/index.html#clubs">Flying clubs</a></li>
+          <li><a href="/premium.html">Student pilots</a></li>
+          <li><a href="/mechanic/">Mechanics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/login.html">Log in</a></li>
+          <li><a href="mailto:support@venturimx.co">Email us</a></li>
+        </ul>
       </div>
     </div>
-    <div class="foot-copy">&copy; 2026 Venturi Aviation. All rights reserved.</div>
+    <div class="foot-base">
+      <span>&copy; 2026 Venturi Aviation. All rights reserved.</span>
+      <span><a href="/privacy.html">Privacy Policy</a> &nbsp; &nbsp; <a href="/terms.html">Terms of Service</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
-  // Hero disconnect: as the user scrolls, the floating devices drift apart
-  // and the fact chips fade out, detaching the hero scene from the stats
+  // Hero disconnect: as the user scrolls, the floating devices drift apart,
+  // detaching the hero scene from the stats
   // bar below. Writes a single --p custom property (0..1); all per-device
   // motion is CSS calc() on that value. Skipped under 880px and for
   // prefers-reduced-motion.
@@ -905,9 +847,11 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       { el: '.stats',       x: 0.50, at: 'bottom' },
       { el: '#coowners',    x: 0.78, at: 'center' },
       { el: '#settleup',    x: 0.22, at: 'center' },
-      { el: '#clubs',       x: 0.50, at: 'center' },
-      { el: '#preflight',   x: 0.50, at: 'center' },
-      { el: '#features',    x: 0.50, at: 'center' },
+      // Finish the turn behind the heading, then fly dead straight between the
+      // phones and the iPads instead of cutting behind their corners.
+      { el: '#clubs h2',    x: 0.50, at: 'center' },
+      { el: '#preflight',   x: 0.50, at: 'bottom' },
+      { el: '#features',    x: 1.06, at: 'center' },
       { el: '#fuel',        x: 0.78, at: 'center' },
       { el: '#maintenance', x: 0.22, at: 'center' },
       { el: '#signup',      x: 0.50, at: 'top' }
@@ -924,34 +868,29 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
     var lineSvg = makeSvg('flightLine');
     var planeSvg = makeSvg('flightPlane');
 
-    lineSvg.innerHTML =
-      '<defs><mask id="fpMask">' +
-      '<path id="fpMaskPath" fill="none" stroke="#fff" stroke-width="8"/>' +
-      '</mask></defs>' +
-      '<path id="fpBase" fill="none" stroke="rgba(66,96,255,0.62)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.5 11"/>' +
-      '<path id="fpDone" fill="none" stroke="rgba(66,96,255,1)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.5 11" mask="url(#fpMask)"/>';
+    // Plain dots, no masks: a mask this tall is redrawn on every scroll frame.
+    lineSvg.innerHTML = '<path id="fpBase" fill="none"/><g id="fpDots"></g>';
 
     planeSvg.innerHTML =
       '<defs><linearGradient id="planeGrad" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#4260FF"/><stop offset="1" stop-color="#1E90FF"/>' +
+      '<stop offset="0" stop-color="#1A6FD4"/><stop offset="1" stop-color="#1D87EA"/>' +
       '</linearGradient></defs>' +
-      '<g id="fpPlaneG">' +
+      '<g id="fpPlaneG" transform="translate(45 45) scale(2.8)">' +
       '<path class="plane-body" d="M14 0 L10 -1.7 L4 -1.7 L0.5 -10 L-2.5 -10 L-1 -1.7 L-7 -1.3 L-9 -5.5 L-11 -5.5 L-10 -0.9 L-10 0.9 L-11 5.5 L-9 5.5 L-7 1.3 L-1 1.7 L-2.5 10 L0.5 10 L4 1.7 L10 1.7 Z"/>' +
       '</g>';
 
     var basePath = lineSvg.querySelector('#fpBase');
-    var donePath = lineSvg.querySelector('#fpDone');
-    var maskPath = lineSvg.querySelector('#fpMaskPath');
-    var planeG = planeSvg.querySelector('#fpPlaneG');
+    var dotsG = lineSvg.querySelector('#fpDots');
+    var dots = [], doneCount = 0;
 
-    var pathTopAbs = 0, totalLen = 0, built = false;
+    var pathTopAbs = 0, totalLen = 0, built = false, textBoxes = [];
     var currentLen = 0, targetLen = 0, rafId = null;
 
     function anchorY(el, at) {
       var r = el.getBoundingClientRect();
       var top = r.top + window.scrollY;
       if (at === 'bottom') return top + r.height;
-      if (at === 'top') return top + 70;
+      if (at === 'top') return top - 46;   // land just above the box, not behind it
       return top + r.height / 2;
     }
 
@@ -960,24 +899,32 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       var container = document.querySelector('.hero .container');
       if (!container) return;
       var cr = container.getBoundingClientRect();
-      var cLeft = cr.left + window.scrollX + 40;   // inside the 40px padding
-      var cWidth = cr.width - 80;
+      var pad = parseFloat(getComputedStyle(container).paddingLeft);
+      var cLeft = cr.left + window.scrollX + pad;
+      var cWidth = cr.width - pad * 2;
+      var maxX = document.documentElement.clientWidth - 34;   // keep the plane on screen
 
       var pts = [];
       for (var i = 0; i < STOPS.length; i++) {
         var el = document.querySelector(STOPS[i].el);
         if (!el) return;
-        pts.push({ x: cLeft + STOPS[i].x * cWidth, y: anchorY(el, STOPS[i].at) });
+        pts.push({ x: Math.min(maxX, cLeft + STOPS[i].x * cWidth), y: anchorY(el, STOPS[i].at) });
       }
 
       pathTopAbs = pts[0].y;
       var h = pts[pts.length - 1].y - pathTopAbs;
-      [lineSvg, planeSvg].forEach(function (s) {
-        s.setAttribute('width', document.documentElement.clientWidth);
-        s.setAttribute('height', h);
-        s.style.top = pathTopAbs + 'px';
-        s.style.width = document.documentElement.clientWidth + 'px';
-        s.style.height = h + 'px';
+      lineSvg.setAttribute('width', document.documentElement.clientWidth);
+      lineSvg.setAttribute('height', h);
+      lineSvg.style.top = planeSvg.style.top = pathTopAbs + 'px';
+      lineSvg.style.width = document.documentElement.clientWidth + 'px';
+      lineSvg.style.height = h + 'px';
+
+      // Text the route would otherwise run through: no dots there, and the plane fades.
+      textBoxes = [];
+      document.querySelectorAll('.lbl.c, .lbl.c + h2, #tour h2, #clubs h2, .sub.c, .tour-more a, .club-cta a, .feat-list a, .feat-list p').forEach(function (t) {
+        var range = document.createRange(); range.selectNodeContents(t);
+        var b = range.getBoundingClientRect();
+        textBoxes.push([b.left, b.top + window.scrollY - pathTopAbs, b.right, b.bottom + window.scrollY - pathTopAbs]);
       });
 
       var d = 'M ' + pts[0].x + ' 0';
@@ -988,16 +935,26 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
         d += ' C ' + p0.x + ' ' + (y0 + k) + ', ' + p1.x + ' ' + (y1 - k) + ', ' + p1.x + ' ' + y1;
       }
       basePath.setAttribute('d', d);
-      donePath.setAttribute('d', d);
-      maskPath.setAttribute('d', d);
-
       totalLen = basePath.getTotalLength();
-      maskPath.style.strokeDasharray = totalLen;
-      maskPath.style.strokeDashoffset = totalLen;
+      dots = []; doneCount = 0; dotsG.textContent = '';
+      for (var l = 0; l < totalLen; l += 11.5) {
+        var q = basePath.getPointAtLength(l);
+        if (nearText(q, 12, 8)) continue;
+        var c = document.createElementNS(SVGNS, 'circle');
+        c.setAttribute('cx', q.x.toFixed(1)); c.setAttribute('cy', q.y.toFixed(1)); c.setAttribute('r', 1.5);
+        dotsG.appendChild(c);
+        dots.push({ el: c, at: l });
+      }
       built = true;
       onScroll();
       currentLen = targetLen;   // no fly-in on load/resize
       render(currentLen);
+    }
+
+    function nearText(p, dx, dy) {
+      return textBoxes.some(function (b) {
+        return p.x > b[0] - dx && p.x < b[2] + dx && p.y > b[1] - dy && p.y < b[3] + dy;
+      });
     }
 
     function onScroll() {
@@ -1025,9 +982,11 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       var pt = basePath.getPointAtLength(len);
       var ahead = basePath.getPointAtLength(Math.min(totalLen, len + 2));
       var angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180 / Math.PI;
-      planeG.setAttribute('transform',
-        'translate(' + pt.x + ' ' + pt.y + ') rotate(' + angle + ') scale(2.8)');
-      maskPath.style.strokeDashoffset = Math.max(0, totalLen - len);
+      planeSvg.style.transform = 'translate(' + (pt.x - 45) + 'px,' + (pt.y - 45) + 'px) rotate(' + angle + 'deg)';
+      planeSvg.style.opacity = nearText(pt, 30, 36) ? 0 : 1;
+      // Only the dots just passed change color.
+      while (doneCount < dots.length && dots[doneCount].at <= len) dots[doneCount++].el.setAttribute('class', 'on');
+      while (doneCount > 0 && dots[doneCount - 1].at > len) dots[--doneCount].el.removeAttribute('class');
     }
 
     var resizeT;
@@ -1076,6 +1035,7 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
   })();
 </script>
 <script src="signup.js"></script>
+<script src="/video.js" defer></script>
 <script>
   // If a Supabase session exists (set by login.html / forum pages), swap the
   // nav "Log In" link for the pilot's name linking to the community. Reads
@@ -1094,15 +1054,6 @@ footer { border-top: 1px solid rgba(190,220,255,0.35); padding: 40px 0; }
       link.href = 'forum.html';
     } catch (e) { /* stay as Log In */ }
   })();
-</script>
-<script>
-  document.getElementById('heroSignupForm')?.addEventListener('submit', function(e) {
-    e.preventDefault();
-    const email = document.getElementById('heroEmail').value;
-    document.getElementById('signupEmail').value = email;
-    document.getElementById('signupForm').dispatchEvent(new Event('submit', { bubbles: true }));
-    document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
-  });
 </script>
 </body>
 </html>

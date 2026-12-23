@@ -46,7 +46,8 @@
 
   // Mark the current page. Runs after the auth slot is filled where possible,
   // but the static tabs are what matter here so timing is not critical.
-  var here = location.pathname.split('/').pop() || 'index.html';
+  // Folder pages (/learn/, /clubs/) have no file name; only the root is index.html.
+  var here = location.pathname.split('/').pop() || (location.pathname === '/' ? 'index.html' : '');
 
   var mark = function () {
     var links = document.querySelectorAll('.nav-links a');

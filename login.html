@@ -27,7 +27,8 @@
     <ul class="nav-links" id="nav-menu">
       <li><a href="index.html#coowners">Co-Owners</a></li>
       <li><a href="index.html#clubs">Clubs</a></li>
-      <li><a href="premium.html">Premium</a></li>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="premium.html">Pricing</a></li>
       <li><a href="support.html">Support</a></li>
       <span id="navAuthSlot" style="display:contents"></span>
       <li><a class="nav-cta" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Today</a></li>
@@ -39,8 +40,8 @@
   <div class="container">
     <div class="auth-wrap">
       <div class="auth-card glass">
-        <h1>Welcome to Venturi</h1>
-        <p class="auth-sub">One account for the app and the community. Sign in or create an account to post in the forum.</p>
+        <h1 id="authTitle">Welcome to Venturi</h1>
+        <p class="auth-sub" id="authSub">Sign in to open your mechanic portal. Use the same account as the app.</p>
 
         <div class="auth-tabs">
           <button id="tabSignin" class="active" type="button">Sign In</button>
@@ -68,7 +69,7 @@
           <form id="signupForm">
             <div class="field">
               <label for="signupName">Name</label>
-              <input type="text" id="signupName" autocomplete="name" placeholder="How you will appear in the forum" required>
+              <input type="text" id="signupName" autocomplete="name" placeholder="Your name" required>
             </div>
             <div class="field">
               <label for="signupEmail">Email</label>
@@ -84,6 +85,10 @@
         </div>
 
         <p class="form-msg" id="authMsg"></p>
+
+        <div class="auth-mech" id="authMech">
+          <p><strong>New mechanic?</strong> Open the invite link the aircraft owner sent you.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -91,18 +96,76 @@
 
 <footer>
   <div class="container">
-    <div class="foot">
-      <div class="foot-brand">Venturi</div>
-      <div class="foot-links">
-        <a href="forum.html">Community</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+    <div class="foot-top">
+      <div class="foot-about">
+        <a href="/index.html" aria-label="Venturi home"><img src="/assets/venturi-mark.svg" alt="" width="35" height="30"></a>
+        <p>Aircraft ownership, organized. For owners, partnerships and flying clubs.</p>
+        <a href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Get the app</a>
       </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Co-owners</a></li>
+          <li><a href="/index.html#settleup">Cost splits</a></li>
+          <li><a href="/index.html#preflight">Pre-flight</a></li>
+          <li><a href="/index.html#maintenance">Maintenance</a></li>
+          <li><a href="/index.html#fuel">Fuel</a></li>
+          <li><a href="/premium.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/getting-started/">Getting started</a></li>
+          <li><a href="/learn/split-costs/">Split costs</a></li>
+          <li><a href="/learn/maintenance/">Track maintenance</a></li>
+          <li><a href="/learn/airworthiness-directives/">Keep up with ADs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who it's for</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Partnerships</a></li>
+          <li><a href="/index.html#clubs">Flying clubs</a></li>
+          <li><a href="/premium.html">Student pilots</a></li>
+          <li><a href="/mechanic/">Mechanics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/login.html">Log in</a></li>
+          <li><a href="mailto:support@venturimx.co">Email us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Venturi Aviation. All rights reserved.</span>
+      <span><a href="/privacy.html">Privacy Policy</a> &nbsp; &nbsp; <a href="/terms.html">Terms of Service</a></span>
     </div>
   </div>
 </footer>
 
+<script>
+  // The line under the title follows the tab. Plain logins open the mechanic portal
+  // (see forum.js); people on their way to pricing, clubs or cpa get neutral wording.
+  (function () {
+    var sub = document.getElementById('authSub'), mech = document.getElementById('authMech');
+    var elsewhere = ['premium', 'forum', 'cpa', 'clubs'].includes(new URLSearchParams(location.search).get('next'));
+    var signup = document.getElementById('tabSignup');
+    function update() {
+      sub.textContent = signup.classList.contains('active')
+        ? 'Create one account for the website and the app.'
+        : elsewhere ? 'Sign in with the same account you use in the app.'
+        : 'Sign in to open your mechanic portal. Use the same account as the app.';
+      mech.hidden = elsewhere;
+    }
+    new MutationObserver(update).observe(signup, { attributes: true, attributeFilter: ['class'] });
+    update();
+  })();
+</script>
 <script src="forum.js"></script>
 </body>
 </html>

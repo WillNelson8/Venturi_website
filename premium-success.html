@@ -21,11 +21,11 @@
   .success-card::before {
     content: ''; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
     width: 520px; height: 280px; pointer-events: none;
-    background: radial-gradient(ellipse, rgba(66,96,255,0.16) 0%, transparent 65%);
+    background: radial-gradient(ellipse, rgba(26,111,212,0.16) 0%, transparent 65%);
   }
   .s-check {
     width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 22px; position: relative; z-index: 1;
-    background: linear-gradient(135deg,#4260FF 0%,#0EA5E9 100%);
+    background: linear-gradient(135deg,#1A6FD4 0%,#0EA5E9 100%);
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 0 40px var(--glow), inset 0 1px 0 rgba(255,255,255,0.3);
     animation: pop 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
@@ -42,7 +42,7 @@
   .status-line.done { border-color: rgba(22,163,74,0.3); color: #16A34A; }
   .spinner {
     width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
-    border: 2px solid rgba(66,96,255,0.25); border-top-color: var(--blue);
+    border: 2px solid rgba(26,111,212,0.25); border-top-color: var(--blue);
     animation: spin 0.7s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -66,7 +66,8 @@
     <ul class="nav-links" id="nav-menu">
       <li><a href="index.html#coowners">Co-Owners</a></li>
       <li><a href="index.html#clubs">Clubs</a></li>
-      <li><a href="premium.html">Premium</a></li>
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="premium.html">Pricing</a></li>
       <li><a href="support.html">Support</a></li>
       <span id="navAuthSlot" style="display:contents"></span>
       <li><a class="nav-cta" href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Download Today</a></li>
@@ -101,14 +102,54 @@
 
 <footer>
   <div class="container">
-    <div class="foot">
-      <div class="foot-brand">Venturi</div>
-      <div class="foot-links">
-        <a href="forum.html">Community</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+    <div class="foot-top">
+      <div class="foot-about">
+        <a href="/index.html" aria-label="Venturi home"><img src="/assets/venturi-mark.svg" alt="" width="35" height="30"></a>
+        <p>Aircraft ownership, organized. For owners, partnerships and flying clubs.</p>
+        <a href="https://apps.apple.com/us/app/venturi-mx/id6775712250">Get the app</a>
       </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Co-owners</a></li>
+          <li><a href="/index.html#settleup">Cost splits</a></li>
+          <li><a href="/index.html#preflight">Pre-flight</a></li>
+          <li><a href="/index.html#maintenance">Maintenance</a></li>
+          <li><a href="/index.html#fuel">Fuel</a></li>
+          <li><a href="/premium.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/learn/">All lessons</a></li>
+          <li><a href="/learn/getting-started/">Getting started</a></li>
+          <li><a href="/learn/split-costs/">Split costs</a></li>
+          <li><a href="/learn/maintenance/">Track maintenance</a></li>
+          <li><a href="/learn/airworthiness-directives/">Keep up with ADs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who it's for</h2>
+        <ul>
+          <li><a href="/index.html#coowners">Partnerships</a></li>
+          <li><a href="/index.html#clubs">Flying clubs</a></li>
+          <li><a href="/premium.html">Student pilots</a></li>
+          <li><a href="/mechanic/">Mechanics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/login.html">Log in</a></li>
+          <li><a href="mailto:support@venturimx.co">Email us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Venturi Aviation. All rights reserved.</span>
+      <span><a href="/privacy.html">Privacy Policy</a> &nbsp; &nbsp; <a href="/terms.html">Terms of Service</a></span>
     </div>
   </div>
 </footer>

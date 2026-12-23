@@ -194,3 +194,13 @@ python3 -m http.server 8000
 - `signup.js` — Supabase config and form logic. Only edit if changing email provider.
 - `support.html`, `privacy.html`, `terms.html` — these have their own inline styles and are legal/support pages. Edit content carefully.
 - `.gitattributes` — leave as-is
+
+## Learn section, footer and videos (2026-12-23)
+
+- `/learn/` pages, the shared footer on every page, and `sitemap.xml` are written by `python3 tools/build_site.py`. Edit lessons or the footer there, not in the output.
+- Video ids live only in `video.js`. To add a lesson video: add its id there, then give the lesson `video` and `poster` in `tools/build_site.py`.
+- Brand blue is `#1A6FD4` (the logo family). The old `#4260FF` read as purple. `mechanic/` still copies the app's colors.
+- The menu says Pricing, but the file is still `premium.html` because Stripe returns to it.
+- The hero has a Download Today button (App Store link), not an email form. The only signup form is `#signupForm` at the bottom.
+- No floating pills or badges on the screenshots (removed on request). Keep the stats bar.
+- The forum is not public: no menu, footer or sitemap links, and `forum.html` / `thread.html` are `noindex`.

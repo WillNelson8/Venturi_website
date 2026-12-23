@@ -1,0 +1,91 @@
+/* Learn: a guided walk through the app. Loaded after forum.css, before nav.css. */
+.container { max-width: 1120px; padding: 0 40px; }
+.learn-head { padding: 64px 0 40px; max-width: 700px; }
+.learn-head h1, .lesson h1 { font-family: 'Onest', -apple-system, sans-serif; font-weight: 600; letter-spacing: -1.6px; line-height: 1.06; color: var(--text); text-wrap: balance; }
+.learn-head h1 { font-size: 54px; }
+.learn-head p { font-size: 18px; line-height: 1.6; color: var(--text-2); margin-top: 16px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 6px; }
+
+/* landing: start here */
+.start { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-bottom: 84px; }
+.start h2 { text-wrap: balance; font-size: 30px; letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 12px; }
+.start p { font-size: 16px; line-height: 1.6; color: var(--text-2); margin-bottom: 22px; }
+
+/* landing: topics as a ruled index, not cards */
+.topic { display: grid; grid-template-columns: 1fr 2.1fr; gap: 48px; padding: 36px 0; border-top: 1px solid rgba(26,111,212,0.2); }
+.topic h2 { font-size: 24px; letter-spacing: -0.6px; line-height: 1.2; }
+.topic h2 + p { font-size: 15px; color: var(--text-2); line-height: 1.55; margin-top: 8px; }
+.topic ul { list-style: none; }
+.topic li + li { border-top: 1px solid rgba(26,111,212,0.1); }
+.topic li a { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 16px 0; text-decoration: none; }
+.topic li:first-child a { padding-top: 2px; }
+.topic li strong { font-size: 17px; font-weight: 600; color: var(--text); transition: color .18s; }
+.topic li span { grid-column: 1; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.topic li em { grid-column: 2; grid-row: 1; font-style: normal; font-size: 14px; font-weight: 600; color: var(--blue); }
+.topic li a:hover strong { color: var(--blue); }
+.learn-end { border-top: 1px solid rgba(26,111,212,0.2); padding: 40px 0 96px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+.learn-end a, .lesson-body p a { color: var(--blue); font-weight: 600; }
+
+/* lesson page */
+.learn-layout { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 64px; padding: 48px 0 96px; align-items: start; }
+.learn-side { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; }
+.learn-side h2 { font-size: 13px; font-weight: 700; color: var(--text); margin: 20px 0 4px; }
+.learn-side h2:first-of-type { margin-top: 0; }
+.learn-side ul { list-style: none; }
+.learn-side li a { display: block; padding: 6px 0 6px 14px; font-size: 14.5px; line-height: 1.4; color: var(--text-2); text-decoration: none; border-left: 2px solid rgba(26,111,212,0.16); transition: color .18s, border-color .18s; }
+.learn-side li a:hover { color: var(--blue); }
+.learn-side li a[aria-current] { color: var(--blue); font-weight: 600; border-left-color: var(--blue); }
+.learn-menu { display: none; }
+.crumb { font-size: 14px; color: var(--text-2); margin-bottom: 14px; }
+.crumb a { color: var(--blue); text-decoration: none; font-weight: 600; }
+.lesson h1 { font-size: 42px; }
+.lesson .why { font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 620px; margin: 14px 0 30px; }
+.shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(140,185,235,0.5); box-shadow: 0 18px 44px rgba(12,43,90,0.10); }
+.lesson-body { max-width: 640px; }
+.lesson-body h2 { font-size: 24px; letter-spacing: -0.5px; margin: 44px 0 8px; }
+.steps { list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; padding: 15px 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+.steps li + li { border-top: 1px solid rgba(26,111,212,0.12); }
+.steps li::before { content: counter(s); font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+.steps strong { color: var(--text); font-weight: 600; }
+.lesson-body p { font-size: 16px; line-height: 1.65; color: var(--text-2); }
+.next { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 52px; padding-top: 26px; border-top: 1px solid rgba(26,111,212,0.2); }
+.next a { text-decoration: none; }
+.next .prev { color: var(--text-2); font-size: 15px; font-weight: 500; padding: 12px 0; }
+.next .prev:hover { color: var(--blue); }
+
+@media (max-width: 880px) {
+  .container { padding: 0 24px; }
+  .learn-head { padding: 44px 0 30px; }
+  .learn-head h1 { font-size: 38px; letter-spacing: -1.1px; }
+  .start { grid-template-columns: 1fr; gap: 24px; padding-bottom: 56px; }
+  .topic { grid-template-columns: 1fr; gap: 20px; padding: 30px 0; }
+  .learn-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 22px 0 64px; }
+  .learn-side { display: none; }
+  .learn-menu { display: block; border-bottom: 1px solid rgba(26,111,212,0.2); }
+  .learn-menu summary { padding: 14px 0; font-size: 16px; font-weight: 600; color: var(--blue); cursor: pointer; }
+  .learn-menu .learn-side { display: block; position: static; max-height: none; padding-bottom: 18px; }
+  .learn-menu .learn-side li a { padding: 11px 0 11px 14px; font-size: 16px; }
+  .lesson h1 { font-size: 32px; letter-spacing: -0.9px; }
+  .lesson .why { font-size: 17px; }
+  .next { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+  .next .btn-blue { justify-content: center; min-height: 48px; }
+  .next .prev { text-align: center; }
+}
+
+/* Laptops and wide windows: same width as the homepage */
+@media (min-width: 1100px) {
+  .container { max-width: 1680px; padding: 0 clamp(48px, 5vw, 72px); }
+  .learn-head { max-width: none; }
+  .learn-head h1 { font-size: clamp(54px, 4.4vw, 78px); }
+  .learn-head p { font-size: clamp(18px, 1.3vw, 21px); max-width: 36em; }
+  .start { gap: clamp(48px, 5vw, 96px); }
+  .start h2 { font-size: clamp(30px, 2.5vw, 44px); }
+  .start p { font-size: clamp(16px, 1.2vw, 19px); }
+  .topic h2 { font-size: clamp(24px, 2vw, 34px); }
+  .topic li strong { font-size: clamp(17px, 1.3vw, 21px); }
+  .topic li span { font-size: clamp(15px, 1.1vw, 18px); }
+  .learn-layout { grid-template-columns: clamp(216px, 17vw, 280px) minmax(0, 1080px); gap: clamp(56px, 5vw, 100px); }
+  .lesson h1 { font-size: clamp(42px, 3.2vw, 56px); }
+  .lesson .shot, .lesson .vid { max-width: 900px; }
+}
