@@ -1,6 +1,6 @@
 /*
- * Venturi Early Access Signup
- * ---------------------------
+ * Venturi community signup
+ * ------------------------
  * Connects the landing-page email form to Supabase.
  * Captured emails are inserted into the `early_access_emails` table.
  *
@@ -57,7 +57,16 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Vh1Afm2RFFeK8vM0itPF-A_tyYaR81E';
         if (!USE_SUPABASE) return null;
 
         const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-        supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // Always post as an anonymous visitor. The table only accepts anonymous inserts, and by
+        // default this client would pick up a saved website login and be rejected.
+        supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: false,
+                detectSessionInUrl: false,
+                storageKey: 'venturi-signup',
+            },
+        });
         return supabaseClient;
     }
 
@@ -68,7 +77,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Vh1Afm2RFFeK8vM0itPF-A_tyYaR81E';
 
     function setLoading(loading) {
         submitButton.disabled = loading;
-        submitButton.textContent = loading ? 'Sending…' : 'Get Early Access';
+        submitButton.textContent = loading ? 'Sending…' : 'Join the Community';
     }
 
     function isValidEmail(email) {
