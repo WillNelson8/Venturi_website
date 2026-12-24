@@ -119,7 +119,8 @@ GROUPS = [
           "Fill in <strong>Paid by</strong> and <strong>Split with</strong> so Venturi knows who is sharing.",
           "Open <strong>Costs and split</strong> to see each person's balance.",
           "Use <strong>Settle up</strong> once everyone has paid. The payments move to History."],
-   tip="Hangar, insurance and loan payments are not tracked."),
+   tip="Hangar, insurance and loan payments are not tracked.",
+   link=' To split those too, along with fuel, use the free <a href="/airplane-cost-calculator/">cost split calculator</a>.'),
   dict(slug="share-the-calendar", title="Share the calendar", line="Plan trips so everyone knows who has the airplane.",
    why="One shared calendar beats a group text.", shot="calendar", alt="Calendar with a planned three-day trip",
    steps=["Open <strong>Calendar</strong> and tap <strong>Add trip</strong>.",
@@ -165,6 +166,7 @@ FOOTER = f'''<footer>
           <li><a href="/learn/">All lessons</a></li>
           <li><a href="/learn/getting-started/">Getting started</a></li>
           <li><a href="/learn/split-costs/">Split costs</a></li>
+          <li><a href="/airplane-cost-calculator/">Cost split calculator</a></li>
           <li><a href="/learn/maintenance/">Track maintenance</a></li>
           <li><a href="/learn/airworthiness-directives/">Keep up with ADs</a></li>
         </ul>
@@ -305,7 +307,7 @@ page("learn/index.html", "Learn Venturi - Short lessons for aircraft owners",
         <a class="btn-blue" href="/learn/getting-started/">Start the first lesson</a>
       </div>
     </div>{topics}
-    <p class="learn-end">Still stuck? Ask Venturi inside the app, or <a href="mailto:support@venturimx.co">email us</a>.</p>''')
+    <p class="learn-end">Working out a partnership? Try the free <a href="/airplane-cost-calculator/">airplane cost split calculator</a>.<br>Still stuck? Ask Venturi inside the app, or <a href="mailto:support@venturimx.co">email us</a>.</p>''')
 
 for i, (g, l) in enumerate(ALL):
     prev = ALL[i-1][1] if i else None
@@ -324,17 +326,32 @@ for i, (g, l) in enumerate(ALL):
           <h2>Step by step</h2>
           <ol class="steps">{"".join(f"<li><span>{s}</span></li>" for s in l["steps"])}</ol>
           <h2>Good to know</h2>
-          <p>{e(l["tip"])}</p>{more(l)}
+          <p>{e(l["tip"])}{l.get("link", "")}</p>{more(l)}
         </div>
         <div class="next">{f'<a class="prev" href="/learn/{prev["slug"]}/">Back: {e(prev["title"])}</a>' if prev else '<span></span>'}{f'<a class="btn-blue" href="/learn/{nxt["slug"]}/">Next: {e(nxt["title"])}</a>' if nxt else f'<a class="btn-blue" href="{APP}">Get the app</a>'}</div>
       </article>
     </div>''', video_ld(l))
+
+CALC_FAQ = [
+    ("What airplane costs should co-owners split?", "Usually hangar or tiedown, insurance, the annual inspection, maintenance and any loan. Fuel is often paid by whoever flew, but if you share it, add it here like any other cost."),
+    ("What is a fair way to split airplane costs?", "Many partnerships share fixed costs evenly or by ownership, and have each partner pay for the hours they fly. This calculator splits everything evenly, so leave out anything you handle another way."),
+    ("What if one partner flies more than the others?", "Split the fixed costs here, then have each pilot pay for their own fuel and an hourly amount toward maintenance. Put the rule in your partnership agreement."),
+    ("Are my numbers saved?", "No. The math runs in your browser, and what you type is not stored or sent to Venturi."),
+]
+calc_desc = "Free calculator for aircraft partnerships. Add what each co-owner paid for fuel, hangar, insurance or maintenance and see who owes whom."
+calc_ld = json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": "Airplane cost split calculator",
+    "url": SITE + "/airplane-cost-calculator/", "description": calc_desc, "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
+page("airplane-cost-calculator/index.html", "Airplane Cost Split Calculator for Co-Owners | Venturi", calc_desc,
+     open("tools/calculator.html").read().replace("{APP}", APP).replace("{FAQ}", "\n      ".join(f"<h3>{e(q)}</h3>\n      <p>{e(a)}</p>" for q, a in CALC_FAQ)),
+     '<link rel="stylesheet" href="/airplane-cost-calculator/calc.css">\n<script src="/airplane-cost-calculator/calc.js" defer></script>\n'
+     f'<script type="application/ld+json">{calc_ld}</script>\n')
 
 for f in glob.glob("*.html") + ["clubs/index.html", "cpa/index.html", "partners/index.html"]:
     s = open(f).read(); n, k = re.subn(r"<footer>.*?</footer>", lambda m: FOOTER, s, flags=re.S)
     assert k == 1, (f, k)
     if n != s: open(f, "w").write(n)
 
-pages = ["", "premium.html", "support.html", "learn/"] + [f"learn/{l['slug']}/" for _, l in ALL] + ["privacy.html", "terms.html"]
+pages = ["", "premium.html", "support.html", "airplane-cost-calculator/", "learn/"] + [f"learn/{l['slug']}/" for _, l in ALL] + ["privacy.html", "terms.html"]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 print(len(ALL), "lessons written")

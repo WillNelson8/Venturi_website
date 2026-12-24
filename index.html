@@ -497,6 +497,25 @@ h2.c { text-align: center; }
 }
 
 /* Footer */
+
+/* Small cost split calculator in #settleup; the math is in airplane-cost-calculator/calc.js */
+.mini { max-width: 420px; margin-top: 26px; padding: 14px 20px 10px; background: rgba(255,255,255,0.8); border: 1px solid rgba(140,185,235,0.5); border-radius: 18px; box-shadow: 0 14px 36px rgba(12,43,90,0.09); }
+.mini label { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 16px; color: var(--text); }
+.mini label + label { border-top: 1px solid rgba(26,111,212,0.12); }
+.mini label span { flex: 1; font-weight: 500; }
+.mini label b { margin-right: -32px; z-index: 1; font-weight: 500; color: var(--text-2); }
+.mini input { width: 124px; height: 44px; padding: 0 12px 0 28px; font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--text); background: #fff; border: 1px solid rgba(26,111,212,0.28); border-radius: 10px; appearance: textfield; -moz-appearance: textfield; }
+.mini input::-webkit-inner-spin-button, .mini input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.mini input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.mav { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal; font-size: 13px; font-weight: 700; color: #fff; background: #1A6FD4; }
+.mav1 { background: #0B7F5C; } .mav2 { background: #0B7DB5; }
+.mini .btn-blue { width: 100%; min-height: 48px; margin-top: 10px; justify-content: center; text-align: center; }
+/* Room for two lines, the most three people can need, so the page never jumps. */
+.mini ul { list-style: none; min-height: 76px; padding-top: 8px; }
+.mini li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 16px; line-height: 1.4; color: var(--text); }
+.mini li b { font-variant-numeric: tabular-nums; }
+.mini .hint { color: var(--text-2); }
+.mini-more { display: inline-block; padding: 14px 0; font-size: 16px; font-weight: 600; color: var(--blue); }
 </style>
 <link rel="stylesheet" href="nav.css">
 <script src="nav.js" defer></script>
@@ -599,12 +618,15 @@ h2.c { text-align: center; }
       <div class="col">
         <div class="lbl">Cost Splits</div>
         <h2>Always know<br>who owes what.</h2>
-        <p class="sub">Shares come from what each pilot flew and paid.</p>
-        <div class="blist">
-          <div class="bi"><span class="bd"></span><p>What each person paid</p></div>
-          <div class="bi"><span class="bd"></span><p>What each person owes</p></div>
-          <div class="bi"><span class="bd"></span><p>One place to settle up</p></div>
-        </div>
+        <p class="sub">Try it. Enter what each person paid and split it evenly.</p>
+        <form class="mini" id="miniSplit" autocomplete="off" novalidate>
+          <label><i class="mav mav0" aria-hidden="true">A</i><span>Alex paid</span><b>$</b><input type="number" min="0" step="0.01" inputmode="decimal" data-name="Alex" value="420"></label>
+          <label><i class="mav mav1" aria-hidden="true">S</i><span>Sam paid</span><b>$</b><input type="number" min="0" step="0.01" inputmode="decimal" data-name="Sam" value="180"></label>
+          <label><i class="mav mav2" aria-hidden="true">C</i><span>Chris paid</span><b>$</b><input type="number" min="0" step="0.01" inputmode="decimal" data-name="Chris" value="0"></label>
+          <button class="btn-blue" type="submit">Split costs</button>
+          <ul id="miniOut" role="status"><li class="hint">See who owes whom.</li></ul>
+        </form>
+        <a class="mini-more" href="/airplane-cost-calculator/">Open the full cost split calculator</a>
       </div>
       <div class="vis">
         <div class="dev-frame sect-float" style="animation-delay:-2s;">
@@ -760,6 +782,7 @@ h2.c { text-align: center; }
           <li><a href="/learn/">All lessons</a></li>
           <li><a href="/learn/getting-started/">Getting started</a></li>
           <li><a href="/learn/split-costs/">Split costs</a></li>
+          <li><a href="/airplane-cost-calculator/">Cost split calculator</a></li>
           <li><a href="/learn/maintenance/">Track maintenance</a></li>
           <li><a href="/learn/airworthiness-directives/">Keep up with ADs</a></li>
         </ul>
@@ -1036,6 +1059,7 @@ h2.c { text-align: center; }
 </script>
 <script src="signup.js"></script>
 <script src="/video.js" defer></script>
+<script src="/airplane-cost-calculator/calc.js" defer></script>
 <script>
   // If a Supabase session exists (set by login.html / forum pages), swap the
   // nav "Log In" link for the pilot's name linking to the community. Reads

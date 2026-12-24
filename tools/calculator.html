@@ -1,0 +1,44 @@
+    <header class="calc-head">
+      <p class="crumb"><a href="/learn/">Learn</a> / Cost split calculator</p>
+      <h1>Airplane cost split calculator</h1>
+      <p>Add what each co-owner paid, then split it. It is laid out like the Costs and split screen in Venturi.</p>
+    </header>
+    <div class="calc">
+      <div>
+        <h2>Add a cost</h2>
+        <form id="add" autocomplete="off" novalidate>
+          <label class="wide"><span>What was it for?</span><input id="what" type="text" maxlength="40" placeholder="Fuel, hangar, annual"></label>
+          <label><span>Amount</span><div class="usd"><input id="amount" type="number" min="0" step="0.01" inputmode="decimal"></div></label>
+          <label><span>Paid by</span><select id="by"></select></label>
+          <button class="btn-ghost wide" type="submit">Add cost</button>
+        </form>
+        <p id="msg" role="status"></p>
+        <ul id="costs" aria-label="Costs to split"></ul>
+        <button class="btn-blue" id="split" type="button">Split costs</button>
+        <div class="who">
+          <h2>Who is sharing?</h2>
+          <ul id="people"></ul>
+          <button class="btn-ghost" id="addPerson" type="button">Add a person</button>
+        </div>
+      </div>
+      <div>
+        <p id="waiting">Press Split costs to see each person's balance and who owes whom.</p>
+        <section id="result" aria-label="Costs and split" tabindex="-1" hidden>
+          <div class="stats"><div><span>Total shared</span><b id="total"></b></div><div><span>Each share</span><b id="each"></b></div></div>
+          <h2>Balances</h2>
+          <ul id="balances"></ul>
+          <div class="settle"><h2>Settle up</h2><ul id="settle"></ul></div>
+        </section>
+        <noscript><p>The calculator needs JavaScript turned on.</p></noscript>
+      </div>
+    </div>
+    <div class="calc-more"><div class="lesson-body">
+      <h2>How the split works</h2>
+      <p>The calculator adds up every cost and divides the total evenly. Anyone who paid less than an even share owes the difference to whoever paid more.</p>
+      <p>For example, four partners share $800, so each share is $200. If one partner paid all of it, the other three each owe them $200.</p>
+      <h2>Common questions</h2>
+      {FAQ}
+      <h2>Keep the split up to date</h2>
+      <p>This page is a one-time split. Venturi keeps the running record for iPhone and iPad: log flights, fuel and maintenance with your co-owners, and see who owes whom for shared maintenance. Co-owners join free. See <a href="/learn/split-costs/">how to split costs in Venturi</a>.</p>
+      <p><a class="btn-blue" href="{APP}">Get the app</a></p>
+    </div></div>

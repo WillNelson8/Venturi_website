@@ -34,6 +34,8 @@ No emojis and no em dashes in copy. No animated cloud backgrounds (tried and rej
 
 - `/learn/` pages, the shared footer on every page, and `sitemap.xml` are written by `python3 tools/build_site.py`. Edit lessons or the footer there, not in the output.
 - Video ids live only in `video.js`. To add a lesson video: add its id there, then give the lesson `video` and `poster` in `tools/build_site.py`.
+- `airplane-cost-calculator/`: the page text is `tools/calculator.html` plus `CALC_FAQ` in `tools/build_site.py`; the math is `calc.js` (even split, whole cents, runs only in the browser; it mirrors the app screen). It splits fuel; the app's balances do not, so never say they do.
+- The small calculator in the homepage's `#settleup` also runs from `calc.js` (`#miniSplit`).
 - `mechanic/` still copies the app's colors, not the brand blue.
 - The menu says Pricing, but the file is still `premium.html` because Stripe returns to it.
 - No floating pills or badges on the screenshots (removed on request). Keep the stats bar.
