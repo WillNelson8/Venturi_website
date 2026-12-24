@@ -7,7 +7,10 @@
 (function () {
   'use strict';
   var VIDEOS = {
-    overview: 'k3rQVB-IfIE'
+    overview: 'k3rQVB-IfIE',
+    costs: 'ptXARhwn_HA',
+    fly: '5VVebR9-bDE',
+    logbook: 'j4gu8nlQh8I'
   };
   // Local previews can play a file from preview-only/ (never committed) until the id is in.
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
