@@ -49,6 +49,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline
 .steps li::before { content: counter(s); font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
 .steps strong { color: var(--text); font-weight: 600; }
 .lesson-body p { font-size: 16px; line-height: 1.65; color: var(--text-2); }
+.lesson-body h3 { font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--text); margin: 22px 0 4px; }
+.lesson-body p + p { margin-top: 12px; }
 .next { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 52px; padding-top: 26px; border-top: 1px solid rgba(26,111,212,0.2); }
 .next a { text-decoration: none; }
 .next .prev { color: var(--text-2); font-size: 15px; font-weight: 500; padding: 12px 0; }

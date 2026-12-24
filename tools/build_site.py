@@ -6,11 +6,13 @@
 Edit LESSONS or FOOTER here, never the generated pages in learn/. To add a video
 to a lesson: put its YouTube id in video.js, then set "video" to that name here.
 """
-import glob, html, os, re
+import glob, html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 APP = "https://apps.apple.com/us/app/venturi-mx/id6775712250"
 SITE = "https://www.venturimx.co"
 
+# Optional search fields on a lesson: h1, seo (page title), desc, uploaded, length (ISO 8601),
+# transcript (paragraphs) and faq (question, answer pairs). Check every answer against the app.
 # (group, blurb, [lessons]); steps use the button names shown in the app.
 GROUPS = [
  ("Start here", "Set up your aircraft and bring in the people you share it with.", [
@@ -32,14 +34,37 @@ GROUPS = [
  ]),
  ("Go flying", "Before, during and after each flight.", [
   dict(slug="pre-flight", title="Run your pre-flight", line="Checklist, open items and weather on one screen.",
-   why="See what needs attention before you drive to the airport.", video="fly", poster="fly-poster", shot="fly", alt="Pre-flight screen with airworthiness status and checklist",
+   why="See what needs attention before you drive to the airport.", video="fly", poster="fly-poster",
+   h1="Pre-flight checklist and METAR in one place", seo="Pre-Flight Checklist and METAR in One App | Venturi",
+   desc="Keep an editable pre-flight checklist for your airplane and pull up the METAR on the same screen. Watch the 35-second video and follow the steps.",
+   uploaded="2026-12-24T11:05:53-08:00", length="PT35S",
+   transcript=["Before I head out and fly, I like to have two things pulled up: my checklist and the weather. In Venturi, both are available in the Fly tab.",
+               "Here's the checklist for this airplane. I can edit it once, and the next time I fly it's already set up just the way I like to use it. Right here I can pull up the METAR to see what's being reported at the airport.",
+               "Once I've finished my pre-flight and I'm ready to log the trip, I tap Start flight. I can go from getting organized to logging the flight on the same tab."],
+   faq=[("Can I edit the pre-flight checklist for my airplane?", "Yes. Change the items to match your airplane and how you fly. The list is saved with the aircraft and shared with your co-owners, while your checkmarks stay on your own device."),
+        ("Where does the METAR come from?", "Venturi reads it from aviationweather.gov, the National Weather Service's aviation site. Enter a departure and a destination airport, then tap a card to read the full METAR."),
+        ("Does this replace a full weather briefing or the airplane's handbook?", "No. The Fly tab shows the METAR, not a complete briefing with forecasts and NOTAMs. Use your aircraft's approved checklist and get a full briefing before you go."),
+        ("Is the checklist free?", "The checklist and weather are part of Premium. The aircraft's owner pays, and co-owners get them on that aircraft at no cost.")],
+   shot="fly", alt="Pre-flight screen with airworthiness status and checklist",
    steps=["Open <strong>Fly</strong>. The top of the screen shows whether anything is open on the aircraft.",
           "Tap <strong>View checklist</strong> and work through each category.",
           "Add your own items with <strong>Add item</strong>. Your co-owners see the same list, and your checkmarks stay on your device.",
           "Read the <strong>weather briefing</strong> and any upcoming maintenance."],
    tip="Venturi helps you stay organized. The pilot in command still decides whether the aircraft is safe to fly."),
   dict(slug="log-a-flight", title="Log a flight", line="Route, meter times and fuel in one form.",
-   why="Accurate hours keep your maintenance due dates and cost splits right.", video="logbook", poster="logbook-poster", shot="logbook", alt="Logbook with total time and a recent flight",
+   why="Accurate hours keep your maintenance due dates and cost splits right.", video="logbook", poster="logbook-poster",
+   h1="How to keep a digital aircraft logbook", seo="Digital Aircraft Logbook With ForeFlight Import | Venturi",
+   desc="Keep your airplane's flight history in a digital logbook: import flights from ForeFlight, log Hobbs and Tach time, search, and export to CSV or PDF.",
+   uploaded="2026-12-24T11:07:32-08:00", length="PT50S",
+   transcript=["Whether you're at your hangar or back home, you can pull up your airplane's flight history right from your device. Already logging flights in ForeFlight? Import them into Venturi so the time you've already logged comes with you.",
+               "To log a new flight, enter the details and tap save. It'll show up right here in your airplane's history. Tap the Flights tab to view any past flights in either the table or calendar view.",
+               "For a bigger picture on how you've been using your airplane, tap Analyze. It brings all your flight data together so you can see your activity over time.",
+               "Looking for a particular flight? Search for it by airport or by pilot. And finally, you can export all your flying data with one tap."],
+   faq=[("How do I import my ForeFlight logbook?", "Export your logbook from ForeFlight as a CSV file, then choose Import CSV in Venturi's Logbook. Each flight goes to the aircraft with the matching tail number. Flights on tail numbers you have not added are skipped."),
+        ("Will importing the same file twice create duplicates?", "No. Importing a file again fills in missing details on flights you already have."),
+        ("Can I export my flights?", "Yes, as a CSV file for a spreadsheet or as a PDF. Export and import are part of Premium. Logging flights is free."),
+        ("Does it replace my aircraft's maintenance logbooks?", "No. This is a record of the airplane's flights and hours. Keep the airframe, engine and propeller logbooks your mechanic signs.")],
+   shot="logbook", alt="Logbook with total time and a recent flight",
    steps=["Open <strong>Logbook</strong> and tap <strong>Add flight</strong>.",
           "Enter the date, departure and arrival.",
           "Enter your <strong>Hobbs</strong> or <strong>Tach</strong> start and end. Use both, or skip the meter your aircraft does not have.",
@@ -79,11 +104,21 @@ GROUPS = [
  ]),
  ("Share the airplane", "Fair costs and no double bookings.", [
   dict(slug="split-costs", title="Split costs", line="See who paid, who owes, and settle up.",
-   why="Everyone sees the same numbers, so nobody has to chase anybody.", video="costs", poster="costs-poster", shot="costs", alt="Costs and split screen with balances for four pilots",
-   steps=["Log fuel and completed maintenance as you go. Those are the costs Venturi splits.",
-          "On a maintenance item, set who paid and who it is split with.",
+   why="Everyone sees the same numbers, so nobody has to chase anybody.", video="costs", poster="costs-poster",
+   h1="How to split airplane costs with co-owners", seo="How to Split Airplane Costs With Co-Owners | Venturi",
+   desc="See how aircraft partners split shared maintenance costs, who owes whom, and how to settle up. A 30-second video, simple steps and common questions.",
+   uploaded="2026-12-24T11:04:39-08:00", length="PT30S",
+   transcript=["Every aircraft partnership has sent some version of this text. In Venturi, open the Costs and split tab and see who owes what. For example, George owes $355.82.",
+               "And just like that, settle up without having to dig through couch cushions and car seats for old receipts."],
+   faq=[("How do co-owners usually split airplane costs?", "Many partnerships share fixed costs such as hangar, insurance and the annual evenly or by ownership share, and have each pilot pay for the hours they fly. Whatever you choose, put it in your partnership agreement."),
+        ("How does Venturi work out who owes what?", "It adds up the maintenance items that have a cost and a Paid by name, then divides the total evenly among the people named on those items. Anyone who paid more than an even share is owed the difference."),
+        ("Is fuel part of the balances?", "Not today. Fuel you log counts toward your fuel total and cost per hour, but the who-owes-whom balances use maintenance costs only."),
+        ("Does Settle up send money?", "No. Pay each other however you like, then use Settle up to record it. The balances go back to zero and the payments stay in History.")],
+   shot="costs", alt="Costs and split screen with balances for four pilots",
+   steps=["Open a shared <strong>maintenance</strong> item and enter what it cost.",
+          "Fill in <strong>Paid by</strong> and <strong>Split with</strong> so Venturi knows who is sharing.",
           "Open <strong>Costs and split</strong> to see each person's balance.",
-          "Use <strong>Settle up</strong> once someone has paid. It moves to History."],
+          "Use <strong>Settle up</strong> once everyone has paid. The payments move to History."],
    tip="Hangar, insurance and loan payments are not tracked."),
   dict(slug="share-the-calendar", title="Share the calendar", line="Plan trips so everyone knows who has the airplane.",
    why="One shared calendar beats a group text.", shot="calendar", alt="Calendar with a planned three-day trip",
@@ -162,6 +197,24 @@ FOOTER = f'''<footer>
 def vid(l):
     return f'''<div class="vid" data-video="{l['video']}"><button type="button" data-title="{e(l['title'])}" aria-label="Play video: {e(l['title'])}"><img src="/assets/learn/{l['poster']}.webp" alt="" width="1280" height="720"><span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.2v13.6L19 12z"/></svg></span></button></div>'''
 
+VIDEO_IDS = dict(re.findall(r"^\s+(\w+): '([\w-]{11})'", open("video.js").read(), flags=re.M))
+
+def video_ld(l):
+    """Tells search engines about the video; the player itself only loads on a click."""
+    if not l.get("uploaded"): return ""
+    i = VIDEO_IDS[l["video"]]
+    d = {"@context": "https://schema.org", "@type": "VideoObject", "name": l["h1"], "description": l["desc"],
+         "thumbnailUrl": [f"{SITE}/assets/learn/{l['poster']}.webp", f"https://i.ytimg.com/vi/{i}/hqdefault.jpg"],
+         "uploadDate": l["uploaded"], "duration": l["length"], "embedUrl": f"https://www.youtube.com/embed/{i}",
+         "transcript": " ".join(l["transcript"])}
+    return '<script type="application/ld+json">' + json.dumps(d).replace("<", "\\u003c") + "</script>\n"
+
+def more(l):
+    out = ""
+    if l.get("faq"): out += "\n          <h2>Common questions</h2>" + "".join(f"\n          <h3>{e(q)}</h3>\n          <p>{e(a)}</p>" for q, a in l["faq"])
+    if l.get("transcript"): out += "\n          <h2>Video transcript</h2>" + "".join(f"\n          <p>{e(t)}</p>" for t in l["transcript"])
+    return out
+
 def page(path, title, desc, body, extra=""):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     url = SITE + "/" + os.path.dirname(path) + "/"
@@ -193,7 +246,7 @@ def page(path, title, desc, body, extra=""):
 <link rel="stylesheet" href="/nav.css">
 <script src="/nav.js" defer></script>
 <script src="/video.js" defer></script>
-<!-- Vercel Web Analytics -->
+{extra}<!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -258,24 +311,24 @@ for i, (g, l) in enumerate(ALL):
     prev = ALL[i-1][1] if i else None
     nxt = ALL[i+1][1] if i + 1 < len(ALL) else None
     media = vid(l) if l.get("video") else f'<img class="shot" src="/assets/learn/{l["shot"]}.webp" alt="{e(l["alt"])}" width="1200" height="908">'
-    page(f"learn/{l['slug']}/index.html", f"{l['title']} - Learn Venturi", f"{l['line']} {l['why']}", f'''
+    page(f"learn/{l['slug']}/index.html", l.get("seo", f"{l['title']} - Learn Venturi"), l.get("desc", f"{l['line']} {l['why']}"), f'''
     <div class="learn-layout">
       <details class="learn-menu"><summary>All lessons</summary>{side(l["slug"])}</details>
       <aside aria-label="Lessons">{side(l["slug"])}</aside>
       <article class="lesson">
         <p class="crumb"><a href="/learn/">Learn</a> / {e(g)}</p>
-        <h1>{e(l["title"])}</h1>
+        <h1>{e(l.get("h1", l["title"]))}</h1>
         <p class="why">{e(l["why"])}</p>
         {media}
         <div class="lesson-body">
           <h2>Step by step</h2>
           <ol class="steps">{"".join(f"<li><span>{s}</span></li>" for s in l["steps"])}</ol>
           <h2>Good to know</h2>
-          <p>{e(l["tip"])}</p>
+          <p>{e(l["tip"])}</p>{more(l)}
         </div>
         <div class="next">{f'<a class="prev" href="/learn/{prev["slug"]}/">Back: {e(prev["title"])}</a>' if prev else '<span></span>'}{f'<a class="btn-blue" href="/learn/{nxt["slug"]}/">Next: {e(nxt["title"])}</a>' if nxt else f'<a class="btn-blue" href="{APP}">Get the app</a>'}</div>
       </article>
-    </div>''')
+    </div>''', video_ld(l))
 
 for f in glob.glob("*.html") + ["clubs/index.html", "cpa/index.html", "partners/index.html"]:
     s = open(f).read(); n, k = re.subn(r"<footer>.*?</footer>", lambda m: FOOTER, s, flags=re.S)
